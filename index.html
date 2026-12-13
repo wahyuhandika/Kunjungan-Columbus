@@ -1,0 +1,4075 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Riwayat Kolektor - Columbus</title>
+  <meta name="theme-color" content="#0f3d75" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Columbus" />
+  <link id="pwaManifestLink" rel="manifest" />
+  <style>
+    :root {
+      --primary: #0f3d75;
+      --primary-dark: #09274b;
+      --accent: #f59e0b;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --info-bg: #e0f2fe;
+      --info-text: #075985;
+      --neutral-bg: #f1f5f9;
+      --neutral-text: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: max(8px, env(safe-area-inset-top));
+      z-index: 40;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(15, 61, 117, 0.2);
+    }
+
+    @media (min-width: 900px) {
+      .navbar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+      }
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-brand h1 {
+      font-size: clamp(1.04rem, 2.2vw, 1.28rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .nav-brand p {
+      font-size: 0.76rem;
+      opacity: 0.9;
+    }
+
+    .badge-brand {
+      background: var(--accent);
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+
+    @media (min-width: 560px) {
+      .nav-tabs {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 900px) {
+      .nav-tabs {
+        width: auto;
+        display: flex;
+      }
+    }
+
+    .nav-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    @media (min-width: 900px) {
+      .nav-tab-btn {
+        padding: 7px 13px;
+        font-size: 0.83rem;
+        gap: 6px;
+      }
+    }
+
+    .nav-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .nav-tab-btn.is-active {
+      background: #fff;
+      color: var(--primary-dark);
+      border-color: #fff;
+    }
+
+    .nav-tab-count {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 61, 117, 0.14);
+      color: inherit;
+      flex-shrink: 0;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.is-active {
+      display: block;
+    }
+
+    .single-form-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .stat-value {
+      font-size: clamp(1.12rem, 2vw, 1.3rem);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .customer-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .customer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      min-width: 0;
+    }
+
+    @media (min-width: 641px) {
+      .card {
+        padding: 20px;
+      }
+    }
+
+    .card.editing {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+
+    .card.mode-ku {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.16);
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .card h2 {
+      font-size: clamp(1.02rem, 1.8vw, 1.12rem);
+      color: var(--primary-dark);
+    }
+
+    .count-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--info-bg);
+      color: var(--info-text);
+    }
+
+    .mode-badge {
+      display: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card.editing .mode-badge.badge-edit {
+      display: inline-block;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .card.mode-ku .mode-badge.badge-ku {
+      display: inline-block;
+      background: var(--purple-bg);
+      color: var(--purple);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      min-width: 0;
+      position: relative;
+    }
+
+    .form-group.is-hidden {
+      display: none;
+    }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 40px;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 61, 117, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .autocomplete-list {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .autocomplete-list.is-open {
+      display: block;
+    }
+
+    .autocomplete-item {
+      width: 100%;
+      background: #fff;
+      border: none;
+      border-bottom: 1px solid #f1f5f9;
+      padding: 9px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .autocomplete-item:last-child {
+      border-bottom: none;
+    }
+
+    .autocomplete-item:hover,
+    .autocomplete-item.is-active {
+      background: #eff6ff;
+    }
+
+    .autocomplete-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .autocomplete-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .status-feedback {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--success-text);
+      min-height: 18px;
+    }
+
+    .status-feedback.is-warn {
+      color: var(--warn-text);
+    }
+
+    .customer-list-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .customer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    .customer-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .customer-name-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .customer-name-btn:hover {
+      text-decoration: underline;
+    }
+
+    .customer-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    .customer-row-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-mini-pick {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border: none;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini-pick:hover {
+      background: #bae6fd;
+    }
+
+    .btn-mini-del {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: none;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini-del:hover {
+      background: #fecaca;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 8px 13px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      flex: 1 1 180px;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 14px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-purple {
+      flex: 1 1 180px;
+      background: var(--purple);
+      color: #fff;
+      padding: 10px 14px;
+    }
+
+    .btn-purple:hover {
+      background: #5b21b6;
+    }
+
+    .btn-warning {
+      flex: 1 1 180px;
+      background: var(--accent);
+      color: #1e293b;
+      padding: 10px 14px;
+    }
+
+    .btn-warning:hover {
+      background: #d97706;
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .btn-ku {
+      background: var(--purple-bg);
+      color: var(--purple);
+      min-height: 32px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+    }
+
+    .btn-ku:hover {
+      background: #ddd6fe;
+    }
+
+    .btn-edit {
+      background: var(--info-bg);
+      color: var(--info-text);
+      min-height: 32px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+    }
+
+    .btn-edit:hover {
+      background: #bae6fd;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      min-height: 32px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .filter-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: minmax(150px, 1.3fr) minmax(130px, 1fr) minmax(130px, 1fr) repeat(2, minmax(125px, 1fr)) auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    @media (max-width: 1180px) {
+      .filter-panel {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .filter-item.filter-search {
+        grid-column: span 2;
+      }
+
+      .filter-item.filter-reset .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .filter-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .filter-item.filter-search {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .filter-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .filter-item.filter-search {
+        grid-column: auto;
+      }
+
+      .filter-item .btn {
+        width: 100%;
+      }
+    }
+
+    .filter-item {
+      min-width: 0;
+      position: relative;
+    }
+
+    .filter-item label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .jb-filter-panel {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .jb-filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .jb-filter-field {
+      flex: 1 1 170px;
+      min-width: 0;
+    }
+
+    .jb-filter-field label {
+      font-size: 0.75rem;
+      color: #78350f;
+      margin-bottom: 3px;
+    }
+
+    .jb-promise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .jb-promise-item {
+      background: #fff;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .jb-promise-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .jb-promise-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .jb-promise-target {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .jb-promise-note {
+      font-size: 0.84rem;
+      color: #334155;
+    }
+
+    .jb-promise-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .date-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #f59e0b;
+      background: #fff;
+      color: #78350f;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .date-chip:hover,
+    .date-chip.active {
+      background: var(--accent);
+      color: #1e293b;
+    }
+
+    .toolbar-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .result-count {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .toolbar-actions {
+        width: 100%;
+      }
+
+      .toolbar-actions .btn {
+        flex: 1 1 120px;
+      }
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    th.col-ket, td.col-ket {
+      min-width: 220px;
+      max-width: 340px;
+    }
+
+    th.col-hasil, td.col-hasil {
+      min-width: 150px;
+      max-width: 230px;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    tr.row-editing td {
+      background: #fffbeb;
+    }
+
+    tr.row-ku-target td {
+      background: #faf5ff;
+    }
+
+    .mobile-visit-cards {
+      display: none;
+    }
+
+    .visit-mobile-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .visit-mobile-item.row-editing {
+      border-color: var(--accent);
+      background: #fffbeb;
+    }
+
+    .visit-mobile-item.row-ku-target {
+      border-color: var(--purple);
+      background: #faf5ff;
+    }
+
+    .visit-mobile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .visit-mobile-date {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .visit-mobile-meta {
+      font-size: 0.82rem;
+      color: #334155;
+    }
+
+    @media (max-width: 640px) {
+      .table-wrap {
+        display: none;
+      }
+
+      .mobile-visit-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    .action-cell {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 112px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-bayar {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .pill-jb {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .pill-ku {
+      background: var(--purple-bg);
+      color: var(--purple);
+    }
+
+    .pill-info {
+      background: var(--info-bg);
+      color: var(--info-text);
+    }
+
+    .pill-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .pill-neutral {
+      background: var(--neutral-bg);
+      color: var(--neutral-text);
+    }
+
+    .sub-status {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .sub-pending {
+      color: var(--purple);
+    }
+
+    .sub-done {
+      color: var(--success-text);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+    }
+
+    .photo-box {
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 12px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .photo-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .photo-preview-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .photo-thumb {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .photo-meta-fields {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .photo-meta-fields label {
+      font-size: 0.75rem;
+      margin-bottom: 0;
+      color: #475569;
+    }
+
+    .photo-meta-fields input {
+      min-height: 34px;
+      padding: 6px 9px;
+      font-size: 0.84rem;
+    }
+
+    .stock-picker-box {
+      border: 1px solid #ddd6fe;
+      background: #faf5ff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stock-picker-box.is-open {
+      display: flex;
+    }
+
+    .stock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 8px;
+    }
+
+    .stock-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stock-card img {
+      width: 100%;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .stock-card-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .stock-card-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .btn-photo {
+      background: #e0f2fe;
+      color: #075985;
+      min-height: 30px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+    }
+
+    .btn-photo:hover {
+      background: #bae6fd;
+    }
+
+    .photo-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.75);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .photo-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .photo-modal-card {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      padding: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .photo-modal-img {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #0f172a;
+    }
+
+    .photo-modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .photo-modal-rename {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex: 1 1 100%;
+    }
+
+    .quick-add-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .quick-add-popover {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 0;
+      z-index: 75;
+      min-width: 178px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
+      padding: 4px;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .quick-add-popover.is-open {
+      display: flex;
+    }
+
+    .quick-add-option-btn {
+      width: 100%;
+      background: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .quick-add-option-btn:hover {
+      background: #eff6ff;
+      color: var(--primary-dark);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar" aria-label="Navigasi utama">
+      <div class="nav-brand">
+        <div>
+          <h1>Riwayat Kunjungan Kolektor</h1>
+          <p>Pencatatan kunjungan lapangan &amp; tindak lanjut TAO → KU</p>
+        </div>
+        <span class="badge-brand">COLUMBUS</span>
+      </div>
+
+      <div class="nav-tabs" role="tablist">
+        <button
+          type="button"
+          class="nav-tab-btn is-active"
+          id="tabCatatBtn"
+          role="tab"
+          aria-selected="true"
+          onclick="switchTab('catat')"
+        >
+          <span>Catat Kunjungan</span>
+        </button>
+        <button
+          type="button"
+          class="nav-tab-btn"
+          id="tabRiwayatBtn"
+          role="tab"
+          aria-selected="false"
+          onclick="switchTab('riwayat')"
+        >
+          <span>Riwayat</span>
+          <span class="nav-tab-count" id="navCountKunjungan">0</span>
+        </button>
+        <button
+          type="button"
+          class="nav-tab-btn"
+          id="tabJbBtn"
+          role="tab"
+          aria-selected="false"
+          onclick="switchTab('jb')"
+        >
+          <span>Janji Bayar</span>
+          <span class="nav-tab-count" id="navCountJB">0</span>
+        </button>
+        <button
+          type="button"
+          class="nav-tab-btn"
+          id="tabKonsumenBtn"
+          role="tab"
+          aria-selected="false"
+          onclick="switchTab('konsumen')"
+        >
+          <span>Konsumen</span>
+          <span class="nav-tab-count" id="navCountKonsumen">0</span>
+        </button>
+        <button
+          type="button"
+          class="nav-tab-btn"
+          id="tabFotoBtn"
+          role="tab"
+          aria-selected="false"
+          onclick="switchTab('foto')"
+        >
+          <span>Foto</span>
+          <span class="nav-tab-count" id="navCountFoto">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: CATAT KUNJUNGAN BARU -->
+    <section id="viewCatat" class="view-section is-active" aria-label="Menu catat kunjungan baru">
+      <div class="single-form-wrap">
+        <section class="card" id="formCard">
+          <div class="card-header-row">
+            <h2 id="formTitle">Catat Kunjungan Baru</h2>
+            <span class="mode-badge badge-edit">Mode Edit</span>
+            <span class="mode-badge badge-ku">Kunjungan Ulang (KU)</span>
+          </div>
+
+          <form id="visitForm">
+            <input type="hidden" id="editId" value="" />
+            <input type="hidden" id="parentTaoId" value="" />
+
+            <div class="form-group">
+              <label for="hasilKunjungan">Hasil Kunjungan</label>
+              <select id="hasilKunjungan" required>
+                <option value="BELUM ADA HASIL">BELUM ADA HASIL</option>
+                <option value="Bayar">Bayar</option>
+                <option value="JB">JB</option>
+                <option value="TAO">TAO</option>
+                <option value="KU">KU</option>
+                <option value="BATAL">BATAL</option>
+                <option value="COMPLAIN">COMPLAIN</option>
+                <option value="TARIK BARANG">TARIK BARANG</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="tanggalGroup">
+              <label for="tanggalKunjungan">Tanggal (Default Hari Ini)</label>
+              <input type="date" id="tanggalKunjungan" />
+            </div>
+
+            <div class="form-group" id="namaGroup">
+              <label for="namaKonsumen">Nama Konsumen</label>
+              <input
+                type="text"
+                id="namaKonsumen"
+                placeholder="Ketik nama konsumen..."
+                autocomplete="off"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="namaSuggestions"
+                required
+              />
+              <div
+                class="autocomplete-list"
+                id="namaSuggestions"
+                role="listbox"
+                aria-label="Saran nama konsumen"
+              ></div>
+            </div>
+
+            <div class="form-group" id="keteranganGroup">
+              <label for="keterangan">Keterangan</label>
+              <textarea id="keterangan" placeholder="Detail kondisi atau catatan kunjungan (misal: jb tgl 2)"></textarea>
+            </div>
+
+            <div class="form-group" id="hasilGroup">
+              <label for="hasil">Hasil</label>
+              <input type="text" id="hasil" placeholder="Contoh: Angsuran lunas / Tertagih Rp 450.000" />
+            </div>
+
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn">Simpan Data Konsumen</button>
+              <button type="button" class="btn btn-outline" id="cancelModeBtn" style="display: none;">Batal</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 2: RIWAYAT KUNJUNGAN -->
+    <main id="viewRiwayat" class="view-section" aria-label="Menu riwayat kunjungan">
+      <section class="stats-grid" aria-label="Ringkasan hasil kunjungan">
+        <div class="stat-card">
+          <div class="stat-label">Total Kunjungan</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Bayar</div>
+          <div class="stat-value" id="statBayar">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">JB (Janji Bayar)</div>
+          <div class="stat-value" id="statJB">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">TAO</div>
+          <div class="stat-value" id="statTAO">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">KU</div>
+          <div class="stat-value" id="statKU">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">BATAL</div>
+          <div class="stat-value" id="statBATAL">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Belum Ada Hasil</div>
+          <div class="stat-value" id="statBelumAdaHasil">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">COMPLAIN</div>
+          <div class="stat-value" id="statComplain">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">TARIK BARANG</div>
+          <div class="stat-value" id="statTarikBarang">0</div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Daftar riwayat kunjungan">
+        <div class="card-header-row">
+          <h2>Riwayat Kunjungan</h2>
+          <button type="button" class="btn btn-primary" style="flex: 0 0 auto; padding: 7px 12px; font-size: 0.8rem;" onclick="switchTab('catat')">+ Catat Baru</button>
+        </div>
+
+        <div class="filter-panel">
+          <div class="filter-item filter-search" id="searchFilterGroup">
+            <label for="searchInput">Cari Konsumen / Catatan</label>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Ketik kata kunci..."
+              autocomplete="off"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="searchSuggestions"
+            />
+            <div
+              class="autocomplete-list"
+              id="searchSuggestions"
+              role="listbox"
+              aria-label="Rekomendasi nama konsumen"
+            ></div>
+          </div>
+
+          <div class="filter-item">
+            <label for="filterHasilKunjungan">Hasil Kunjungan</label>
+            <select id="filterHasilKunjungan">
+              <option value="ALL">Semua</option>
+              <option value="BELUM ADA HASIL">BELUM ADA HASIL</option>
+              <option value="JB">JB (Janji Bayar)</option>
+              <option value="Bayar">Bayar</option>
+              <option value="TAO">TAO</option>
+              <option value="TAO_PERLU_KU">TAO perlu KU</option>
+              <option value="KU">KU</option>
+              <option value="BATAL">BATAL</option>
+              <option value="COMPLAIN">COMPLAIN</option>
+              <option value="TARIK BARANG">TARIK BARANG</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="sortOrder">Urutkan Tanggal</label>
+            <select id="sortOrder">
+              <option value="DESC">Terbaru dulu</option>
+              <option value="ASC">Terlama dulu</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="dateFrom">Dari Tanggal</label>
+            <input type="date" id="dateFrom" />
+          </div>
+
+          <div class="filter-item">
+            <label for="dateTo">Sampai Tanggal</label>
+            <input type="date" id="dateTo" />
+          </div>
+
+          <div class="filter-item filter-reset">
+            <button type="button" class="btn btn-outline" id="clearFilterBtn">Reset Filter</button>
+          </div>
+        </div>
+
+        <div id="installAppBanner" class="customer-row" style="display:none;margin-bottom:12px;background:#eff6ff;border-color:#93c5fd;">
+          <div class="customer-info">
+            <strong style="color:var(--primary-dark);">Install Aplikasi ke Layar Utama HP</strong>
+            <div class="customer-note" id="installAppHint">Buka lewat browser (Chrome/Safari) lalu pasang ke layar utama agar tampil seperti aplikasi biasa.</div>
+          </div>
+          <div class="customer-row-actions">
+            <button type="button" class="btn btn-primary" id="installAppBtn" style="flex:0 0 auto;padding:7px 12px;font-size:0.78rem;">Install App</button>
+          </div>
+        </div>
+
+        <div class="toolbar-bottom">
+          <span class="result-count" id="resultCount">Menampilkan 0 data</span>
+
+        </div>
+
+        <div class="table-wrap" id="visitResultsAnchor">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal Kunjungan</th>
+                <th>Nama Konsumen</th>
+                <th>Hasil Kunjungan</th>
+                <th class="col-ket">Keterangan</th>
+                <th class="col-hasil">Hasil</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="visitTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="mobile-visit-cards" id="visitMobileCards"></div>
+      </section>
+    </main>
+
+    <!-- TAB 3: HALAMAN JANJI BAYAR (JB) -->
+    <section id="viewJanjiBayar" class="view-section" aria-label="Halaman janji bayar">
+      <section class="card">
+        <div class="card-header-row">
+          <h2>Daftar &amp; Filter Tanggal Janji Bayar (JB)</h2>
+          <span class="count-tag" id="jbPromiseCount">0 JB</span>
+        </div>
+
+        <div class="jb-filter-panel">
+          <div class="jb-filter-controls">
+            <div class="jb-filter-field">
+              <label for="jbPromiseDayFilter">Filter Tanggal Janji Bayar</label>
+              <input type="date" id="jbPromiseDayFilter" />
+            </div>
+            <div class="jb-filter-field">
+              <label for="jbSearchInput">Cari Nama / Isi Catatan JB</label>
+              <input type="search" id="jbSearchInput" placeholder="Contoh: tgl 1, tgl 2, tgl 3, nama..." />
+            </div>
+            <button type="button" class="btn btn-outline" id="clearJbPromiseBtn">Semua Tanggal JB</button>
+          </div>
+
+          <div class="date-chips" id="jbDayChips"></div>
+          <div class="jb-promise-list" id="jbPromiseListBox"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB 4: KELOLA KONSUMEN -->
+    <section id="viewKonsumen" class="view-section" aria-label="Kelola daftar konsumen">
+      <div class="customer-grid">
+        <section class="card">
+          <div class="card-header-row">
+            <h2>Tambah Konsumen</h2>
+            <span class="count-tag" id="customerCountTag">0 konsumen</span>
+          </div>
+
+          <form id="customerForm">
+            <div class="form-group">
+              <label for="masterNamaKonsumen">Nama Konsumen</label>
+              <input type="text" id="masterNamaKonsumen" placeholder="Contoh: Siti Aminah" required />
+            </div>
+
+            <div class="form-group">
+              <label for="masterCatatanKonsumen">Catatan / Alamat (Opsional)</label>
+              <input type="text" id="masterCatatanKonsumen" placeholder="Contoh: Blok C No. 12 / Angsuran ke-3" />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="addCustomerBtn">+ Simpan ke Daftar Konsumen</button>
+            </div>
+            <div class="status-feedback" id="customerFeedback" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header-row">
+            <h2>Daftar Konsumen Tersimpan</h2>
+            <span class="result-count">Klik nama untuk langsung input kunjungan</span>
+          </div>
+
+          <div class="form-group">
+            <input type="search" id="searchCustomerInput" placeholder="Cari nama konsumen atau alamat..." />
+          </div>
+
+          <div class="customer-list-box" id="customerListBox"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 5: MENU FOTO & STOK KONSUMEN -->
+    <section id="viewFoto" class="view-section" aria-label="Menu foto kunjungan dan stok konsumen">
+      <div class="customer-grid">
+        <section class="card">
+          <div class="card-header-row">
+            <h2>Ambil / Pilih Foto</h2>
+            <span class="count-tag" id="fotoStockCountTag">0 foto</span>
+          </div>
+
+          <form id="standalonePhotoForm">
+            <div class="form-group" id="fotoNamaGroup">
+              <label for="fotoKonsumenInput">Nama Konsumen</label>
+              <input
+                type="text"
+                id="fotoKonsumenInput"
+                placeholder="Ketik nama konsumen (misal: Konsumen A)..."
+                autocomplete="off"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="fotoNamaSuggestions"
+                required
+              />
+              <div
+                class="autocomplete-list"
+                id="fotoNamaSuggestions"
+                role="listbox"
+                aria-label="Saran nama konsumen terdaftar"
+              ></div>
+            </div>
+
+            <div class="form-group">
+              <label>Sumber Foto (Kamera Bawaan atau File Galeri)</label>
+              <div class="photo-box">
+                <div class="photo-actions-row">
+                  <label for="cameraCaptureInput" class="btn btn-primary" id="openCameraBtn" style="flex:1 1 140px;margin-bottom:0;cursor:pointer;">
+                    Buka Kamera
+                  </label>
+                  <label for="galleryFileInput" class="btn btn-outline" id="openFilePickerBtn" style="flex:1 1 140px;margin-bottom:0;cursor:pointer;">
+                    Pilih File Foto
+                  </label>
+                  <input type="file" id="cameraCaptureInput" accept="image/*" capture="environment" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />
+                  <input type="file" id="galleryFileInput" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />
+                </div>
+
+                <div class="photo-preview-card" id="fotoPreviewCard" style="display:none;">
+                  <img id="fotoPreviewImg" class="photo-thumb" alt="Preview foto" />
+                  <div class="photo-meta-fields">
+                    <label for="fotoCustomName">Nama File Foto (Otomatis &amp; Bisa Diedit Manual)</label>
+                    <input type="text" id="fotoCustomName" placeholder="IMG_13122026_185100.jpg" />
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                      <span style="font-size:0.72rem;color:var(--muted);" id="fotoSourceInfo">Foto siap disimpan</span>
+                      <button type="button" class="btn-mini-del" id="clearFotoBtn">Hapus</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="saveStandalonePhotoBtn">Simpan ke Stok Foto Konsumen</button>
+            </div>
+            <div class="status-feedback" id="fotoMenuFeedback" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header-row">
+            <h2>Stok Foto per Konsumen</h2>
+            <span class="result-count">Klik foto untuk ubah nama atau unduh</span>
+          </div>
+
+          <div class="form-group">
+            <input type="search" id="searchFotoStockInput" placeholder="Cari nama konsumen atau nama file foto..." />
+          </div>
+
+          <div id="fotoStockGroupedBox" class="customer-list-box"></div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+
+  <div class="photo-modal-backdrop" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <div class="photo-modal-card">
+      <div class="card-header-row" style="margin-bottom:0;">
+        <h2 id="photoModalTitle">Detail Foto Kunjungan</h2>
+        <button type="button" class="btn btn-outline" id="closePhotoModalBtn" style="min-height:32px;padding:4px 10px;">Tutup</button>
+      </div>
+      <img id="photoModalImg" class="photo-modal-img" alt="Foto kunjungan penuh" />
+      <div style="font-size:0.78rem;color:var(--muted);" id="photoModalMeta"></div>
+      <div class="photo-modal-rename">
+        <input type="text" id="photoModalNameInput" placeholder="IMG_14122026_140712.jpg" />
+        <button type="button" class="btn btn-edit" id="savePhotoRenameBtn">Simpan Nama</button>
+      </div>
+      <div class="photo-modal-footer">
+        <button type="button" class="btn btn-primary" id="downloadPhotoBtn">Unduh Foto</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "columbus_kunjungan_v51";
+    const CUSTOMERS_KEY = "columbus_konsumen_v51";
+    const LEGACY_STORAGE_KEYS = [
+      "columbus_kunjungan_v46",
+      "columbus_kunjungan_v45",
+      "columbus_kunjungan_v44",
+      "columbus_kunjungan_v43",
+      "columbus_kunjungan_v42",
+      "columbus_kunjungan_v41",
+      "columbus_kunjungan_v40",
+      "columbus_kunjungan_v39",
+      "columbus_kunjungan_v38",
+      "columbus_kunjungan_v37",
+      "columbus_kunjungan_v36",
+      "columbus_kunjungan_v35",
+      "columbus_kunjungan_v34",
+      "columbus_kunjungan_v33",
+      "columbus_kunjungan_v32",
+      "columbus_kunjungan_v31",
+      "columbus_kunjungan_v30",
+      "columbus_kunjungan_v29",
+      "columbus_kunjungan_v28",
+      "columbus_kunjungan_v27",
+      "columbus_kunjungan_v26",
+      "columbus_kunjungan_v25",
+      "columbus_kunjungan_v24",
+      "columbus_kunjungan_v23",
+      "columbus_kunjungan_v22",
+      "columbus_kunjungan_v21",
+      "columbus_kunjungan_v20",
+      "columbus_kunjungan_v19",
+      "columbus_kunjungan_v18",
+      "columbus_kunjungan_v17",
+      "columbus_kunjungan_v16",
+      "columbus_kunjungan_v15",
+      "columbus_kunjungan_v14",
+      "columbus_kunjungan_v13",
+      "columbus_kunjungan_v12",
+      "columbus_kunjungan_v11",
+      "columbus_kunjungan_v10",
+      "columbus_kunjungan_v9",
+      "columbus_kunjungan_v8"
+    ];
+    const LEGACY_CUSTOMERS_KEYS = [
+      "columbus_konsumen_v46",
+      "columbus_konsumen_v45",
+      "columbus_konsumen_v44",
+      "columbus_konsumen_v43",
+      "columbus_konsumen_v42",
+      "columbus_konsumen_v41",
+      "columbus_konsumen_v40",
+      "columbus_konsumen_v39",
+      "columbus_konsumen_v38",
+      "columbus_konsumen_v37",
+      "columbus_konsumen_v36",
+      "columbus_konsumen_v35",
+      "columbus_konsumen_v34",
+      "columbus_konsumen_v33",
+      "columbus_konsumen_v32",
+      "columbus_konsumen_v31",
+      "columbus_konsumen_v30",
+      "columbus_konsumen_v29",
+      "columbus_konsumen_v28",
+      "columbus_konsumen_v27",
+      "columbus_konsumen_v26",
+      "columbus_konsumen_v25",
+      "columbus_konsumen_v24",
+      "columbus_konsumen_v23",
+      "columbus_konsumen_v22",
+      "columbus_konsumen_v21",
+      "columbus_konsumen_v20",
+      "columbus_konsumen_v19",
+      "columbus_konsumen_v18",
+      "columbus_konsumen_v17",
+      "columbus_konsumen_v16",
+      "columbus_konsumen_v15",
+      "columbus_konsumen_v14",
+      "columbus_konsumen_v13",
+      "columbus_konsumen_v12"
+    ];
+
+    const DAY_NAMES_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const MONTH_NAMES_ID = {
+      januari: 1, jan: 1,
+      februari: 2, feb: 2,
+      maret: 3, mar: 3,
+      april: 4, apr: 4,
+      mei: 5,
+      juni: 6, jun: 6,
+      juli: 7, jul: 7,
+      agustus: 8, agu: 8, ags: 8,
+      september: 9, sep: 9, sept: 9,
+      oktober: 10, okt: 10,
+      november: 11, nov: 11,
+      desember: 12, des: 12
+    };
+
+    function getDayNameID(isoDate) {
+      if (!isoDate || typeof isoDate !== "string") return "";
+      const cleanIso = String(isoDate).replace(/\s*\([^)]*\)\s*$/, "").trim();
+      const parts = cleanIso.split("-").map(Number);
+      if (parts.length !== 3 || parts.some(Number.isNaN)) return "";
+      const [year, month, day] = parts;
+      const dt = new Date(year, month - 1, day);
+      if (
+        Number.isNaN(dt.getTime()) ||
+        dt.getFullYear() !== year ||
+        dt.getMonth() !== month - 1 ||
+        dt.getDate() !== day
+      ) {
+        return "";
+      }
+      return DAY_NAMES_ID[dt.getDay()];
+    }
+
+    function formatDateWithDay(isoDate, fallback = "-") {
+      if (!isoDate) return fallback;
+      const cleanIso = String(isoDate).replace(/\s*\([^)]*\)\s*$/, "").trim();
+      const dayName = getDayNameID(cleanIso);
+      return dayName ? `${cleanIso} (${dayName})` : cleanIso;
+    }
+
+    function buildIsoDate(year, month, day) {
+      const dt = new Date(year, month - 1, day);
+      if (
+        Number.isNaN(dt.getTime()) ||
+        dt.getFullYear() !== year ||
+        dt.getMonth() !== month - 1 ||
+        dt.getDate() !== day
+      ) {
+        return "";
+      }
+      const y = String(year).padStart(4, "0");
+      const m = String(month).padStart(2, "0");
+      const d = String(day).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function extractPromiseDatesFromNote(note, refDate = "") {
+      const text = String(note || "").trim();
+      if (!text) return [];
+
+      const baseRef = refDate && /^\d{4}-\d{2}-\d{2}$/.test(refDate) ? refDate : getTodayISO();
+      const [refY, refM, refD] = baseRef.split("-").map(Number);
+      const found = new Set();
+
+      for (const m of text.matchAll(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/g)) {
+        const iso = buildIsoDate(Number(m[1]), Number(m[2]), Number(m[3]));
+        if (iso) found.add(iso);
+      }
+
+      const monthPattern = Object.keys(MONTH_NAMES_ID).join("|");
+      const monthRegex = new RegExp(
+        `(?:tgl\.?\s*|tanggal\s*|janji\s*)?\b(\d{1,2})\s+(${monthPattern})(?:\s+(\d{4}))?\b`,
+        "gi"
+      );
+      for (const m of text.matchAll(monthRegex)) {
+        const day = Number(m[1]);
+        const month = MONTH_NAMES_ID[String(m[2]).toLowerCase()];
+        const year = m[3] ? Number(m[3]) : refY;
+        const iso = buildIsoDate(year, month, day);
+        if (iso) found.add(iso);
+      }
+
+      for (const m of text.matchAll(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/g)) {
+        const day = Number(m[1]);
+        const month = Number(m[2]);
+        let year = m[3] ? Number(m[3]) : refY;
+        if (year < 100) year += 2000;
+        const iso = buildIsoDate(year, month, day);
+        if (iso) found.add(iso);
+      }
+
+      for (const m of text.matchAll(/\b(?:tgl\.?|tanggal|tggl)\s*(\d{1,2})\b/gi)) {
+        const day = Number(m[1]);
+        let targetMonth = refM;
+        let targetYear = refY;
+        if (day < refD) {
+          targetMonth += 1;
+          if (targetMonth > 12) {
+            targetMonth = 1;
+            targetYear += 1;
+          }
+        }
+        const iso = buildIsoDate(targetYear, targetMonth, day);
+        if (iso) found.add(iso);
+      }
+
+      return Array.from(found).sort();
+    }
+
+    const SAMPLE_DATA = [
+      {
+        id: "1",
+        tanggalKunjungan: "2026-12-10",
+        namaKonsumen: "Rina Wulandari",
+        hasilKunjungan: "Bayar",
+        keterangan: "Konsumen di rumah, menyerahkan pembayaran tunai.",
+        hasil: "Tertagih 1x angsuran",
+        sudahKU: false,
+        kuOutcomeStatus: "",
+        kuTanggal: "",
+        kuKeterangan: "",
+        kuHasil: ""
+      },
+      {
+        id: "2",
+        tanggalKunjungan: "2026-12-10",
+        namaKonsumen: "Dedi Kurniawan",
+        hasilKunjungan: "JB",
+        keterangan: "Janji bayar tanggal 14 Desember 2026 saat gajian.",
+        hasil: "",
+        sudahKU: false,
+        kuOutcomeStatus: "",
+        kuTanggal: "",
+        kuKeterangan: "",
+        kuHasil: ""
+      },
+      {
+        id: "5",
+        tanggalKunjungan: "2026-12-10",
+        namaKonsumen: "Siti Aminah",
+        hasilKunjungan: "JB",
+        keterangan: "Janji bayar tgl 2, titip ke suami di rumah.",
+        hasil: "",
+        sudahKU: false,
+        kuOutcomeStatus: "",
+        kuTanggal: "",
+        kuKeterangan: "",
+        kuHasil: ""
+      },
+      {
+        id: "3",
+        tanggalKunjungan: "2026-12-09",
+        namaKonsumen: "Hendra Wijaya",
+        hasilKunjungan: "TAO",
+        keterangan: "Rumah kosong saat dikunjungi siang hari.",
+        hasil: "",
+        sudahKU: false,
+        kuOutcomeStatus: "",
+        kuTanggal: "",
+        kuKeterangan: "",
+        kuHasil: ""
+      },
+      {
+        id: "4",
+        tanggalKunjungan: "2026-12-11",
+        namaKonsumen: "Budi Santoso",
+        hasilKunjungan: "BELUM ADA HASIL",
+        keterangan: "",
+        hasil: "",
+        sudahKU: false,
+        kuOutcomeStatus: "",
+        kuTanggal: "",
+        kuKeterangan: "",
+        kuHasil: ""
+      }
+    ];
+
+    const SAMPLE_CUSTOMERS = [
+      { id: "c1", nama: "Rina Wulandari", catatan: "Angsuran rutin" },
+      { id: "c2", nama: "Dedi Kurniawan", catatan: "Gajian pertengahan bulan" },
+      { id: "c5", nama: "Siti Aminah", catatan: "Blok C No. 12" },
+      { id: "c3", nama: "Hendra Wijaya", catatan: "Kunjungi sore/malam" },
+      { id: "c4", nama: "Budi Santoso", catatan: "Jadwal kunjungan baru" }
+    ];
+
+    const memoryStore = {
+      records: null,
+      customers: null,
+      localStorageOk: true
+    };
+
+    let feedbackTimer = null;
+
+    function readWindowCache() {
+      try {
+        if (window.name && window.name.startsWith("COLUMBUS_CACHE_V51:")) {
+          return JSON.parse(window.name.slice("COLUMBUS_CACHE_V51:".length));
+        }
+      } catch {}
+      return null;
+    }
+
+    function writeWindowCache(recordsList, customersList) {
+      try {
+        window.name =
+          "COLUMBUS_CACHE_V51:" +
+          JSON.stringify({ records: recordsList, customers: customersList });
+      } catch {}
+    }
+
+    function readLocalStorageItem(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch {
+        memoryStore.localStorageOk = false;
+        return null;
+      }
+    }
+
+    function writeLocalStorageItem(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+        return true;
+      } catch {
+        memoryStore.localStorageOk = false;
+        return false;
+      }
+    }
+
+    function mergeRecordsList(primaryList, extraList) {
+      const seenIds = new Set((primaryList || []).map((r) => String(r.id)));
+      const merged = [...(primaryList || [])];
+      for (const item of extraList || []) {
+        if (!item || typeof item !== "object") continue;
+        const idStr = String(item.id || "");
+        if (idStr && seenIds.has(idStr)) continue;
+        if (idStr) seenIds.add(idStr);
+        merged.push(item);
+      }
+      return merged;
+    }
+
+    function loadRecords() {
+      if (Array.isArray(memoryStore.records)) {
+        return [...memoryStore.records];
+      }
+      const winCache = readWindowCache();
+      let combined = [];
+
+      if (winCache && Array.isArray(winCache.records)) {
+        combined = mergeRecordsList(combined, winCache.records);
+      }
+
+      const raw = readLocalStorageItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            combined = mergeRecordsList(combined, parsed);
+          }
+        } catch {}
+      }
+
+      for (const legacyKey of LEGACY_STORAGE_KEYS) {
+        const legacyRaw = readLocalStorageItem(legacyKey);
+        if (legacyRaw) {
+          try {
+            const parsed = JSON.parse(legacyRaw);
+            if (Array.isArray(parsed)) {
+              combined = mergeRecordsList(combined, parsed);
+            }
+          } catch {}
+        }
+      }
+
+      if (combined.length > 0) {
+        writeLocalStorageItem(STORAGE_KEY, JSON.stringify(combined));
+        memoryStore.records = [...combined];
+        return [...combined];
+      }
+
+      writeLocalStorageItem(STORAGE_KEY, JSON.stringify(SAMPLE_DATA));
+      memoryStore.records = [...SAMPLE_DATA];
+      return [...SAMPLE_DATA];
+    }
+
+    function loadCustomers(currentRecords) {
+      if (Array.isArray(memoryStore.customers)) {
+        return [...memoryStore.customers];
+      }
+      const winCache = readWindowCache();
+      if (winCache && Array.isArray(winCache.customers)) {
+        memoryStore.customers = [...winCache.customers];
+        return [...winCache.customers];
+      }
+
+      let raw = readLocalStorageItem(CUSTOMERS_KEY);
+      if (!raw) {
+        for (const legacyKey of LEGACY_CUSTOMERS_KEYS) {
+          const legacyRaw = readLocalStorageItem(legacyKey);
+          if (legacyRaw) {
+            raw = legacyRaw;
+            break;
+          }
+        }
+      }
+
+      let list = [...SAMPLE_CUSTOMERS];
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) list = parsed;
+        } catch {}
+      }
+
+      const knownNames = new Set(list.map((c) => String(c.nama || "").trim().toLowerCase()));
+      for (const rec of currentRecords) {
+        const cleanName = String(rec.namaKonsumen || "").trim();
+        const key = cleanName.toLowerCase();
+        if (cleanName && !knownNames.has(key)) {
+          knownNames.add(key);
+          list.push({
+            id: `auto_${rec.id}_${Math.random().toString(36).slice(2, 6)}`,
+            nama: cleanName,
+            catatan: ""
+          });
+        }
+      }
+
+      writeLocalStorageItem(CUSTOMERS_KEY, JSON.stringify(list));
+      memoryStore.customers = [...list];
+      return [...list];
+    }
+
+    let records = loadRecords();
+    let customers = loadCustomers(records);
+    writeWindowCache(records, customers);
+
+    function saveRecords() {
+      memoryStore.records = [...records];
+      const ok = writeLocalStorageItem(STORAGE_KEY, JSON.stringify(records));
+      writeWindowCache(records, customers);
+      return ok;
+    }
+
+    function saveCustomers() {
+      memoryStore.customers = [...customers];
+      const ok = writeLocalStorageItem(CUSTOMERS_KEY, JSON.stringify(customers));
+      writeWindowCache(records, customers);
+      return ok;
+    }
+
+    const navbarEl = document.querySelector(".navbar");
+    const tabCatatBtn = document.getElementById("tabCatatBtn");
+    const tabRiwayatBtn = document.getElementById("tabRiwayatBtn");
+    const tabJbBtn = document.getElementById("tabJbBtn");
+    const tabKonsumenBtn = document.getElementById("tabKonsumenBtn");
+    const viewCatat = document.getElementById("viewCatat");
+    const viewRiwayat = document.getElementById("viewRiwayat");
+    const viewJanjiBayar = document.getElementById("viewJanjiBayar");
+    const viewKonsumen = document.getElementById("viewKonsumen");
+    const navCountKunjungan = document.getElementById("navCountKunjungan");
+    const navCountJB = document.getElementById("navCountJB");
+    const navCountKonsumen = document.getElementById("navCountKonsumen");
+
+    const customerForm = document.getElementById("customerForm");
+    const masterNamaInput = document.getElementById("masterNamaKonsumen");
+    const masterCatatanInput = document.getElementById("masterCatatanKonsumen");
+    const customerFeedback = document.getElementById("customerFeedback");
+    const searchCustomerInput = document.getElementById("searchCustomerInput");
+    const customerListBox = document.getElementById("customerListBox");
+    const customerCountTag = document.getElementById("customerCountTag");
+
+    const formCard = document.getElementById("formCard");
+    const formTitle = document.getElementById("formTitle");
+    const form = document.getElementById("visitForm");
+    const editIdInput = document.getElementById("editId");
+    const parentTaoIdInput = document.getElementById("parentTaoId");
+    const hasilKunjunganInput = document.getElementById("hasilKunjungan");
+    const tanggalGroup = document.getElementById("tanggalGroup");
+    const tanggalInput = document.getElementById("tanggalKunjungan");
+    const namaGroup = document.getElementById("namaGroup");
+    const namaInput = document.getElementById("namaKonsumen");
+    const namaSuggestions = document.getElementById("namaSuggestions");
+    const keteranganGroup = document.getElementById("keteranganGroup");
+    const keteranganInput = document.getElementById("keterangan");
+    const hasilGroup = document.getElementById("hasilGroup");
+    const hasilInput = document.getElementById("hasil");
+    const submitBtn = document.getElementById("submitBtn");
+    const cancelModeBtn = document.getElementById("cancelModeBtn");
+
+    const visitResultsAnchor = document.getElementById("visitResultsAnchor");
+    const tableBody = document.getElementById("visitTableBody");
+    const mobileVisitCards = document.getElementById("visitMobileCards");
+    const searchFilterGroup = document.getElementById("searchFilterGroup");
+    const searchInput = document.getElementById("searchInput");
+    const searchSuggestions = document.getElementById("searchSuggestions");
+    const filterHasilKunjungan = document.getElementById("filterHasilKunjungan");
+    const sortOrderSelect = document.getElementById("sortOrder");
+    const dateFromInput = document.getElementById("dateFrom");
+    const dateToInput = document.getElementById("dateTo");
+    const clearFilterBtn = document.getElementById("clearFilterBtn");
+
+    const jbPromiseCount = document.getElementById("jbPromiseCount");
+    const jbPromiseDayFilterInput = document.getElementById("jbPromiseDayFilter");
+    const jbSearchInput = document.getElementById("jbSearchInput");
+    const clearJbPromiseBtn = document.getElementById("clearJbPromiseBtn");
+    const jbDayChips = document.getElementById("jbDayChips");
+    const jbPromiseListBox = document.getElementById("jbPromiseListBox");
+
+            const resultCount = document.getElementById("resultCount");
+
+    let activeSuggestionIndex = -1;
+    let currentSuggestions = [];
+    let activeSearchSuggestionIndex = -1;
+    let currentSearchSuggestions = [];
+
+    function clearSearchConsumerInput() {
+      searchInput.value = "";
+      closeSearchSuggestions();
+    }
+
+    function scrollToVisitResults() {
+      const target =
+        window.innerWidth <= 640
+          ? (mobileVisitCards.firstElementChild || mobileVisitCards)
+          : (tableBody.querySelector("tr") || visitResultsAnchor);
+      if (!target) return;
+
+      const navHeight = navbarEl ? navbarEl.getBoundingClientRect().height : 0;
+      const offset = navHeight + 18;
+      const targetTop = target.getBoundingClientRect().top + window.scrollY - offset;
+
+      window.scrollTo({
+        top: Math.max(0, targetTop),
+        behavior: "smooth"
+      });
+    }
+
+    function showCustomerFeedback(msg, isWarn = false) {
+      customerFeedback.textContent = msg;
+      customerFeedback.classList.toggle("is-warn", isWarn);
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => {
+        customerFeedback.textContent = "";
+        customerFeedback.classList.remove("is-warn");
+      }, 4000);
+    }
+
+    function switchTab(tabName) {
+      const isCatat = tabName === "catat";
+      const isRiwayat = tabName === "riwayat";
+      const isJb = tabName === "jb";
+      const isKonsumen = tabName === "konsumen";
+
+      tabCatatBtn.classList.toggle("is-active", isCatat);
+      tabCatatBtn.setAttribute("aria-selected", String(isCatat));
+
+      tabRiwayatBtn.classList.toggle("is-active", isRiwayat);
+      tabRiwayatBtn.setAttribute("aria-selected", String(isRiwayat));
+
+      tabJbBtn.classList.toggle("is-active", isJb);
+      tabJbBtn.setAttribute("aria-selected", String(isJb));
+
+      tabKonsumenBtn.classList.toggle("is-active", isKonsumen);
+      tabKonsumenBtn.setAttribute("aria-selected", String(isKonsumen));
+
+      viewCatat.classList.toggle("is-active", isCatat);
+      viewRiwayat.classList.toggle("is-active", isRiwayat);
+      viewJanjiBayar.classList.toggle("is-active", isJb);
+      viewKonsumen.classList.toggle("is-active", isKonsumen);
+
+      if (!isCatat) {
+        closeNameSuggestions();
+      }
+      if (!isRiwayat) {
+        closeSearchSuggestions();
+      }
+
+      if (isCatat && !tanggalInput.value) {
+        tanggalInput.value = getTodayISO();
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function syncFormFieldsVisibility(clearWhenHidden = true) {
+      const status = hasilKunjunganInput.value;
+      const isBelumAdaHasil = status === "BELUM ADA HASIL";
+      const isBayar = status === "Bayar";
+      const isKuMode = Boolean(parentTaoIdInput.value);
+
+      tanggalGroup.classList.remove("is-hidden");
+      keteranganGroup.classList.toggle("is-hidden", isBelumAdaHasil);
+      hasilGroup.classList.toggle("is-hidden", isBelumAdaHasil || !isBayar);
+
+      tanggalInput.required = !isBelumAdaHasil;
+      keteranganInput.required = !isBelumAdaHasil;
+      hasilInput.required = !isBelumAdaHasil && isBayar;
+
+      if (!tanggalInput.value && !editIdInput.value && !isKuMode) {
+        tanggalInput.value = getTodayISO();
+      }
+
+      if (isBelumAdaHasil) {
+        if (clearWhenHidden) {
+          keteranganInput.value = "";
+          hasilInput.value = "";
+        }
+      } else if (!isBayar && clearWhenHidden) {
+        hasilInput.value = "";
+      }
+
+      if (!editIdInput.value && !isKuMode) {
+        submitBtn.textContent = isBelumAdaHasil ? "Simpan Data Konsumen" : "Simpan Kunjungan";
+      } else if (isKuMode) {
+        submitBtn.textContent = "Update Hasil KU";
+      }
+    }
+
+    hasilKunjunganInput.addEventListener("change", () => syncFormFieldsVisibility(true));
+
+    function getAllCandidateNames() {
+      const map = new Map();
+      for (const c of customers) {
+        const nama = String(c.nama || "").trim();
+        if (!nama) continue;
+        const key = nama.toLowerCase();
+        if (!map.has(key)) {
+          map.set(key, { nama, catatan: String(c.catatan || "").trim() });
+        }
+      }
+      for (const r of records) {
+        const nama = String(r.namaKonsumen || "").trim();
+        if (!nama) continue;
+        const key = nama.toLowerCase();
+        if (!map.has(key)) {
+          map.set(key, { nama, catatan: String(r.keterangan || "").trim() });
+        }
+      }
+      return Array.from(map.values());
+    }
+
+    function closeNameSuggestions() {
+      activeSuggestionIndex = -1;
+      currentSuggestions = [];
+      namaSuggestions.classList.remove("is-open");
+      namaSuggestions.innerHTML = "";
+      namaInput.setAttribute("aria-expanded", "false");
+    }
+
+    function applySuggestedCustomer(index) {
+      const chosen = currentSuggestions[index];
+      if (!chosen) return;
+      namaInput.value = chosen.nama;
+      if (
+        chosen.catatan &&
+        hasilKunjunganInput.value !== "BELUM ADA HASIL" &&
+        !keteranganInput.value.trim()
+      ) {
+        keteranganInput.value = chosen.catatan;
+      }
+      closeNameSuggestions();
+    }
+
+    function renderNameSuggestions() {
+      const query = namaInput.value.trim().toLowerCase();
+      if (!query) {
+        closeNameSuggestions();
+        return;
+      }
+
+      const candidates = getAllCandidateNames();
+      const startsWithMatches = [];
+      const includesMatches = [];
+
+      for (const item of candidates) {
+        const lower = item.nama.toLowerCase();
+        if (lower === query) continue;
+        if (lower.startsWith(query)) {
+          startsWithMatches.push(item);
+        } else if (
+          lower.includes(query) ||
+          (item.catatan && item.catatan.toLowerCase().includes(query))
+        ) {
+          includesMatches.push(item);
+        }
+      }
+
+      currentSuggestions = [...startsWithMatches, ...includesMatches].slice(0, 8);
+      activeSuggestionIndex = -1;
+
+      if (currentSuggestions.length === 0) {
+        closeNameSuggestions();
+        return;
+      }
+
+      namaSuggestions.innerHTML = currentSuggestions
+        .map(
+          (item, idx) => `
+            <button
+              type="button"
+              class="autocomplete-item"
+              role="option"
+              aria-selected="false"
+              onmousedown="event.preventDefault(); applySuggestedCustomer(${idx})"
+            >
+              <span class="autocomplete-name">${escapeHtml(item.nama)}</span>
+              ${item.catatan ? `<span class="autocomplete-note">${escapeHtml(item.catatan)}</span>` : ""}
+            </button>
+          `
+        )
+        .join("");
+
+      namaSuggestions.classList.add("is-open");
+      namaInput.setAttribute("aria-expanded", "true");
+    }
+
+    function highlightSuggestionItem() {
+      const items = namaSuggestions.querySelectorAll(".autocomplete-item");
+      items.forEach((el, idx) => {
+        const isActive = idx === activeSuggestionIndex;
+        el.classList.toggle("is-active", isActive);
+        el.setAttribute("aria-selected", String(isActive));
+        if (isActive) {
+          el.scrollIntoView({ block: "nearest" });
+        }
+      });
+    }
+
+    namaInput.addEventListener("input", renderNameSuggestions);
+    namaInput.addEventListener("focus", () => {
+      if (namaInput.value.trim()) {
+        renderNameSuggestions();
+      }
+    });
+
+    namaInput.addEventListener("keydown", (e) => {
+      if (!namaSuggestions.classList.contains("is-open") || currentSuggestions.length === 0) {
+        return;
+      }
+
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        activeSuggestionIndex = (activeSuggestionIndex + 1) % currentSuggestions.length;
+        highlightSuggestionItem();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activeSuggestionIndex =
+          (activeSuggestionIndex - 1 + currentSuggestions.length) % currentSuggestions.length;
+        highlightSuggestionItem();
+      } else if (e.key === "Enter" && activeSuggestionIndex >= 0) {
+        e.preventDefault();
+        applySuggestedCustomer(activeSuggestionIndex);
+      } else if (e.key === "Escape") {
+        closeNameSuggestions();
+      }
+    });
+
+    function closeSearchSuggestions() {
+      activeSearchSuggestionIndex = -1;
+      currentSearchSuggestions = [];
+      searchSuggestions.classList.remove("is-open");
+      searchSuggestions.innerHTML = "";
+      searchInput.setAttribute("aria-expanded", "false");
+    }
+
+    function applySearchSuggestion(index) {
+      const chosen = currentSearchSuggestions[index];
+      if (!chosen) return;
+      searchInput.value = chosen.nama;
+      closeSearchSuggestions();
+      searchInput.blur();
+      render();
+      requestAnimationFrame(() => {
+        scrollToVisitResults();
+      });
+    }
+
+    function renderSearchSuggestions() {
+      const query = searchInput.value.trim().toLowerCase();
+      if (!query) {
+        closeSearchSuggestions();
+        return;
+      }
+
+      const candidates = getAllCandidateNames();
+      const startsWithMatches = [];
+      const includesMatches = [];
+
+      for (const item of candidates) {
+        const lower = item.nama.toLowerCase();
+        if (lower === query) continue;
+        if (lower.startsWith(query)) {
+          startsWithMatches.push(item);
+        } else if (lower.includes(query)) {
+          includesMatches.push(item);
+        }
+      }
+
+      currentSearchSuggestions = [...startsWithMatches, ...includesMatches].slice(0, 8);
+      activeSearchSuggestionIndex = -1;
+
+      if (currentSearchSuggestions.length === 0) {
+        closeSearchSuggestions();
+        return;
+      }
+
+      searchSuggestions.innerHTML = currentSearchSuggestions
+        .map(
+          (item, idx) => `
+            <button
+              type="button"
+              class="autocomplete-item"
+              role="option"
+              aria-selected="false"
+              onmousedown="event.preventDefault(); applySearchSuggestion(${idx})"
+            >
+              <span class="autocomplete-name">${escapeHtml(item.nama)}</span>
+              ${item.catatan ? `<span class="autocomplete-note">${escapeHtml(item.catatan)}</span>` : ""}
+            </button>
+          `
+        )
+        .join("");
+
+      searchSuggestions.classList.add("is-open");
+      searchInput.setAttribute("aria-expanded", "true");
+    }
+
+    function highlightSearchSuggestionItem() {
+      const items = searchSuggestions.querySelectorAll(".autocomplete-item");
+      items.forEach((el, idx) => {
+        const isActive = idx === activeSearchSuggestionIndex;
+        el.classList.toggle("is-active", isActive);
+        el.setAttribute("aria-selected", String(isActive));
+        if (isActive) {
+          el.scrollIntoView({ block: "nearest" });
+        }
+      });
+    }
+
+    searchInput.addEventListener("input", () => {
+      renderSearchSuggestions();
+      render();
+    });
+
+    searchInput.addEventListener("focus", () => {
+      if (searchInput.value.trim()) {
+        renderSearchSuggestions();
+      }
+    });
+
+    searchInput.addEventListener("keydown", (e) => {
+      if (!searchSuggestions.classList.contains("is-open") || currentSearchSuggestions.length === 0) {
+        return;
+      }
+
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        activeSearchSuggestionIndex =
+          (activeSearchSuggestionIndex + 1) % currentSearchSuggestions.length;
+        highlightSearchSuggestionItem();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activeSearchSuggestionIndex =
+          (activeSearchSuggestionIndex - 1 + currentSearchSuggestions.length) %
+          currentSearchSuggestions.length;
+        highlightSearchSuggestionItem();
+      } else if (e.key === "Enter" && activeSearchSuggestionIndex >= 0) {
+        e.preventDefault();
+        applySearchSuggestion(activeSearchSuggestionIndex);
+      } else if (e.key === "Escape") {
+        closeSearchSuggestions();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!namaGroup.contains(e.target)) {
+        closeNameSuggestions();
+      }
+      if (!searchFilterGroup.contains(e.target)) {
+        closeSearchSuggestions();
+      }
+    });
+
+    function findExistingCustomer(nama) {
+      const key = String(nama || "").trim().toLowerCase();
+      if (!key) return null;
+      return (
+        customers.find((c) => String(c.nama || "").trim().toLowerCase() === key) || null
+      );
+    }
+
+    function ensureCustomerInMaster(nama, catatan = "", showAlertIfExists = false) {
+      const cleanNama = String(nama || "").trim();
+      const cleanCatatan = String(catatan || "").trim();
+      if (!cleanNama) return false;
+
+      const existing = findExistingCustomer(cleanNama);
+
+      if (existing) {
+        if (cleanCatatan && !existing.catatan) {
+          existing.catatan = cleanCatatan;
+        }
+        saveCustomers();
+        if (showAlertIfExists) {
+          alert(`Konsumen "${existing.nama}" sudah terdaftar.`);
+        }
+        return false;
+      }
+
+      customers.unshift({
+        id: `c_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+        nama: cleanNama,
+        catatan: cleanCatatan
+      });
+      saveCustomers();
+      return true;
+    }
+
+    function selectCustomerName(nama, catatan = "", goToCatatTab = false) {
+      namaInput.value = nama;
+      closeNameSuggestions();
+      if (catatan && hasilKunjunganInput.value !== "BELUM ADA HASIL" && !keteranganInput.value.trim()) {
+        keteranganInput.value = catatan;
+      }
+      if (goToCatatTab) {
+        switchTab("catat");
+      }
+    }
+
+    function renderCustomerMaster() {
+      customerCountTag.textContent = `${customers.length} konsumen`;
+      navCountKonsumen.textContent = customers.length;
+
+      if (customers.length === 0) {
+        customerListBox.innerHTML = `<div class="customer-note">Belum ada konsumen di daftar. Tambahkan lewat form di samping.</div>`;
+        return;
+      }
+
+      const q = searchCustomerInput.value.trim().toLowerCase();
+      const filteredCustomers = customers.filter((c) => {
+        const namaMatch = String(c.nama || "").toLowerCase().includes(q);
+        const noteMatch = String(c.catatan || "").toLowerCase().includes(q);
+        return !q || namaMatch || noteMatch;
+      });
+
+      if (filteredCustomers.length === 0) {
+        customerListBox.innerHTML = `<div class="customer-note">Tidak ada konsumen yang cocok dengan pencarian.</div>`;
+        return;
+      }
+
+      customerListBox.innerHTML = filteredCustomers
+        .map(
+          (c) => `
+            <div class="customer-row">
+              <div class="customer-info">
+                <button
+                  type="button"
+                  class="customer-name-btn"
+                  title="Klik untuk pilih nama ini"
+                  onclick="selectCustomerName('${escapeHtml(c.nama)}', '${escapeHtml(c.catatan || "")}', true)"
+                >
+                  ${escapeHtml(c.nama)}
+                </button>
+                ${c.catatan ? `<div class="customer-note">${escapeHtml(c.catatan)}</div>` : ""}
+              </div>
+              <div class="customer-row-actions">
+                <button
+                  type="button"
+                  class="btn-mini-pick"
+                  onclick="selectCustomerName('${escapeHtml(c.nama)}', '${escapeHtml(c.catatan || "")}', true)"
+                >
+                  Pilih
+                </button>
+                <button type="button" class="btn-mini-del" onclick="deleteCustomer('${escapeHtml(c.id)}')">Hapus</button>
+              </div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    searchCustomerInput.addEventListener("input", renderCustomerMaster);
+
+    function deleteCustomer(id) {
+      customers = customers.filter((c) => c.id !== id);
+      saveCustomers();
+      renderCustomerMaster();
+    }
+
+    function handleAddCustomer(e) {
+      if (e) {
+        e.preventDefault();
+      }
+      const nama = masterNamaInput.value.trim();
+      const catatan = masterCatatanInput.value.trim();
+      if (!nama) {
+        showCustomerFeedback("Isi nama konsumen terlebih dahulu.", true);
+        masterNamaInput.focus();
+        return;
+      }
+
+      const added = ensureCustomerInMaster(nama, catatan, true);
+      masterNamaInput.value = "";
+      masterCatatanInput.value = "";
+      renderCustomerMaster();
+
+      const storageNote = memoryStore.localStorageOk
+        ? ""
+        : " (Catatan: penampil file memblokir penyimpanan permanen, buka di browser Chrome/Safari agar data tetap awet)";
+
+      showCustomerFeedback(
+        added
+          ? `✓ "${nama}" berhasil ditambahkan (${customers.length} konsumen).${storageNote}`
+          : `✓ "${nama}" sudah terdaftar (${customers.length} konsumen).${storageNote}`,
+        !memoryStore.localStorageOk
+      );
+    }
+
+    customerForm.addEventListener("submit", handleAddCustomer);
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text ?? "";
+      return div.innerHTML;
+    }
+
+    function getBadgeClass(code) {
+      if (code === "Bayar") return "pill-bayar";
+      if (code === "JB") return "pill-jb";
+      if (code === "KU") return "pill-ku";
+      if (code === "BELUM ADA HASIL") return "pill-neutral";
+      if (code === "BATAL" || code === "COMPLAIN" || code === "TARIK BARANG") return "pill-danger";
+      return "pill-info";
+    }
+
+    function isAlreadyDoneKU(item) {
+      return Boolean(item && item.hasilKunjungan === "TAO" && item.sudahKU);
+    }
+
+    function getEffectiveStatus(item) {
+      if (!item) return "";
+      if (item.hasilKunjungan === "TAO" && item.sudahKU) {
+        return item.kuOutcomeStatus || "KU";
+      }
+      return item.hasilKunjungan;
+    }
+
+    function getStatusBadgeLabel(item) {
+      if (!item) return "";
+      if (item.hasilKunjungan === "TAO" && item.sudahKU) {
+        const out = item.kuOutcomeStatus || "KU";
+        return out !== "KU" ? `TAO + KU · ${out}` : "TAO + KU Done";
+      }
+      return item.hasilKunjungan;
+    }
+
+    function isTaoPerluKU(item) {
+      return Boolean(item && item.hasilKunjungan === "TAO" && !item.sudahKU);
+    }
+
+    function isTaoRecord(item) {
+      return Boolean(item && item.hasilKunjungan === "TAO");
+    }
+
+    // KU hanya bertambah jika tindak lanjut / kunjungan memang berstatus "KU"
+    // (tidak bertambah saat hasil tindak lanjut diubah ke Bayar, COMPLAIN, TARIK BARANG, BATAL, JB, dll.)
+    function isKuCountedRecord(item) {
+      if (!item) return false;
+      if (item.hasilKunjungan === "TAO" && item.sudahKU) {
+        return ["KU", "TAO"].includes(item.kuOutcomeStatus);
+      }
+      return item.hasilKunjungan === "KU";
+    }
+
+    function getFilteredRecords() {
+      const q = searchInput.value.trim().toLowerCase();
+      const selectedStatus = filterHasilKunjungan.value;
+      const from = dateFromInput.value;
+      const to = dateToInput.value;
+      const order = sortOrderSelect.value;
+
+      const list = records.filter((item) => {
+        const effStatus = getEffectiveStatus(item);
+        let matchStatus = true;
+
+        if (selectedStatus === "TAO_PERLU_KU") {
+          matchStatus = isTaoPerluKU(item);
+        } else if (selectedStatus === "TAO") {
+          matchStatus = isTaoRecord(item);
+        } else if (selectedStatus === "KU") {
+          matchStatus = isKuCountedRecord(item);
+        } else if (["Bayar", "JB", "COMPLAIN", "BATAL", "TARIK BARANG"].includes(selectedStatus)) {
+          matchStatus = hasOutcomeFromFollowUp(item, selectedStatus);
+        } else if (selectedStatus !== "ALL") {
+          matchStatus = effStatus === selectedStatus;
+        }
+
+        const itemDate = item.tanggalKunjungan || "";
+        const matchFrom = !from || (itemDate !== "" && itemDate >= from);
+        const matchTo = !to || (itemDate !== "" && itemDate <= to);
+
+        const dayLabel = getDayNameID(item.tanggalKunjungan);
+        const kuTag = isTaoPerluKU(item)
+          ? "tao perlu ku"
+          : isAlreadyDoneKU(item)
+          ? `tao sudah di-ku ${item.kuOutcomeStatus || ""}`
+          : "";
+        const haystack = [
+          item.tanggalKunjungan,
+          dayLabel,
+          item.namaKonsumen,
+          item.hasilKunjungan,
+          effStatus,
+          item.keterangan,
+          item.hasil,
+          item.kuTanggal,
+          item.kuKeterangan,
+          item.kuHasil,
+          kuTag
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        const matchQuery = !q || haystack.includes(q);
+        return matchStatus && matchFrom && matchTo && matchQuery;
+      });
+
+      list.sort((a, b) => {
+        const aDate = a.tanggalKunjungan || "";
+        const bDate = b.tanggalKunjungan || "";
+        if (!aDate && !bDate) {
+          return order === "ASC"
+            ? String(a.id).localeCompare(String(b.id))
+            : String(b.id).localeCompare(String(a.id));
+        }
+        if (!aDate) return 1;
+        if (!bDate) return -1;
+        const cmp = aDate.localeCompare(bDate);
+        if (cmp !== 0) return order === "ASC" ? cmp : -cmp;
+        return order === "ASC"
+          ? String(a.id).localeCompare(String(b.id))
+          : String(b.id).localeCompare(String(a.id));
+      });
+
+      return list;
+    }
+
+    function renderJanjiBayarPage() {
+      const allJb = records.filter((r) => hasOutcomeFromFollowUp(r, "JB"));
+      navCountJB.textContent = allJb.length;
+
+      const enrichedJb = allJb.map((r) => ({
+        record: r,
+        promiseDates: extractPromiseDatesFromNote(r.keterangan, r.tanggalKunjungan)
+      }));
+
+      const dayCounts = new Map();
+      for (const entry of enrichedJb) {
+        for (const pDate of entry.promiseDates) {
+          dayCounts.set(pDate, (dayCounts.get(pDate) || 0) + 1);
+        }
+      }
+
+      const sortedPromiseDates = Array.from(dayCounts.entries()).sort((a, b) =>
+        a[0].localeCompare(b[0])
+      );
+
+      jbDayChips.innerHTML = sortedPromiseDates.length
+        ? sortedPromiseDates
+            .map(([pDate, count]) => {
+              const isActive = jbPromiseDayFilterInput.value === pDate;
+              const dayNum = Number(pDate.split("-")[2]);
+              return `
+                <button
+                  type="button"
+                  class="date-chip ${isActive ? "active" : ""}"
+                  onclick="selectJbPromiseDate('${escapeHtml(pDate)}')"
+                >
+                  <span>Tgl ${dayNum} (${escapeHtml(formatDateWithDay(pDate, pDate))})</span>
+                  <strong>(${count})</strong>
+                </button>
+              `;
+            })
+            .join("")
+        : `<span class="customer-note">Tulis tanggal pada keterangan JB (contoh: "jb tgl 1", "tgl 2", "14 Desember 2026") agar chip tanggal janji muncul otomatis.</span>`;
+
+      const jbTargetDate = jbPromiseDayFilterInput.value;
+      const jbQuery = jbSearchInput.value.trim().toLowerCase();
+
+      const filteredJb = enrichedJb.filter(({ record, promiseDates }) => {
+        let matchDate = true;
+        if (jbTargetDate) {
+          const targetDayNum = Number(jbTargetDate.split("-")[2]);
+          const hasExactIso = promiseDates.includes(jbTargetDate);
+          const hasDayPattern = new RegExp(
+            `\b(?:tgl\.?|tanggal|tggl)\s*0?${targetDayNum}\b`,
+            "i"
+          ).test(String(record.keterangan || ""));
+          matchDate = hasExactIso || hasDayPattern;
+        }
+
+        const visitLabel = formatDateWithDay(record.tanggalKunjungan, "");
+        const promiseLabels = promiseDates.map((d) => formatDateWithDay(d, d)).join(" ");
+        const haystack = [
+          record.namaKonsumen,
+          record.keterangan,
+          record.tanggalKunjungan,
+          visitLabel,
+          promiseLabels
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        const matchQuery = !jbQuery || haystack.includes(jbQuery);
+        return matchDate && matchQuery;
+      });
+
+      jbPromiseCount.textContent = `${filteredJb.length} JB`;
+
+      if (filteredJb.length === 0) {
+        jbPromiseListBox.innerHTML = `<div class="empty-state">Tidak ada data janji bayar (JB) yang sesuai filter.</div>`;
+        return;
+      }
+
+      jbPromiseListBox.innerHTML = filteredJb
+        .map(({ record, promiseDates }) => {
+          const promiseText = promiseDates.length
+            ? `Janji: ${promiseDates.map((d) => formatDateWithDay(d, d)).join(", ")}`
+            : "Tanggal janji belum tertulis jelas";
+          const visitLabel = formatDateWithDay(record.tanggalKunjungan, "-");
+
+          return `
+            <div class="jb-promise-item">
+              <div class="jb-promise-top">
+                <span class="jb-promise-name">${escapeHtml(record.namaKonsumen)}</span>
+                <span class="jb-promise-target">${escapeHtml(promiseText)}</span>
+              </div>
+              <div class="jb-promise-note">${escapeHtml(record.keterangan || "-")}</div>
+              <div class="jb-promise-sub">Dikunjungi: ${escapeHtml(visitLabel)}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function selectJbPromiseDate(isoDate) {
+      if (!isoDate) return;
+      jbPromiseDayFilterInput.value = jbPromiseDayFilterInput.value === isoDate ? "" : isoDate;
+      renderJanjiBayarPage();
+    }
+
+    jbPromiseDayFilterInput.addEventListener("change", renderJanjiBayarPage);
+    jbSearchInput.addEventListener("input", renderJanjiBayarPage);
+    clearJbPromiseBtn.addEventListener("click", () => {
+      jbPromiseDayFilterInput.value = "";
+      jbSearchInput.value = "";
+      renderJanjiBayarPage();
+    });
+
+    function hasOutcomeFromFollowUp(item, targetOutcome) {
+      if (!item) return false;
+      if (item.hasilKunjungan === "TAO" && item.sudahKU) {
+        return item.kuOutcomeStatus === targetOutcome;
+      }
+      return getEffectiveStatus(item) === targetOutcome;
+    }
+
+    function updateStats(list) {
+      // TAO tetap dihitung dari kunjungan berstatus TAO (tidak berkurang saat tindak lanjut KU lagi)
+      const taoCount = list.filter((i) => i.hasilKunjungan === "TAO").length;
+      // KU bertambah pada kunjungan berstatus KU, atau tindak lanjut KU Lagi yang hasilnya tetap TAO / berstatus KU
+      // (tidak bertambah jika hasil tindak lanjut KU Lagi adalah Bayar, JB, COMPLAIN, BATAL, atau TARIK BARANG)
+      const kuCount = list.reduce((sum, i) => {
+        let count = i.hasilKunjungan === "KU" ? 1 : 0;
+        if (i.hasilKunjungan === "TAO") {
+          const followUps = Number(i.kuFollowUpCount || 0);
+          if (followUps > 0) {
+            count += followUps;
+          } else if (i.sudahKU && ["KU", "TAO"].includes(i.kuOutcomeStatus)) {
+            count += 1;
+          }
+        }
+        return sum + count;
+      }, 0);
+      const bayarCount = list.filter((i) => hasOutcomeFromFollowUp(i, "Bayar")).length;
+      const jbCount = list.filter((i) => hasOutcomeFromFollowUp(i, "JB")).length;
+      const batalCount = list.filter((i) => hasOutcomeFromFollowUp(i, "BATAL")).length;
+      const complainCount = list.filter((i) => hasOutcomeFromFollowUp(i, "COMPLAIN")).length;
+      const tarikBarangCount = list.filter((i) => hasOutcomeFromFollowUp(i, "TARIK BARANG")).length;
+      const belumAdaHasilCount = list.filter(
+        (i) => getEffectiveStatus(i) === "BELUM ADA HASIL"
+      ).length;
+
+      document.getElementById("statTotal").textContent = list.length;
+      document.getElementById("statBayar").textContent = bayarCount;
+      document.getElementById("statJB").textContent = jbCount;
+      document.getElementById("statTAO").textContent = taoCount;
+      document.getElementById("statKU").textContent = kuCount;
+      document.getElementById("statBATAL").textContent = batalCount;
+      document.getElementById("statBelumAdaHasil").textContent = belumAdaHasilCount;
+      document.getElementById("statComplain").textContent = complainCount;
+      document.getElementById("statTarikBarang").textContent = tarikBarangCount;
+    }
+
+    function render() {
+      const filtered = getFilteredRecords();
+      const activeEditId = editIdInput.value;
+      const activeKuTargetId = parentTaoIdInput.value;
+
+      navCountKunjungan.textContent = records.length;
+      updateStats(filtered);
+      renderJanjiBayarPage();
+      renderCustomerMaster();
+      resultCount.textContent = `Menampilkan ${filtered.length} dari ${records.length} data`;
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="empty-state">Tidak ada data kunjungan yang sesuai dengan filter.</td>
+          </tr>
+        `;
+        mobileVisitCards.innerHTML = `<div class="empty-state">Tidak ada data kunjungan yang sesuai dengan filter.</div>`;
+        return;
+      }
+
+      tableBody.innerHTML = filtered
+        .map((item) => {
+          const isRowEditing = item.id === activeEditId;
+          const isRowKuTarget = item.id === activeKuTargetId;
+          const rowClass = isRowEditing ? "row-editing" : isRowKuTarget ? "row-ku-target" : "";
+          const effStatus = getEffectiveStatus(item);
+          const badgeLabel = getStatusBadgeLabel(item);
+          const doneKU = isAlreadyDoneKU(item);
+          const isBelumAdaHasil = effStatus === "BELUM ADA HASIL";
+
+          let taoStatusHtml = "";
+          if (item.hasilKunjungan === "TAO") {
+            const fuCount = Number(item.kuFollowUpCount || (doneKU ? 1 : 0));
+            taoStatusHtml = doneKU
+              ? `<span class="sub-status sub-done">✓ Sudah di-KU${fuCount > 1 ? ` (${fuCount}x)` : ""}</span>`
+              : `<span class="sub-status sub-pending">• Perlu KU</span>`;
+          }
+
+          const canClickKuAgain =
+            item.hasilKunjungan === "TAO" &&
+            !["Bayar", "BATAL", "COMPLAIN", "TARIK BARANG"].includes(item.kuOutcomeStatus || "");
+          const kuButtonHtml = canClickKuAgain
+            ? `<button type="button" class="btn btn-ku" onclick="startFollowUpKU('${escapeHtml(item.id)}')">KU Lagi</button>`
+            : "";
+
+          const tanggalText = escapeHtml(formatDateWithDay(item.tanggalKunjungan, "-"));
+          const notesList = Array.isArray(item.kuNotes) && item.kuNotes.length
+            ? item.kuNotes.join(" | ")
+            : (doneKU && item.kuKeterangan ? `KU: ${item.kuKeterangan}` : "");
+          const ketCombined = notesList
+            ? `${item.keterangan || "-"} | ${notesList}`
+            : (item.keterangan || "-");
+          const ketText = isBelumAdaHasil ? "-" : escapeHtml(ketCombined);
+          const hasilText =
+            effStatus === "Bayar" ? escapeHtml(item.kuHasil || item.hasil || "-") : "-";
+
+          return `
+            <tr class="${rowClass}">
+              <td>${tanggalText}</td>
+              <td><strong>${escapeHtml(item.namaKonsumen)}</strong></td>
+              <td>
+                <span class="pill ${getBadgeClass(effStatus)}">${escapeHtml(badgeLabel)}</span>
+                ${taoStatusHtml}
+              </td>
+              <td class="col-ket">${ketText}</td>
+              <td class="col-hasil">${hasilText}</td>
+              <td>
+                <div class="action-cell">
+                  ${kuButtonHtml}
+                  <button type="button" class="btn btn-edit" onclick="startEdit('${escapeHtml(item.id)}')">Edit</button>
+                  <button type="button" class="btn btn-danger" onclick="deleteRecord('${escapeHtml(item.id)}')">Hapus</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      mobileVisitCards.innerHTML = filtered
+        .map((item) => {
+          const isRowEditing = item.id === activeEditId;
+          const isRowKuTarget = item.id === activeKuTargetId;
+          const cardStateClass = isRowEditing ? "row-editing" : isRowKuTarget ? "row-ku-target" : "";
+          const effStatus = getEffectiveStatus(item);
+          const badgeLabel = getStatusBadgeLabel(item);
+          const doneKU = isAlreadyDoneKU(item);
+          const isBelumAdaHasil = effStatus === "BELUM ADA HASIL";
+
+          let taoStatusHtml = "";
+          if (item.hasilKunjungan === "TAO") {
+            const fuCount = Number(item.kuFollowUpCount || (doneKU ? 1 : 0));
+            taoStatusHtml = doneKU
+              ? `<span class="sub-status sub-done">✓ Sudah di-KU${fuCount > 1 ? ` (${fuCount}x)` : ""}</span>`
+              : `<span class="sub-status sub-pending">• Perlu KU</span>`;
+          }
+
+          const canClickKuAgain =
+            item.hasilKunjungan === "TAO" &&
+            !["Bayar", "BATAL", "COMPLAIN", "TARIK BARANG"].includes(item.kuOutcomeStatus || "");
+          const kuButtonHtml = canClickKuAgain
+            ? `<button type="button" class="btn btn-ku" onclick="startFollowUpKU('${escapeHtml(item.id)}')">KU Lagi</button>`
+            : "";
+
+          const tanggalText = escapeHtml(formatDateWithDay(item.tanggalKunjungan, "-"));
+          const notesList = Array.isArray(item.kuNotes) && item.kuNotes.length
+            ? item.kuNotes.join(" | ")
+            : (doneKU && item.kuKeterangan ? `KU: ${item.kuKeterangan}` : "");
+          const ketCombined = notesList
+            ? `${item.keterangan || "-"} | ${notesList}`
+            : (item.keterangan || "-");
+          const ketText = isBelumAdaHasil ? "-" : escapeHtml(ketCombined);
+          const hasilValue = item.kuHasil || item.hasil || "-";
+          const hasilRowHtml =
+            effStatus === "Bayar"
+              ? `<div class="visit-mobile-meta"><strong>Hasil:</strong> ${escapeHtml(hasilValue)}</div>`
+              : "";
+
+          return `
+            <article class="visit-mobile-item ${cardStateClass}">
+              <div class="visit-mobile-top">
+                <div>
+                  <div class="visit-mobile-date">${tanggalText}</div>
+                  <strong>${escapeHtml(item.namaKonsumen)}</strong>
+                </div>
+                <div style="text-align:right;">
+                  <span class="pill ${getBadgeClass(effStatus)}">${escapeHtml(badgeLabel)}</span>
+                  ${taoStatusHtml}
+                </div>
+              </div>
+              <div class="visit-mobile-meta"><strong>Keterangan:</strong> ${ketText}</div>
+              ${hasilRowHtml}
+              <div class="action-cell">
+                ${kuButtonHtml}
+                <button type="button" class="btn btn-edit" onclick="startEdit('${escapeHtml(item.id)}')">Edit</button>
+                <button type="button" class="btn btn-danger" onclick="deleteRecord('${escapeHtml(item.id)}')">Hapus</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function startFollowUpKU(taoId) {
+      const taoItem = records.find((r) => r.id === taoId);
+      if (!taoItem) return;
+
+      switchTab("catat");
+      resetFormState(false);
+      parentTaoIdInput.value = taoItem.id;
+      hasilKunjunganInput.value = "KU";
+      tanggalInput.value = getTodayISO();
+      namaInput.value = taoItem.namaKonsumen;
+      keteranganInput.value = "";
+      hasilInput.value = "";
+      syncFormFieldsVisibility(true);
+
+      formCard.classList.add("mode-ku");
+      formTitle.textContent = "Tindak Lanjut KU (Update Data)";
+      submitBtn.textContent = "Update Hasil KU";
+      submitBtn.className = "btn btn-purple";
+      cancelModeBtn.style.display = "inline-flex";
+
+      hasilKunjunganInput.focus();
+      render();
+    }
+
+    function startEdit(id) {
+      const item = records.find((r) => r.id === id);
+      if (!item) return;
+
+      switchTab("catat");
+      resetFormState(false);
+      editIdInput.value = item.id;
+      const effStatus = getEffectiveStatus(item);
+      hasilKunjunganInput.value = effStatus;
+      tanggalInput.value = item.tanggalKunjungan || "";
+      namaInput.value = item.namaKonsumen;
+      keteranganInput.value =
+        effStatus === "BELUM ADA HASIL"
+          ? ""
+          : (item.kuKeterangan || item.keterangan || "");
+      hasilInput.value =
+        effStatus === "Bayar"
+          ? (item.kuHasil || item.hasil || "")
+          : "";
+      syncFormFieldsVisibility(true);
+
+      formCard.classList.add("editing");
+      formTitle.textContent = "Edit Data Kunjungan";
+      submitBtn.textContent = "Simpan Perubahan";
+      submitBtn.className = "btn btn-warning";
+      cancelModeBtn.style.display = "inline-flex";
+
+      render();
+    }
+
+    function resetFormState(shouldRender = true) {
+      editIdInput.value = "";
+      parentTaoIdInput.value = "";
+      closeNameSuggestions();
+      form.reset();
+      hasilKunjunganInput.value = "BELUM ADA HASIL";
+      tanggalInput.value = getTodayISO();
+      syncFormFieldsVisibility(true);
+
+      formCard.classList.remove("editing", "mode-ku");
+      formTitle.textContent = "Catat Kunjungan Baru";
+      submitBtn.textContent = "Simpan Data Konsumen";
+      submitBtn.className = "btn btn-primary";
+      cancelModeBtn.style.display = "none";
+
+      if (shouldRender) render();
+    }
+
+    function deleteRecord(id) {
+      if (editIdInput.value === id || parentTaoIdInput.value === id) {
+        resetFormState(false);
+      }
+
+      records = records.filter((item) => item.id !== id);
+      saveRecords();
+      render();
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      closeNameSuggestions();
+
+      const selectedHasilKunjungan = hasilKunjunganInput.value;
+      const isBelumAdaHasil = selectedHasilKunjungan === "BELUM ADA HASIL";
+      const cleanNama = namaInput.value.trim();
+
+      const editingId = editIdInput.value;
+      const linkedTaoId = parentTaoIdInput.value;
+      const isNewVisitEntry = !editingId && !linkedTaoId;
+      const isEditOrKuSave = Boolean(editingId || linkedTaoId);
+
+      ensureCustomerInMaster(cleanNama, "", isNewVisitEntry);
+
+      const chosenDate = tanggalInput.value || (isBelumAdaHasil ? "" : getTodayISO());
+
+      if (linkedTaoId) {
+        records = records.map((item) => {
+          if (item.id !== linkedTaoId) return item;
+          const prevCount = Number(item.kuFollowUpCount || 0);
+          const nextCount = ["KU", "TAO"].includes(selectedHasilKunjungan)
+            ? prevCount + 1
+            : prevCount;
+          const prevNotes = Array.isArray(item.kuNotes) ? item.kuNotes : [];
+          const noteEntry = !isBelumAdaHasil && keteranganInput.value.trim()
+            ? [...prevNotes, `[${chosenDate} · ${selectedHasilKunjungan}] ${keteranganInput.value.trim()}`]
+            : prevNotes;
+          return {
+            ...item,
+            namaKonsumen: cleanNama,
+            sudahKU: true,
+            kuFollowUpCount: nextCount,
+            kuOutcomeStatus: selectedHasilKunjungan,
+            kuTanggal: chosenDate,
+            kuKeterangan: isBelumAdaHasil ? "" : keteranganInput.value.trim(),
+            kuNotes: noteEntry,
+            kuHasil: selectedHasilKunjungan === "Bayar" ? hasilInput.value.trim() : ""
+          };
+        });
+      } else if (editingId) {
+        records = records.map((item) => {
+          if (item.id !== editingId) return item;
+          if (item.hasilKunjungan === "TAO" && item.sudahKU) {
+            return {
+              ...item,
+              namaKonsumen: cleanNama,
+              kuOutcomeStatus: selectedHasilKunjungan,
+              kuTanggal: chosenDate,
+              kuKeterangan: isBelumAdaHasil ? "" : keteranganInput.value.trim(),
+              kuHasil: selectedHasilKunjungan === "Bayar" ? hasilInput.value.trim() : ""
+            };
+          }
+          return {
+            ...item,
+            tanggalKunjungan: chosenDate,
+            namaKonsumen: cleanNama,
+            hasilKunjungan: selectedHasilKunjungan,
+            keterangan: isBelumAdaHasil ? "" : keteranganInput.value.trim(),
+            hasil: selectedHasilKunjungan === "Bayar" ? hasilInput.value.trim() : ""
+          };
+        });
+      } else {
+        records.unshift({
+          id: String(Date.now()),
+          tanggalKunjungan: chosenDate,
+          namaKonsumen: cleanNama,
+          hasilKunjungan: selectedHasilKunjungan,
+          keterangan: isBelumAdaHasil ? "" : keteranganInput.value.trim(),
+          hasil: selectedHasilKunjungan === "Bayar" ? hasilInput.value.trim() : "",
+          sudahKU: false,
+          kuOutcomeStatus: "",
+          kuTanggal: "",
+          kuKeterangan: "",
+          kuHasil: ""
+        });
+      }
+
+      saveRecords();
+      if (isEditOrKuSave) {
+        clearSearchConsumerInput();
+      }
+      resetFormState(true);
+      switchTab(selectedHasilKunjungan === "JB" ? "jb" : "riwayat");
+    });
+
+    cancelModeBtn.addEventListener("click", () => resetFormState(true));
+
+    filterHasilKunjungan.addEventListener("change", render);
+    sortOrderSelect.addEventListener("change", render);
+    dateFromInput.addEventListener("change", render);
+    dateToInput.addEventListener("change", render);
+
+    clearFilterBtn.addEventListener("click", () => {
+      clearSearchConsumerInput();
+      filterHasilKunjungan.value = "ALL";
+      sortOrderSelect.value = "DESC";
+      dateFromInput.value = "";
+      dateToInput.value = "";
+      jbPromiseDayFilterInput.value = "";
+      jbSearchInput.value = "";
+      render();
+    });
+
+
+
+    tanggalInput.value = getTodayISO();
+    syncFormFieldsVisibility(true);
+    render();
+
+    const PHOTO_STOCK_KEY = "columbus_stok_foto_v1";
+
+    const tabFotoBtn = document.getElementById("tabFotoBtn");
+    const viewFoto = document.getElementById("viewFoto");
+    const navCountFoto = document.getElementById("navCountFoto");
+
+    const standalonePhotoForm = document.getElementById("standalonePhotoForm");
+    const fotoKonsumenInput = document.getElementById("fotoKonsumenInput");
+    const fotoNamaGroup = document.getElementById("fotoNamaGroup");
+    const fotoNamaSuggestions = document.getElementById("fotoNamaSuggestions");
+    let activeFotoSuggestionIndex = -1;
+    let currentFotoSuggestions = [];
+    const cameraCaptureInput = document.getElementById("cameraCaptureInput");
+    const galleryFileInput = document.getElementById("galleryFileInput");
+
+    const fotoPreviewCard = document.getElementById("fotoPreviewCard");
+    const fotoPreviewImg = document.getElementById("fotoPreviewImg");
+    const fotoCustomNameInput = document.getElementById("fotoCustomName");
+    const fotoSourceInfo = document.getElementById("fotoSourceInfo");
+    const clearFotoBtn = document.getElementById("clearFotoBtn");
+    const fotoMenuFeedback = document.getElementById("fotoMenuFeedback");
+
+    const searchFotoStockInput = document.getElementById("searchFotoStockInput");
+    const fotoStockGroupedBox = document.getElementById("fotoStockGroupedBox");
+    const fotoStockCountTag = document.getElementById("fotoStockCountTag");
+
+    const photoModal = document.getElementById("photoModal");
+    const photoModalTitle = document.getElementById("photoModalTitle");
+    const photoModalImg = document.getElementById("photoModalImg");
+    const photoModalMeta = document.getElementById("photoModalMeta");
+    const photoModalNameInput = document.getElementById("photoModalNameInput");
+    const savePhotoRenameBtn = document.getElementById("savePhotoRenameBtn");
+    const downloadPhotoBtn = document.getElementById("downloadPhotoBtn");
+    const closePhotoModalBtn = document.getElementById("closePhotoModalBtn");
+
+    let photoStock = loadPhotoStock();
+    let currentDraftPhoto = null; // { dataUrl, fileName, sourceLabel }
+    let activeModalContext = null; // { type: 'record'|'ku'|'stock', id: string }
+
+    const _origSwitchTab = switchTab;
+    switchTab = function (tabName) {
+      const isFoto = tabName === "foto";
+      if (tabFotoBtn) {
+        tabFotoBtn.classList.toggle("is-active", isFoto);
+        tabFotoBtn.setAttribute("aria-selected", String(isFoto));
+      }
+      if (viewFoto) {
+        viewFoto.classList.toggle("is-active", isFoto);
+      }
+      if (isFoto) {
+        tabCatatBtn.classList.remove("is-active");
+        tabRiwayatBtn.classList.remove("is-active");
+        tabJbBtn.classList.remove("is-active");
+        tabKonsumenBtn.classList.remove("is-active");
+        viewCatat.classList.remove("is-active");
+        viewRiwayat.classList.remove("is-active");
+        viewJanjiBayar.classList.remove("is-active");
+        viewKonsumen.classList.remove("is-active");
+        renderFotoMenu();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      _origSwitchTab(tabName);
+    };
+
+    function loadPhotoStock() {
+      const raw = readLocalStorageItem(PHOTO_STOCK_KEY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        } catch {}
+      }
+      return [];
+    }
+
+    function savePhotoStock() {
+      writeLocalStorageItem(PHOTO_STOCK_KEY, JSON.stringify(photoStock));
+      if (navCountFoto) navCountFoto.textContent = photoStock.length;
+      if (fotoStockCountTag) fotoStockCountTag.textContent = `${photoStock.length} foto`;
+    }
+
+    function generateDefaultPhotoFilename(dateObj = new Date()) {
+      const dd = String(dateObj.getDate()).padStart(2, "0");
+      const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const yyyy = String(dateObj.getFullYear());
+      const hh = String(dateObj.getHours()).padStart(2, "0");
+      const min = String(dateObj.getMinutes()).padStart(2, "0");
+      const ss = String(dateObj.getSeconds()).padStart(2, "0");
+      return `IMG_${dd}${mm}${yyyy}_${hh}${min}${ss}.jpg`;
+    }
+
+    function sanitizePhotoFilename(rawName) {
+      let clean = String(rawName || "").trim().replace(/[\\/:*?"<>|]+/g, "_");
+      if (!clean) clean = generateDefaultPhotoFilename();
+      if (!/\.(jpg|jpeg|png|webp)$/i.test(clean)) {
+        clean += ".jpg";
+      }
+      return clean;
+    }
+
+    function addPhotoToConsumerStock(consumerName, fileName, dataUrl, statusLabel, tanggalIso) {
+      const cleanConsumer = String(consumerName || "").trim();
+      if (!cleanConsumer || !dataUrl) return;
+      const finalName = sanitizePhotoFilename(fileName);
+      const existingIdx = photoStock.findIndex(
+        (s) =>
+          String(s.consumerName || "").toLowerCase() === cleanConsumer.toLowerCase() &&
+          s.dataUrl === dataUrl
+      );
+      if (existingIdx >= 0) {
+        photoStock[existingIdx].fileName = finalName;
+        photoStock[existingIdx].statusLabel = statusLabel || photoStock[existingIdx].statusLabel;
+        photoStock[existingIdx].tanggal = tanggalIso || photoStock[existingIdx].tanggal;
+      } else {
+        photoStock.unshift({
+          id: `st_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          consumerName: cleanConsumer,
+          fileName: finalName,
+          dataUrl,
+          statusLabel: statusLabel || "Kunjungan",
+          tanggal: tanggalIso || getTodayISO()
+        });
+      }
+      savePhotoStock();
+    }
+
+    function getStockForConsumer(consumerName) {
+      const q = String(consumerName || "").trim().toLowerCase();
+      if (!q) return [];
+      return photoStock.filter((s) => String(s.consumerName || "").toLowerCase() === q);
+    }
+
+    function renderPhotoDraftCard() {
+      if (!currentDraftPhoto || !currentDraftPhoto.dataUrl) {
+        fotoPreviewCard.style.display = "none";
+        fotoPreviewImg.removeAttribute("src");
+        fotoCustomNameInput.value = "";
+        fotoSourceInfo.textContent = "";
+        return;
+      }
+      fotoPreviewCard.style.display = "flex";
+      fotoPreviewImg.src = currentDraftPhoto.dataUrl;
+      fotoCustomNameInput.value = currentDraftPhoto.fileName;
+      fotoSourceInfo.textContent = currentDraftPhoto.sourceLabel || "Foto siap disimpan";
+    }
+
+    function compressImageFile(file, sourceText, callback) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxW) {
+            h = Math.round((h * maxW) / w);
+            w = maxW;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+          callback(dataUrl, sourceText);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    cameraCaptureInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, "Dari kamera bawaan (otomatis, bisa diedit)", (dataUrl, label) => {
+        currentDraftPhoto = {
+          dataUrl,
+          fileName: generateDefaultPhotoFilename(),
+          sourceLabel: label
+        };
+        renderPhotoDraftCard();
+        cameraCaptureInput.value = "";
+      });
+    });
+
+    galleryFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, "Dari file/galeri (otomatis, bisa diedit)", (dataUrl, label) => {
+        currentDraftPhoto = {
+          dataUrl,
+          fileName: generateDefaultPhotoFilename(),
+          sourceLabel: label
+        };
+        renderPhotoDraftCard();
+        galleryFileInput.value = "";
+      });
+    });
+
+    fotoCustomNameInput.addEventListener("input", () => {
+      if (currentDraftPhoto) {
+        currentDraftPhoto.fileName = fotoCustomNameInput.value;
+      }
+    });
+
+    clearFotoBtn.addEventListener("click", () => {
+      fotoKonsumenInput.value = "";
+      closeFotoNameSuggestions();
+      currentDraftPhoto = null;
+      renderPhotoDraftCard();
+    });
+
+    standalonePhotoForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const consumerName = fotoKonsumenInput.value.trim();
+      if (!consumerName) {
+        fotoMenuFeedback.textContent = "Isi nama konsumen terlebih dahulu.";
+        fotoMenuFeedback.classList.add("is-warn");
+        return;
+      }
+      if (!currentDraftPhoto || !currentDraftPhoto.dataUrl) {
+        fotoMenuFeedback.textContent = "Ambil foto lewat kamera atau pilih file foto terlebih dahulu.";
+        fotoMenuFeedback.classList.add("is-warn");
+        return;
+      }
+
+      const finalName = sanitizePhotoFilename(
+        fotoCustomNameInput.value || currentDraftPhoto.fileName
+      );
+
+      ensureCustomerInMaster(consumerName, "", false);
+      addPhotoToConsumerStock(
+        consumerName,
+        finalName,
+        currentDraftPhoto.dataUrl,
+        "",
+        ""
+      );
+
+      currentDraftPhoto = null;
+      renderPhotoDraftCard();
+      renderFotoMenu();
+      render();
+
+      fotoMenuFeedback.textContent = `✓ Foto "${finalName}" tersimpan ke stok ${consumerName}.`;
+      fotoMenuFeedback.classList.remove("is-warn");
+    });
+
+    function useStockPhotoForVisit(stockId) {
+      const found = photoStock.find((s) => s.id === stockId);
+      if (!found) return;
+      switchTab("catat");
+      namaInput.value = found.consumerName;
+      if (!tanggalInput.value) tanggalInput.value = getTodayISO();
+      fotoMenuFeedback.textContent = "";
+    }
+
+    function deleteStockPhoto(stockId) {
+      photoStock = photoStock.filter((s) => s.id !== stockId);
+      savePhotoStock();
+      renderFotoMenu();
+    }
+
+    let quickAddConsumerTarget = "";
+    let openQuickPopoverKey = "";
+
+    const quickCameraInput = document.createElement("input");
+    quickCameraInput.type = "file";
+    quickCameraInput.accept = "image/*";
+    quickCameraInput.setAttribute("capture", "environment");
+    quickCameraInput.style.display = "none";
+    document.body.appendChild(quickCameraInput);
+
+    const quickFileInput = document.createElement("input");
+    quickFileInput.type = "file";
+    quickFileInput.accept = "image/*";
+    quickFileInput.style.display = "none";
+    document.body.appendChild(quickFileInput);
+
+    function toggleQuickAddPopover(consumerName, event) {
+      if (event) event.stopPropagation();
+      const cleanName = String(consumerName || "").trim();
+      if (!cleanName) return;
+      openQuickPopoverKey = openQuickPopoverKey === cleanName ? "" : cleanName;
+      renderFotoMenu();
+    }
+
+    function pickQuickAddSource(consumerName, sourceType, event) {
+      if (event) event.stopPropagation();
+      quickAddConsumerTarget = String(consumerName || "").trim();
+      openQuickPopoverKey = "";
+      renderFotoMenu();
+      if (!quickAddConsumerTarget) return;
+      if (sourceType === "camera") {
+        quickCameraInput.value = "";
+        quickCameraInput.click();
+      } else {
+        quickFileInput.value = "";
+        quickFileInput.click();
+      }
+    }
+
+    function handleQuickStockFileSelected(e) {
+      const file = e.target.files && e.target.files[0];
+      const targetName = quickAddConsumerTarget;
+      quickAddConsumerTarget = "";
+      if (!file || !targetName) return;
+
+      compressImageFile(file, "Ditambahkan dari Stok Foto per Konsumen", (dataUrl) => {
+        const finalName = generateDefaultPhotoFilename();
+        ensureCustomerInMaster(targetName, "", false);
+        addPhotoToConsumerStock(targetName, finalName, dataUrl, "", "");
+        renderFotoMenu();
+        render();
+        if (fotoMenuFeedback) {
+          fotoMenuFeedback.textContent = `✓ Foto "${finalName}" ditambahkan ke stok ${targetName}.`;
+          fotoMenuFeedback.classList.remove("is-warn");
+        }
+      });
+      e.target.value = "";
+    }
+
+    quickCameraInput.addEventListener("change", handleQuickStockFileSelected);
+    quickFileInput.addEventListener("change", handleQuickStockFileSelected);
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".quick-add-wrap") && openQuickPopoverKey) {
+        openQuickPopoverKey = "";
+        renderFotoMenu();
+      }
+    });
+
+    function renderFotoMenu() {
+      savePhotoStock();
+      if (fotoNamaSuggestions && fotoNamaSuggestions.classList.contains("is-open")) {
+        renderFotoNameSuggestions();
+      }
+
+      const typedNameQuery = fotoKonsumenInput ? fotoKonsumenInput.value.trim().toLowerCase() : "";
+      const stockSearchQuery = searchFotoStockInput ? searchFotoStockInput.value.trim().toLowerCase() : "";
+      const activeQuery = typedNameQuery || stockSearchQuery;
+
+      if (!activeQuery) {
+        fotoStockGroupedBox.innerHTML = `<div class="customer-note">Ketik nama konsumen pada kolom di samping untuk menampilkan saran nama dan stok fotonya.</div>`;
+        return;
+      }
+
+      const candidateNames = getAllCandidateNames().map((c) => c.nama);
+
+      const grouped = new Map();
+      for (const name of candidateNames) {
+        grouped.set(name, []);
+      }
+
+      for (const item of photoStock) {
+        const key = String(item.consumerName || "").trim() || "Tanpa Nama";
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(item);
+      }
+
+      const entries = Array.from(grouped.entries()).filter(([consumerName, items]) => {
+        const nameMatch = String(consumerName || "").toLowerCase().includes(activeQuery);
+        const itemMatch = items.some(
+          (s) =>
+            String(s.fileName || "").toLowerCase().includes(activeQuery) ||
+            String(s.statusLabel || "").toLowerCase().includes(activeQuery)
+        );
+        return nameMatch || itemMatch;
+      });
+
+      if (entries.length === 0) {
+        fotoStockGroupedBox.innerHTML = `<div class="customer-note">Tidak ada konsumen atau foto yang cocok dengan pencarian.</div>`;
+        return;
+      }
+
+      fotoStockGroupedBox.innerHTML = entries
+        .map(
+          ([consumerName, items]) => `
+            <div class="customer-row" style="flex-direction:column;align-items:stretch;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong>${escapeHtml(consumerName)}</strong>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="count-tag">${items.length} foto</span>
+                  <div class="quick-add-wrap">
+                    <button
+                      type="button"
+                      class="btn-mini-pick"
+                      onclick="toggleQuickAddPopover('${escapeHtml(consumerName)}', event)"
+                    >
+                      + Tambah Foto
+                    </button>
+                    <div class="quick-add-popover ${openQuickPopoverKey === consumerName ? "is-open" : ""}" role="menu">
+                      <button
+                        type="button"
+                        class="quick-add-option-btn"
+                        onclick="pickQuickAddSource('${escapeHtml(consumerName)}', 'camera', event)"
+                      >
+                        1. Buka Kamera HP
+                      </button>
+                      <button
+                        type="button"
+                        class="quick-add-option-btn"
+                        onclick="pickQuickAddSource('${escapeHtml(consumerName)}', 'file', event)"
+                      >
+                        2. Dari File
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              ${
+                items.length > 0
+                  ? `<div class="stock-grid" style="margin-top:8px;">
+                      ${items
+                        .map(
+                          (st) => `
+                            <div class="stock-card">
+                              <img src="${st.dataUrl}" alt="${escapeHtml(st.fileName)}" onclick="openPhotoModal('stock', '${escapeHtml(st.id)}')" />
+                              <div class="stock-card-name">${escapeHtml(st.fileName)}</div>
+                              ${st.statusLabel || st.tanggal ? `<div class="stock-card-sub">${escapeHtml([st.statusLabel, st.tanggal].filter(Boolean).join(" · "))}</div>` : ""}
+                              <div style="display:flex;gap:4px;margin-top:4px;flex-wrap:wrap;">
+                                <button type="button" class="btn-mini-pick" style="flex:1;" onclick="openPhotoModal('stock', '${escapeHtml(st.id)}')">Edit Nama</button>
+                                <button type="button" class="btn-mini-pick" onclick="useStockPhotoForVisit('${escapeHtml(st.id)}')">Kunjungan</button>
+                                <button type="button" class="btn-mini-del" onclick="deleteStockPhoto('${escapeHtml(st.id)}')">Hapus</button>
+                              </div>
+                            </div>
+                          `
+                        )
+                        .join("")}
+                    </div>`
+                  : `<div class="customer-note" style="margin-top:6px;">Belum ada foto untuk konsumen ini.</div>`
+              }
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function closeFotoNameSuggestions() {
+      activeFotoSuggestionIndex = -1;
+      currentFotoSuggestions = [];
+      if (fotoNamaSuggestions) {
+        fotoNamaSuggestions.classList.remove("is-open");
+        fotoNamaSuggestions.innerHTML = "";
+      }
+      if (fotoKonsumenInput) {
+        fotoKonsumenInput.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    function applySuggestedFotoCustomer(index) {
+      const chosen = currentFotoSuggestions[index];
+      if (!chosen) return;
+      fotoKonsumenInput.value = chosen.nama;
+      closeFotoNameSuggestions();
+      renderFotoMenu();
+    }
+
+    function renderFotoNameSuggestions() {
+      if (!fotoKonsumenInput || !fotoNamaSuggestions) return;
+      const query = fotoKonsumenInput.value.trim().toLowerCase();
+      if (!query) {
+        closeFotoNameSuggestions();
+        return;
+      }
+      const candidates = getAllCandidateNames();
+
+      const startsWithMatches = [];
+      const includesMatches = [];
+
+      for (const item of candidates) {
+        const lower = item.nama.toLowerCase();
+        if (query && lower === query) continue;
+        if (!query || lower.startsWith(query)) {
+          startsWithMatches.push(item);
+        } else if (
+          lower.includes(query) ||
+          (item.catatan && item.catatan.toLowerCase().includes(query))
+        ) {
+          includesMatches.push(item);
+        }
+      }
+
+      currentFotoSuggestions = [...startsWithMatches, ...includesMatches].slice(0, 10);
+      activeFotoSuggestionIndex = -1;
+
+      if (currentFotoSuggestions.length === 0) {
+        closeFotoNameSuggestions();
+        return;
+      }
+
+      fotoNamaSuggestions.innerHTML = currentFotoSuggestions
+        .map(
+          (item, idx) => `
+            <button
+              type="button"
+              class="autocomplete-item"
+              role="option"
+              aria-selected="false"
+              onmousedown="event.preventDefault(); applySuggestedFotoCustomer(${idx})"
+              onclick="applySuggestedFotoCustomer(${idx})"
+            >
+              <span class="autocomplete-name">${escapeHtml(item.nama)}</span>
+              ${item.catatan ? `<span class="autocomplete-note">${escapeHtml(item.catatan)}</span>` : ""}
+            </button>
+          `
+        )
+        .join("");
+
+      fotoNamaSuggestions.classList.add("is-open");
+      fotoKonsumenInput.setAttribute("aria-expanded", "true");
+    }
+
+    function highlightFotoSuggestionItem() {
+      const items = fotoNamaSuggestions.querySelectorAll(".autocomplete-item");
+      items.forEach((el, idx) => {
+        const isActive = idx === activeFotoSuggestionIndex;
+        el.classList.toggle("is-active", isActive);
+        el.setAttribute("aria-selected", String(isActive));
+        if (isActive) {
+          el.scrollIntoView({ block: "nearest" });
+        }
+      });
+    }
+
+    if (fotoKonsumenInput) {
+      fotoKonsumenInput.addEventListener("input", () => {
+        renderFotoNameSuggestions();
+        renderFotoMenu();
+      });
+      fotoKonsumenInput.addEventListener("focus", () => {
+        fotoKonsumenInput.value = "";
+        closeFotoNameSuggestions();
+        renderFotoMenu();
+      });
+      fotoKonsumenInput.addEventListener("keydown", (e) => {
+        if (!fotoNamaSuggestions.classList.contains("is-open") || currentFotoSuggestions.length === 0) {
+          return;
+        }
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          activeFotoSuggestionIndex = (activeFotoSuggestionIndex + 1) % currentFotoSuggestions.length;
+          highlightFotoSuggestionItem();
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          activeFotoSuggestionIndex =
+            (activeFotoSuggestionIndex - 1 + currentFotoSuggestions.length) % currentFotoSuggestions.length;
+          highlightFotoSuggestionItem();
+        } else if (e.key === "Enter" && activeFotoSuggestionIndex >= 0) {
+          e.preventDefault();
+          applySuggestedFotoCustomer(activeFotoSuggestionIndex);
+        } else if (e.key === "Escape") {
+          closeFotoNameSuggestions();
+        }
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (fotoNamaGroup && !fotoNamaGroup.contains(e.target)) {
+        closeFotoNameSuggestions();
+      }
+    });
+
+    if (searchFotoStockInput) {
+      searchFotoStockInput.addEventListener("input", renderFotoMenu);
+    }
+
+    function openPhotoModal(type, id) {
+      let item = null;
+      let dataUrl = "";
+      let fileName = "";
+      let metaText = "";
+
+      if (type === "record") {
+        item = records.find((r) => r.id === id);
+        if (!item || !item.fotoData) return;
+        dataUrl = item.fotoData;
+        fileName = item.fotoNama || generateDefaultPhotoFilename();
+        metaText = `${item.namaKonsumen} · ${item.hasilKunjungan} · ${formatDateWithDay(item.tanggalKunjungan, "-")}`;
+      } else if (type === "ku") {
+        item = records.find((r) => r.id === id);
+        if (!item || !item.kuFotoData) return;
+        dataUrl = item.kuFotoData;
+        fileName = item.kuFotoNama || generateDefaultPhotoFilename();
+        metaText = `${item.namaKonsumen} · Tindak Lanjut KU (${item.kuOutcomeStatus || "KU"}) · ${formatDateWithDay(item.kuTanggal || item.tanggalKunjungan, "-")}`;
+      } else if (type === "stock") {
+        item = photoStock.find((s) => s.id === id);
+        if (!item || !item.dataUrl) return;
+        dataUrl = item.dataUrl;
+        fileName = item.fileName || generateDefaultPhotoFilename();
+        metaText = `Stok Foto · ${item.consumerName}`;
+      }
+
+      activeModalContext = { type, id };
+      photoModalTitle.textContent = "Detail & Edit Nama Foto";
+      photoModalImg.src = dataUrl;
+      photoModalMeta.textContent = metaText;
+      photoModalNameInput.value = fileName;
+      photoModal.classList.add("is-open");
+    }
+
+    function closePhotoModal() {
+      photoModal.classList.remove("is-open");
+      activeModalContext = null;
+    }
+
+    closePhotoModalBtn.addEventListener("click", closePhotoModal);
+    photoModal.addEventListener("click", (e) => {
+      if (e.target === photoModal) closePhotoModal();
+    });
+
+    savePhotoRenameBtn.addEventListener("click", () => {
+      if (!activeModalContext) return;
+      const newName = sanitizePhotoFilename(photoModalNameInput.value);
+      photoModalNameInput.value = newName;
+      const { type, id } = activeModalContext;
+
+      if (type === "record") {
+        records = records.map((r) => (r.id === id ? { ...r, fotoNama: newName } : r));
+        saveRecords();
+      } else if (type === "ku") {
+        records = records.map((r) => (r.id === id ? { ...r, kuFotoNama: newName } : r));
+        saveRecords();
+      } else if (type === "stock") {
+        photoStock = photoStock.map((s) => (s.id === id ? { ...s, fileName: newName } : s));
+        savePhotoStock();
+      }
+      renderFotoMenu();
+      render();
+    });
+
+    downloadPhotoBtn.addEventListener("click", () => {
+      const srcUrl = photoModalImg.src;
+      if (!srcUrl) return;
+      const fileName = sanitizePhotoFilename(photoModalNameInput.value);
+      const a = document.createElement("a");
+      a.href = srcUrl;
+      a.download = fileName;
+      a.click();
+    });
+
+    const _origRenderCustomerMaster = renderCustomerMaster;
+    renderCustomerMaster = function () {
+      _origRenderCustomerMaster();
+      if (navCountFoto) navCountFoto.textContent = photoStock.length;
+      const rows = customerListBox.querySelectorAll(".customer-row");
+      const q = searchCustomerInput.value.trim().toLowerCase();
+      const filteredCustomers = customers.filter((c) => {
+        const namaMatch = String(c.nama || "").toLowerCase().includes(q);
+        const noteMatch = String(c.catatan || "").toLowerCase().includes(q);
+        return !q || namaMatch || noteMatch;
+      });
+      rows.forEach((rowEl, idx) => {
+        const cust = filteredCustomers[idx];
+        if (!cust) return;
+        const cStock = getStockForConsumer(cust.nama);
+        if (cStock.length > 0) {
+          const badgeWrap = document.createElement("div");
+          badgeWrap.style.marginTop = "6px";
+          badgeWrap.style.display = "flex";
+          badgeWrap.style.flexWrap = "wrap";
+          badgeWrap.style.gap = "6px";
+          cStock.forEach((st) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn btn-photo";
+            btn.textContent = `Foto: ${st.fileName}`;
+            btn.onclick = () => openPhotoModal("stock", st.id);
+            badgeWrap.appendChild(btn);
+          });
+          const infoEl = rowEl.querySelector(".customer-info");
+          if (infoEl) infoEl.appendChild(badgeWrap);
+        }
+      });
+    };
+
+    const _origRender = render;
+    render = function () {
+      _origRender();
+      if (navCountFoto) navCountFoto.textContent = photoStock.length;
+      if (viewFoto && viewFoto.classList.contains("is-active")) {
+        renderFotoMenu();
+      }
+    };
+
+    renderFotoMenu();
+
+
+                const installAppBanner = document.getElementById("installAppBanner");
+    const installAppBtn = document.getElementById("installAppBtn");
+    const installAppHint = document.getElementById("installAppHint");
+
+
+
+
+    let deferredInstallPrompt = null;
+    try {
+      const iconCanvas = document.createElement("canvas");
+      iconCanvas.width = 192;
+      iconCanvas.height = 192;
+      const ictx = iconCanvas.getContext("2d");
+      let pngIconUrl = "";
+      if (ictx) {
+        ictx.fillStyle = "#0f3d75";
+        ictx.beginPath();
+        ictx.roundRect(0, 0, 192, 192, 36);
+        ictx.fill();
+        ictx.fillStyle = "#f59e0b";
+        ictx.font = "bold 92px system-ui, sans-serif";
+        ictx.textAlign = "center";
+        ictx.textBaseline = "middle";
+        ictx.fillText("C", 96, 102);
+        pngIconUrl = iconCanvas.toDataURL("image/png");
+      }
+
+      const manifestObj = {
+        name: "Riwayat Kunjungan Kolektor - Columbus",
+        short_name: "Columbus",
+        start_url: window.location.href,
+        scope: "./",
+        display: "standalone",
+        background_color: "#f1f5f9",
+        theme_color: "#0f3d75",
+        icons: pngIconUrl
+          ? [
+              {
+                src: pngIconUrl,
+                sizes: "192x192",
+                type: "image/png",
+                purpose: "any"
+              }
+            ]
+          : []
+      };
+      const manifestLink = document.getElementById("pwaManifestLink");
+      if (manifestLink) {
+        manifestLink.href =
+          "data:application/manifest+json;charset=utf-8," +
+          encodeURIComponent(JSON.stringify(manifestObj));
+      }
+    } catch {}
+
+    const isIosDevice = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
+    const isStandaloneMode =
+      window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+    function refreshInstallBannerUI() {
+      if (!installAppBanner || isStandaloneMode) return;
+      installAppBanner.style.display = "flex";
+      if (isIosDevice) {
+        if (installAppBtn) installAppBtn.style.display = "none";
+        if (installAppHint) {
+          installAppHint.textContent =
+            "Di Safari iPhone: tap tombol Bagikan (kotak panah atas) lalu pilih 'Tambah ke Layar Utama'.";
+        }
+        return;
+      }
+
+      if (deferredInstallPrompt) {
+        if (installAppBtn) installAppBtn.style.display = "inline-flex";
+        if (installAppHint) {
+          installAppHint.textContent =
+            "Tap tombol 'Install App' untuk memasang pintasan aplikasi ke layar utama HP.";
+        }
+      } else {
+        if (installAppBtn) installAppBtn.style.display = "none";
+        if (installAppHint) {
+          if (window.location.protocol === "file:") {
+            installAppHint.textContent =
+              "File dibuka langsung (file://): buka lewat server lokal/HTTPS atau tap menu Chrome (⋮) → 'Tambahkan ke layar utama'.";
+          } else {
+            installAppHint.textContent =
+              "Tap menu browser (⋮) lalu pilih 'Tambahkan ke layar utama' / 'Install aplikasi'.";
+          }
+        }
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      refreshInstallBannerUI();
+    });
+
+    if (installAppBtn) {
+      installAppBtn.addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        refreshInstallBannerUI();
+      });
+    }
+
+    refreshInstallBannerUI();
+
+  </script>
+</body>
+</html>
