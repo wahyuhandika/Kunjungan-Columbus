@@ -14,7 +14,6 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>
-        // Konfigurasi palet biru tua (#0f2347) dan aksen emas (#d4af37)
         tailwind.config = {
             theme: {
                 extend: {
@@ -49,7 +48,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Sembunyikan scrollbar horizontal pada daftar pil filter */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -58,7 +56,6 @@
             scrollbar-width: none;
         }
 
-        /* Fokus aksesibilitas yang konsisten */
         button:focus-visible,
         input:focus-visible,
         select:focus-visible,
@@ -67,7 +64,7 @@
             outline-offset: 2px;
         }
 
-        @keyframes toastUp {
+        @keyframes toastSlide {
             from {
                 opacity: 0;
                 transform: translate(-50%, 10px);
@@ -78,54 +75,46 @@
             }
         }
 
-        .toast-show {
-            animation: toastUp 0.2s ease-out forwards;
+        .toast-visible {
+            animation: toastSlide 0.2s ease-out forwards;
         }
     </style>
 </head>
 <body class="min-h-screen bg-[#eef2f7] text-slate-900 pb-28">
     <!-- Wadah Utama Aplikasi -->
-    <div id="appContainer" class="max-w-3xl mx-auto min-h-screen bg-slate-50 shadow-xl flex flex-col relative">
+    <div id="appShell" class="max-w-3xl mx-auto min-h-screen bg-slate-50 shadow-xl flex flex-col relative">
 
         <!-- =========================================================
-             1. HEADER & NAVIGASI
+             1. HEADER ATAS RINGKAS
+             (Hanya tombol Menu di kiri & baris filter tanggal di bawahnya)
              ========================================================= -->
-        <header id="mainHeader" class="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white px-4 sm:px-6 pt-5 pb-16 rounded-b-3xl shadow-md relative overflow-hidden">
-            <!-- Dekorasi aksen emas halus -->
+        <header id="topHeader" class="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white px-4 sm:px-6 pt-5 pb-16 rounded-b-3xl shadow-md relative overflow-hidden">
+            <!-- Dekorasi halus emas -->
             <div class="pointer-events-none absolute -right-12 -top-12 w-44 h-44 rounded-full bg-gold-400/15 blur-2xl"></div>
             <div class="pointer-events-none absolute -left-10 bottom-0 w-36 h-36 rounded-full bg-gold-300/10 blur-xl"></div>
 
-            <!-- Baris Atas: Tombol Sidebar, Judul & Kolektor Terkunci, Tombol Dashboard & Badge Aktif -->
-            <div class="flex items-start justify-between gap-2.5 relative z-10">
-                <div class="flex items-start gap-2.5 min-w-0">
-                    <button
-                        type="button"
-                        id="btnOpenSidebar"
-                        aria-label="Buka Menu Sidebar"
-                        class="inline-flex items-center gap-1.5 bg-navy-950/75 hover:bg-navy-800 active:bg-navy-950 text-white border border-gold-400/70 px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer shrink-0"
-                    >
-                        <i data-lucide="menu" class="w-4 h-4 text-gold-400 pointer-events-none"></i>
-                        <span class="pointer-events-none">Menu</span>
-                    </button>
-
-                    <div class="min-w-0">
-                        <h1 class="text-sm sm:text-lg font-extrabold tracking-tight leading-snug truncate">
-                            Riwayat Kunjungan Kolektor Columbus
-                        </h1>
-                    </div>
-                </div>
+            <!-- Baris Atas: Tombol Menu (kiri) -->
+            <div class="flex items-center justify-between relative z-10">
+                <button
+                    type="button"
+                    id="btnOpenSidebar"
+                    aria-label="Buka Menu Sidebar"
+                    class="inline-flex items-center gap-2 bg-navy-950/80 hover:bg-navy-800 active:bg-navy-950 text-white border border-gold-400/75 px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer shadow-xs"
+                >
+                    <i data-lucide="menu" class="w-4 h-4 text-gold-400 pointer-events-none"></i>
+                    <span class="pointer-events-none">Menu</span>
+                </button>
             </div>
 
-            <!-- Baris Filter Tanggal: Input Tanggal, Hari Ini, Semua -->
-            <div class="mt-4 bg-navy-950/55 backdrop-blur-xs border border-gold-400/25 rounded-2xl p-2.5 flex flex-wrap items-center justify-between gap-2 relative z-10">
+            <!-- Baris Filter Tanggal: Tanggal:, Date Picker, Hari Ini, Semua -->
+            <div class="mt-4 bg-navy-950/60 backdrop-blur-xs border border-gold-400/25 rounded-2xl p-2.5 flex flex-wrap items-center justify-between gap-2 relative z-10">
                 <div class="flex items-center gap-2 min-w-0">
                     <i data-lucide="calendar" class="w-4 h-4 text-gold-400 shrink-0"></i>
-                    <span class="text-xs font-semibold text-slate-200 shrink-0">Tanggal:</span>
+                    <label for="filterDateInput" class="text-xs font-semibold text-slate-200 shrink-0">Tanggal:</label>
                     <input
                         type="date"
                         id="filterDateInput"
-                        aria-label="Filter Tanggal Kunjungan"
-                        class="bg-navy-900 text-white border border-white/20 focus:border-gold-400 rounded-xl px-2.5 py-1 text-xs font-semibold cursor-pointer"
+                        class="bg-navy-900 text-white border border-white/20 focus:border-gold-400 rounded-xl px-2.5 py-1.5 text-xs font-semibold cursor-pointer"
                     >
                 </div>
 
@@ -149,12 +138,12 @@
         </header>
 
         <!-- =========================================================
-             3. DASHBOARD & 7 KATEGORI
+             3. DASHBOARD RINGKASAN & 7 KATEGORI
              ========================================================= -->
         <main class="flex-1">
             <section id="dashboardSection" class="px-4 sm:px-6 -mt-12 relative z-10 scroll-mt-4">
                 <div id="dashboardCard" class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border border-slate-200/90 transition">
-                    <!-- Kartu TOTAL TERKUMPUL (Rupiah) -->
+                    <!-- Kartu TOTAL TERKUMPUL -->
                     <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
                         <div class="min-w-0">
                             <span id="dashboardPeriodBadge" class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-navy-900 bg-gold-100 border border-gold-400/50 px-2.5 py-0.5 rounded-full">
@@ -173,40 +162,40 @@
                         </div>
                     </div>
 
-                    <!-- 7 Kotak Ringkasan Interaktif: BAYAR, JB, TAO, KU, BATAL, COMPLAIN, TARIK BARANG -->
+                    <!-- Grid 7 Kotak Ringkasan Interaktif -->
                     <div id="dashboardStatusGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
-                        <button type="button" data-dashboard-status="BAYAR" class="dash-status-box text-left p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer">
-                            <div id="dashCount-BAYAR" class="text-xl font-extrabold text-emerald-700">0</div>
+                        <button type="button" data-dash-cat="BAYAR" class="dash-cat-card text-left p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer">
+                            <div id="countBox-BAYAR" class="text-xl font-extrabold text-emerald-700">0</div>
                             <div class="text-xs font-extrabold text-emerald-950 tracking-wide mt-0.5">BAYAR</div>
                         </button>
 
-                        <button type="button" data-dashboard-status="JB" class="dash-status-box text-left p-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 transition cursor-pointer">
-                            <div id="dashCount-JB" class="text-xl font-extrabold text-amber-700">0</div>
+                        <button type="button" data-dash-cat="JB" class="dash-cat-card text-left p-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 transition cursor-pointer">
+                            <div id="countBox-JB" class="text-xl font-extrabold text-amber-700">0</div>
                             <div class="text-xs font-extrabold text-amber-950 tracking-wide mt-0.5">JB</div>
                         </button>
 
-                        <button type="button" data-dashboard-status="TAO" class="dash-status-box text-left p-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition cursor-pointer">
-                            <div id="dashCount-TAO" class="text-xl font-extrabold text-slate-700">0</div>
+                        <button type="button" data-dash-cat="TAO" class="dash-cat-card text-left p-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition cursor-pointer">
+                            <div id="countBox-TAO" class="text-xl font-extrabold text-slate-700">0</div>
                             <div class="text-xs font-extrabold text-slate-900 tracking-wide mt-0.5">TAO</div>
                         </button>
 
-                        <button type="button" data-dashboard-status="KU" class="dash-status-box text-left p-3 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 transition cursor-pointer">
-                            <div id="dashCount-KU" class="text-xl font-extrabold text-sky-700">0</div>
+                        <button type="button" data-dash-cat="KU" class="dash-cat-card text-left p-3 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 transition cursor-pointer">
+                            <div id="countBox-KU" class="text-xl font-extrabold text-sky-700">0</div>
                             <div class="text-xs font-extrabold text-sky-950 tracking-wide mt-0.5">KU</div>
                         </button>
 
-                        <button type="button" data-dashboard-status="BATAL" class="dash-status-box text-left p-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 transition cursor-pointer">
-                            <div id="dashCount-BATAL" class="text-xl font-extrabold text-rose-700">0</div>
+                        <button type="button" data-dash-cat="BATAL" class="dash-cat-card text-left p-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 transition cursor-pointer">
+                            <div id="countBox-BATAL" class="text-xl font-extrabold text-rose-700">0</div>
                             <div class="text-xs font-extrabold text-rose-950 tracking-wide mt-0.5">BATAL</div>
                         </button>
 
-                        <button type="button" data-dashboard-status="COMPLAIN" class="dash-status-box text-left p-3 rounded-2xl bg-orange-50 hover:bg-orange-100 border border-orange-200 transition cursor-pointer">
-                            <div id="dashCount-COMPLAIN" class="text-xl font-extrabold text-orange-700">0</div>
+                        <button type="button" data-dash-cat="COMPLAIN" class="dash-cat-card text-left p-3 rounded-2xl bg-orange-50 hover:bg-orange-100 border border-orange-200 transition cursor-pointer">
+                            <div id="countBox-COMPLAIN" class="text-xl font-extrabold text-orange-700">0</div>
                             <div class="text-xs font-extrabold text-orange-950 tracking-wide mt-0.5">COMPLAIN</div>
                         </button>
 
-                        <button type="button" data-dashboard-status="TARIK BARANG" class="dash-status-box col-span-2 sm:col-span-2 text-left p-3 rounded-2xl bg-purple-50 hover:bg-purple-100 border border-purple-200 transition cursor-pointer">
-                            <div id="dashCount-TARIK BARANG" class="text-xl font-extrabold text-purple-700">0</div>
+                        <button type="button" data-dash-cat="TARIK BARANG" class="dash-cat-card col-span-2 sm:col-span-2 text-left p-3 rounded-2xl bg-purple-50 hover:bg-purple-100 border border-purple-200 transition cursor-pointer">
+                            <div id="countBox-TARIK BARANG" class="text-xl font-extrabold text-purple-700">0</div>
                             <div class="text-xs font-extrabold text-purple-950 tracking-wide mt-0.5">TARIK BARANG</div>
                         </button>
                     </div>
@@ -214,63 +203,63 @@
             </section>
 
             <!-- =========================================================
-                 4. PENCARIAN & DAFTAR RIWAYAT
+                 4. PENCARIAN & DAFTAR RIWAYAT KUNJUNGAN
                  ========================================================= -->
             <section id="historySection" class="px-4 sm:px-6 mt-5 space-y-3.5">
-                <!-- Kolom Pencarian Saja (Tanpa Tombol Ekspor WA/Excel) -->
+                <!-- Kolom Pencarian Saja (Tanpa Tombol Salin WA & Ekspor Excel/CSV) -->
                 <div class="relative">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     <input
                         type="search"
                         id="searchVisitInput"
-                        placeholder="Cari nama konsumen, alamat, barang, atau catatan..."
+                        placeholder="Cari nama nasabah, no. kontrak, atau catatan..."
                         aria-label="Cari riwayat kunjungan"
                         class="w-full bg-white text-slate-900 placeholder-slate-400 border border-slate-200 focus:border-navy-900 rounded-2xl pl-10 pr-10 py-3 text-sm font-medium shadow-xs"
                     >
                     <button
                         type="button"
                         id="btnClearSearch"
-                        aria-label="Hapus kata kunci pencarian"
+                        aria-label="Hapus kata kunci"
                         class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 rounded-lg cursor-pointer"
                     >
                         <i data-lucide="x" class="w-4 h-4 pointer-events-none"></i>
                     </button>
                 </div>
 
-                <!-- Pil Filter 7 Kategori -->
-                <div id="categoryFilterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filter Kategori">
-                    <!-- Diisi via JavaScript -->
+                <!-- Baris Pil Filter Horizontal -->
+                <div id="categoryFilterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filter Kategori Kunjungan">
+                    <!-- Diisi lewat JavaScript -->
                 </div>
 
                 <!-- Judul Daftar Riwayat -->
                 <div class="flex items-center justify-between pt-1">
-                    <h2 id="visitListTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
-                        DAFTAR KUNJUNGAN (0)
+                    <h2 id="visitListHeading" class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                        DAFTAR RIWAYAT KUNJUNGAN (0)
                     </h2>
                     <button
                         type="button"
-                        id="btnResetFilters"
+                        id="btnResetFilter"
                         class="hidden text-xs font-bold text-navy-900 hover:underline cursor-pointer"
                     >
                         Reset Filter
                     </button>
                 </div>
 
-                <!-- Daftar Kartu Riwayat -->
-                <div id="visitCardsContainer" class="space-y-3">
-                    <!-- Dirender via JavaScript -->
+                <!-- Wadah Kartu Riwayat Kunjungan -->
+                <div id="visitCardsList" class="space-y-3">
+                    <!-- Dirender lewat JavaScript -->
                 </div>
             </section>
         </main>
 
         <!-- =========================================================
-             5. BAR AKSI BAWAH (Tombol Utama "Kunjungan & Konsumen")
+             5. BAR AKSI BAWAH ("Kunjungan & Konsumen")
              ========================================================= -->
         <div id="bottomActionBar" class="fixed bottom-0 left-0 right-0 z-30 pointer-events-none">
             <div class="max-w-3xl mx-auto px-4 sm:px-6 pb-4 pt-2 flex items-center justify-center">
                 <button
                     type="button"
-                    id="btnBottomMainMenu"
+                    id="btnOpenCenterMenu"
                     aria-haspopup="dialog"
                     aria-expanded="false"
                     aria-controls="centerMenuModal"
@@ -286,7 +275,7 @@
     </div>
 
     <!-- =========================================================
-         POPUP TENGAH LAYAR (2 Pilihan Utama: Tambahkan Konsumen & Catat Kunjungan)
+         5B. POPUP MODAL TENGAH LAYAR (2 Pilihan Menu)
          ========================================================= -->
     <div
         id="centerMenuModal"
@@ -298,7 +287,7 @@
         <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border-2 border-gold-400/80 overflow-hidden">
             <div class="bg-gradient-to-r from-navy-950 to-navy-900 text-white px-5 py-4 flex items-center justify-between gap-3">
                 <div>
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-gold-400">Menu Pilihan</span>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-gold-400">Menu Aksi Cepat</span>
                     <h2 id="centerMenuTitle" class="text-base font-extrabold mt-0.5">Kunjungan &amp; Konsumen</h2>
                 </div>
                 <button
@@ -312,9 +301,10 @@
             </div>
 
             <div class="p-4 sm:p-5 space-y-3">
+                <!-- Pilihan 1: Tambahkan Konsumen -->
                 <button
                     type="button"
-                    id="choiceBtnAddConsumer"
+                    id="btnChoiceAddConsumer"
                     class="w-full flex items-center gap-3.5 p-4 rounded-2xl bg-slate-50 hover:bg-navy-50 active:bg-blue-100 border-2 border-slate-200 hover:border-navy-900 text-left transition cursor-pointer group"
                 >
                     <span class="w-12 h-12 rounded-2xl bg-navy-900 group-hover:bg-navy-800 text-gold-400 flex items-center justify-center shrink-0 shadow-xs pointer-events-none">
@@ -322,16 +312,17 @@
                     </span>
                     <div class="min-w-0 flex-1 pointer-events-none">
                         <div class="text-sm sm:text-base font-extrabold text-navy-900">Tambahkan Konsumen</div>
-                        <div id="centerConsumerCountText" class="text-xs text-slate-600 mt-0.5">
-                            Input 7 data konsumen &amp; daftar tersimpan
+                        <div id="centerConsumerSummary" class="text-xs text-slate-600 mt-0.5">
+                            Input data konsumen &amp; daftar tersimpan
                         </div>
                     </div>
                     <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:text-navy-900 shrink-0 pointer-events-none"></i>
                 </button>
 
+                <!-- Pilihan 2: Catat Kunjungan -->
                 <button
                     type="button"
-                    id="choiceBtnRecordVisit"
+                    id="btnChoiceRecordVisit"
                     class="w-full flex items-center gap-3.5 p-4 rounded-2xl bg-navy-900 hover:bg-navy-800 active:bg-navy-950 border-2 border-gold-400 text-left transition cursor-pointer shadow-md"
                 >
                     <span class="w-12 h-12 rounded-2xl bg-gold-400 text-navy-950 flex items-center justify-center shrink-0 shadow-xs pointer-events-none">
@@ -340,7 +331,7 @@
                     <div class="min-w-0 flex-1 pointer-events-none">
                         <div class="text-sm sm:text-base font-extrabold text-white">Catat Kunjungan</div>
                         <div class="text-xs text-slate-200 mt-0.5">
-                            Catat hasil kunjungan (7 kategori)
+                            Input hasil kunjungan lapangan (7 kategori)
                         </div>
                     </div>
                     <i data-lucide="chevron-right" class="w-5 h-5 text-gold-400 shrink-0 pointer-events-none"></i>
@@ -350,10 +341,10 @@
     </div>
 
     <!-- =========================================================
-         2. SIDEBAR DRAWER ACCORDION
+         2. SIDEBAR DRAWER ACCORDION (Slide-out dari kiri)
          ========================================================= -->
     <div
-        id="sidebarOverlay"
+        id="sidebarBackdrop"
         class="hidden pointer-events-none fixed inset-0 bg-slate-950/55 backdrop-blur-[1px] z-40"
         aria-hidden="true"
     ></div>
@@ -369,10 +360,10 @@
             <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-gold-300">Sidebar Menu</span>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-gold-300">Navigasi Aplikasi</span>
                 </div>
                 <p class="text-sm font-extrabold text-white truncate mt-1">
-                    Wahyu Handika Saputra
+                    Kolektor Columbus
                 </p>
             </div>
             <button
@@ -385,14 +376,14 @@
             </button>
         </div>
 
-        <nav id="sidebarAccordionNav" class="flex-1 overflow-y-auto p-3 space-y-2.5" aria-label="Menu Accordion">
+        <nav id="sidebarAccordionMenu" class="flex-1 overflow-y-auto p-3 space-y-2.5" aria-label="Menu Utama Sidebar">
             <!-- Grup 1: Dashboard -->
             <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70">
                 <button
                     type="button"
-                    data-accordion-panel="accPanelDashboard"
+                    data-acc-target="panelAccDashboard"
                     aria-expanded="true"
-                    class="accordion-toggle w-full flex items-center justify-between gap-2 px-3.5 py-3 bg-white hover:bg-slate-50 text-left transition cursor-pointer"
+                    class="acc-header-btn w-full flex items-center justify-between gap-2 px-3.5 py-3 bg-white hover:bg-slate-50 text-left transition cursor-pointer"
                 >
                     <span class="flex items-center gap-2.5 min-w-0">
                         <span class="w-8 h-8 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0">
@@ -400,18 +391,18 @@
                         </span>
                         <span class="text-xs font-extrabold text-slate-900 truncate">Dashboard</span>
                     </span>
-                    <i data-lucide="chevron-down" data-chevron class="w-4 h-4 text-slate-500 rotate-180 transition-transform duration-200 shrink-0 pointer-events-none"></i>
+                    <i data-lucide="chevron-down" data-acc-chevron class="w-4 h-4 text-slate-500 rotate-180 transition-transform duration-200 shrink-0 pointer-events-none"></i>
                 </button>
-                <div id="accPanelDashboard" class="px-2.5 py-2 space-y-1 border-t border-slate-100">
-                    <button type="button" data-nav-action="dash-total" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
+                <div id="panelAccDashboard" class="px-2.5 py-2 space-y-1 border-t border-slate-100">
+                    <button type="button" data-side-action="dash-total" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
                         <i data-lucide="wallet" class="w-4 h-4 text-emerald-600 shrink-0 pointer-events-none"></i>
                         <span>Ringkasan &amp; Total Terkumpul</span>
                     </button>
-                    <button type="button" data-nav-action="dash-7cat" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
+                    <button type="button" data-side-action="dash-7cat" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
                         <i data-lucide="grid" class="w-4 h-4 text-navy-900 shrink-0 pointer-events-none"></i>
                         <span>Rekap 7 Kategori</span>
                     </button>
-                    <button type="button" data-nav-action="dash-today" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
+                    <button type="button" data-side-action="dash-today" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
                         <i data-lucide="calendar-check" class="w-4 h-4 text-gold-500 shrink-0 pointer-events-none"></i>
                         <span>Fokus Hari Ini</span>
                     </button>
@@ -422,9 +413,9 @@
             <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70">
                 <button
                     type="button"
-                    data-accordion-panel="accPanelVisitConsumer"
+                    data-acc-target="panelAccVisitConsumer"
                     aria-expanded="true"
-                    class="accordion-toggle w-full flex items-center justify-between gap-2 px-3.5 py-3 bg-white hover:bg-slate-50 text-left transition cursor-pointer"
+                    class="acc-header-btn w-full flex items-center justify-between gap-2 px-3.5 py-3 bg-white hover:bg-slate-50 text-left transition cursor-pointer"
                 >
                     <span class="flex items-center gap-2.5 min-w-0">
                         <span class="w-8 h-8 rounded-xl bg-navy-50 text-navy-900 border border-navy-900/15 flex items-center justify-center shrink-0">
@@ -432,24 +423,20 @@
                         </span>
                         <span class="text-xs font-extrabold text-slate-900 truncate">Kunjungan &amp; Konsumen</span>
                     </span>
-                    <i data-lucide="chevron-down" data-chevron class="w-4 h-4 text-slate-500 rotate-180 transition-transform duration-200 shrink-0 pointer-events-none"></i>
+                    <i data-lucide="chevron-down" data-acc-chevron class="w-4 h-4 text-slate-500 rotate-180 transition-transform duration-200 shrink-0 pointer-events-none"></i>
                 </button>
-                <div id="accPanelVisitConsumer" class="px-2.5 py-2 space-y-1 border-t border-slate-100">
-                    <button type="button" data-nav-action="open-visit" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
+                <div id="panelAccVisitConsumer" class="px-2.5 py-2 space-y-1 border-t border-slate-100">
+                    <button type="button" data-side-action="open-visit-new" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
                         <i data-lucide="clipboard-plus" class="w-4 h-4 text-navy-900 shrink-0 pointer-events-none"></i>
-                        <span>Catat Kunjungan</span>
+                        <span>Catat Kunjungan Baru</span>
                     </button>
-                    <button type="button" data-nav-action="open-consumer-add" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
+                    <button type="button" data-side-action="open-consumer-new" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
                         <i data-lucide="user-plus" class="w-4 h-4 text-emerald-600 shrink-0 pointer-events-none"></i>
                         <span>Tambahkan Konsumen Baru</span>
                     </button>
-                    <button type="button" data-nav-action="open-consumer-list" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
+                    <button type="button" data-side-action="open-consumer-saved" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
                         <i data-lucide="contact" class="w-4 h-4 text-amber-600 shrink-0 pointer-events-none"></i>
                         <span>Daftar Konsumen Tersimpan</span>
-                    </button>
-                    <button type="button" data-nav-action="show-all-history" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
-                        <i data-lucide="history" class="w-4 h-4 text-slate-600 shrink-0 pointer-events-none"></i>
-                        <span>Semua Riwayat Kunjungan</span>
                     </button>
                 </div>
             </div>
@@ -458,9 +445,9 @@
             <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70">
                 <button
                     type="button"
-                    data-accordion-panel="accPanelCategories"
+                    data-acc-target="panelAccCategories"
                     aria-expanded="false"
-                    class="accordion-toggle w-full flex items-center justify-between gap-2 px-3.5 py-3 bg-white hover:bg-slate-50 text-left transition cursor-pointer"
+                    class="acc-header-btn w-full flex items-center justify-between gap-2 px-3.5 py-3 bg-white hover:bg-slate-50 text-left transition cursor-pointer"
                 >
                     <span class="flex items-center gap-2.5 min-w-0">
                         <span class="w-8 h-8 rounded-xl bg-gold-100 text-navy-900 border border-gold-400/50 flex items-center justify-center shrink-0">
@@ -468,29 +455,29 @@
                         </span>
                         <span class="text-xs font-extrabold text-slate-900 truncate">Kategori Hasil (7)</span>
                     </span>
-                    <i data-lucide="chevron-down" data-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 pointer-events-none"></i>
+                    <i data-lucide="chevron-down" data-acc-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 pointer-events-none"></i>
                 </button>
-                <div id="accPanelCategories" class="hidden px-2.5 py-2 space-y-1 border-t border-slate-100">
-                    <button type="button" data-nav-status="BAYAR" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-800 hover:bg-emerald-50 text-left transition cursor-pointer">
-                        <span>BAYAR</span><span class="text-[11px] font-normal text-slate-500">Saring</span>
+                <div id="panelAccCategories" class="hidden px-2.5 py-2 space-y-1 border-t border-slate-100">
+                    <button type="button" data-side-cat="BAYAR" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-800 hover:bg-emerald-50 text-left transition cursor-pointer">
+                        <span>BAYAR</span><span class="text-[11px] font-normal text-slate-500">Filter</span>
                     </button>
-                    <button type="button" data-nav-status="JB" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-amber-800 hover:bg-amber-50 text-left transition cursor-pointer">
-                        <span>JB</span><span class="text-[11px] font-normal text-slate-500">Saring</span>
+                    <button type="button" data-side-cat="JB" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-amber-800 hover:bg-amber-50 text-left transition cursor-pointer">
+                        <span>JB</span><span class="text-[11px] font-normal text-slate-500">Filter</span>
                     </button>
-                    <button type="button" data-nav-status="TAO" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-slate-800 hover:bg-slate-100 text-left transition cursor-pointer">
-                        <span>TAO</span><span class="text-[11px] font-normal text-slate-500">Saring</span>
+                    <button type="button" data-side-cat="TAO" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-slate-800 hover:bg-slate-100 text-left transition cursor-pointer">
+                        <span>TAO</span><span class="text-[11px] font-normal text-slate-500">Filter</span>
                     </button>
-                    <button type="button" data-nav-status="KU" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-sky-800 hover:bg-sky-50 text-left transition cursor-pointer">
-                        <span>KU</span><span class="text-[11px] font-normal text-slate-500">Saring</span>
+                    <button type="button" data-side-cat="KU" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-sky-800 hover:bg-sky-50 text-left transition cursor-pointer">
+                        <span>KU</span><span class="text-[11px] font-normal text-slate-500">Filter</span>
                     </button>
-                    <button type="button" data-nav-status="BATAL" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-rose-800 hover:bg-rose-50 text-left transition cursor-pointer">
-                        <span>BATAL</span><span class="text-[11px] font-normal text-slate-500">Saring</span>
+                    <button type="button" data-side-cat="BATAL" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-rose-800 hover:bg-rose-50 text-left transition cursor-pointer">
+                        <span>BATAL</span><span class="text-[11px] font-normal text-slate-500">Filter</span>
                     </button>
-                    <button type="button" data-nav-status="COMPLAIN" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-orange-800 hover:bg-orange-50 text-left transition cursor-pointer">
-                        <span>COMPLAIN</span><span class="text-[11px] font-normal text-slate-500">Saring</span>
+                    <button type="button" data-side-cat="COMPLAIN" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-orange-800 hover:bg-orange-50 text-left transition cursor-pointer">
+                        <span>COMPLAIN</span><span class="text-[11px] font-normal text-slate-500">Filter</span>
                     </button>
-                    <button type="button" data-nav-status="TARIK BARANG" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-purple-800 hover:bg-purple-50 text-left transition cursor-pointer">
-                        <span>TARIK BARANG</span><span class="text-[11px] font-normal text-slate-500">Saring</span>
+                    <button type="button" data-side-cat="TARIK BARANG" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-purple-800 hover:bg-purple-50 text-left transition cursor-pointer">
+                        <span>TARIK BARANG</span><span class="text-[11px] font-normal text-slate-500">Filter</span>
                     </button>
                 </div>
             </div>
@@ -499,9 +486,9 @@
             <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/70">
                 <button
                     type="button"
-                    data-accordion-panel="accPanelFieldPhoto"
+                    data-acc-target="panelAccField"
                     aria-expanded="false"
-                    class="accordion-toggle w-full flex items-center justify-between gap-2 px-3.5 py-3 bg-white hover:bg-slate-50 text-left transition cursor-pointer"
+                    class="acc-header-btn w-full flex items-center justify-between gap-2 px-3.5 py-3 bg-white hover:bg-slate-50 text-left transition cursor-pointer"
                 >
                     <span class="flex items-center gap-2.5 min-w-0">
                         <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
@@ -509,16 +496,16 @@
                         </span>
                         <span class="text-xs font-extrabold text-slate-900 truncate">Stok Foto &amp; Lapangan</span>
                     </span>
-                    <i data-lucide="chevron-down" data-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 pointer-events-none"></i>
+                    <i data-lucide="chevron-down" data-acc-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 pointer-events-none"></i>
                 </button>
-                <div id="accPanelFieldPhoto" class="hidden px-2.5 py-2 space-y-1 border-t border-slate-100">
-                    <button type="button" data-nav-action="focus-search" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
+                <div id="panelAccField" class="hidden px-2.5 py-2 space-y-1 border-t border-slate-100">
+                    <button type="button" data-side-action="focus-search" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
                         <i data-lucide="search" class="w-4 h-4 text-navy-900 shrink-0 pointer-events-none"></i>
-                        <span>Cari Catatan &amp; Stok Foto</span>
+                        <span>Cari Catatan &amp; Dokumentasi</span>
                     </button>
-                    <button type="button" data-nav-action="open-visit-gps" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
+                    <button type="button" data-side-action="open-visit-new" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
                         <i data-lucide="map-pin" class="w-4 h-4 text-rose-600 shrink-0 pointer-events-none"></i>
-                        <span>Form Kunjungan &amp; GPS</span>
+                        <span>Catat Titik GPS Kunjungan</span>
                     </button>
                 </div>
             </div>
@@ -527,9 +514,9 @@
             <div class="border border-dashed border-slate-300 rounded-2xl overflow-hidden bg-slate-50/50">
                 <button
                     type="button"
-                    data-accordion-panel="accPanelFuture"
+                    data-acc-target="panelAccFuture"
                     aria-expanded="false"
-                    class="accordion-toggle w-full flex items-center justify-between gap-2 px-3.5 py-3 bg-white/80 hover:bg-white text-left transition cursor-pointer"
+                    class="acc-header-btn w-full flex items-center justify-between gap-2 px-3.5 py-3 bg-white/80 hover:bg-white text-left transition cursor-pointer"
                 >
                     <span class="flex items-center gap-2.5 min-w-0">
                         <span class="w-8 h-8 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center shrink-0">
@@ -537,25 +524,25 @@
                         </span>
                         <span class="text-xs font-extrabold text-slate-800 truncate">Rencana Menu Lainnya</span>
                     </span>
-                    <i data-lucide="chevron-down" data-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 pointer-events-none"></i>
+                    <i data-lucide="chevron-down" data-acc-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 pointer-events-none"></i>
                 </button>
-                <div id="accPanelFuture" class="hidden px-2.5 py-2 space-y-1 border-t border-slate-100">
-                    <button type="button" data-nav-action="future-slot" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100 text-left transition cursor-pointer">
+                <div id="panelAccFuture" class="hidden px-2.5 py-2 space-y-1 border-t border-slate-100">
+                    <button type="button" data-side-action="future-menu" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100 text-left transition cursor-pointer">
                         <i data-lucide="layers" class="w-4 h-4 text-slate-500 shrink-0 pointer-events-none"></i>
-                        <span>Slot Menu Tambahan</span>
+                        <span>Slot Menu Tambahan (Siap Pakai)</span>
                     </button>
                 </div>
             </div>
         </nav>
 
         <div class="p-3 border-t border-slate-200 bg-slate-50 text-[11px] text-slate-500 flex items-center justify-between">
-            <span>Columbus Kolektor</span>
-            <span class="font-bold text-navy-900">Tersimpan Lokal</span>
+            <span>Columbus Mobile</span>
+            <span class="font-bold text-navy-900">Offline Ready</span>
         </div>
     </aside>
 
     <!-- =========================================================
-         6A. MODAL FORM KUNJUNGAN
+         6. MODAL FORM CATAT / EDIT KUNJUNGAN
          ========================================================= -->
     <div
         id="visitModal"
@@ -567,13 +554,13 @@
         <div class="bg-white w-full max-w-xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-gold-400/40">
             <div class="bg-gradient-to-r from-navy-950 to-navy-900 text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
                 <div>
-                    <h2 id="visitModalHeading" class="text-base font-extrabold">Catat Kunjungan</h2>
-                    <p class="text-xs text-slate-300">Input hasil kunjungan lapangan Columbus</p>
+                    <h2 id="visitModalHeading" class="text-base font-extrabold">Catat Kunjungan Baru</h2>
+                    <p class="text-xs text-slate-300">Input hasil kunjungan penagihan Columbus</p>
                 </div>
                 <button
                     type="button"
                     id="btnCloseVisitModal"
-                    aria-label="Tutup Modal Kunjungan"
+                    aria-label="Tutup Form Kunjungan"
                     class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
                 >
                     <i data-lucide="x" class="w-4 h-4 pointer-events-none"></i>
@@ -583,10 +570,10 @@
             <form id="visitForm" class="p-5 overflow-y-auto space-y-4">
                 <input type="hidden" id="visitEditId">
 
-                <!-- Nama Kolektor Terkunci Otomatis -->
+                <!-- Nama Kolektor Otomatis Terkunci -->
                 <div>
                     <label for="visitCollectorField" class="block text-xs font-bold text-slate-700 mb-1">
-                        Nama Kolektor (Terkunci Otomatis)
+                        Nama Kolektor (Otomatis &amp; Terkunci)
                     </label>
                     <div class="relative">
                         <input
@@ -601,12 +588,12 @@
                     </div>
                 </div>
 
-                <!-- Auto-Fill dari Konsumen Tersimpan -->
+                <!-- Pilihan Cepat Daftar Konsumen Tersimpan -->
                 <div class="bg-navy-50/90 border border-navy-900/15 rounded-2xl p-3">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <label for="visitConsumerDropdown" class="text-xs font-bold text-navy-900 flex items-center gap-1.5">
+                        <label for="visitConsumerSelect" class="text-xs font-bold text-navy-900 flex items-center gap-1.5">
                             <i data-lucide="user-check" class="w-3.5 h-3.5 text-navy-900"></i>
-                            <span>Pilih Konsumen Tersimpan (Auto-Fill)</span>
+                            <span>Pilih dari Daftar Konsumen Tersimpan</span>
                         </label>
                         <button
                             type="button"
@@ -617,14 +604,14 @@
                         </button>
                     </div>
                     <select
-                        id="visitConsumerDropdown"
+                        id="visitConsumerSelect"
                         class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium cursor-pointer"
                     >
                         <option value="">-- Pilih konsumen tersimpan atau isi manual --</option>
                     </select>
                 </div>
 
-                <!-- Tanggal & Jam + Tombol Otomatis + Nama Hari Real-Time -->
+                <!-- Tanggal & Jam Kunjungan + Tombol Otomatis + Pratinjau Nama Hari Indonesia -->
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <label for="visitDateTimeField" class="text-xs font-bold text-slate-800">
@@ -632,7 +619,7 @@
                         </label>
                         <button
                             type="button"
-                            id="btnAutoNow"
+                            id="btnAutoDateTime"
                             class="inline-flex items-center gap-1.5 bg-gold-400 hover:bg-gold-300 active:bg-gold-500 text-navy-950 font-extrabold text-xs px-3 py-1.5 rounded-xl shadow-xs transition cursor-pointer"
                         >
                             <i data-lucide="clock" class="w-3.5 h-3.5 pointer-events-none"></i>
@@ -648,15 +635,16 @@
                     >
 
                     <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                        <span class="text-slate-500 font-medium">Hari &amp; Waktu:</span>
-                        <span id="visitLiveDayLabel" class="font-extrabold text-navy-900">-</span>
+                        <span class="text-slate-500 font-medium">Pratinjau Hari &amp; Waktu:</span>
+                        <span id="visitDayPreviewText" class="font-extrabold text-navy-900">-</span>
                     </div>
                 </div>
-                <!-- Nama Konsumen & No. Kontrak / Kwitansi -->
+
+                <!-- Nama Nasabah * & No. Kontrak / Kwitansi (opsional) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="visitCustomerField" class="block text-xs font-bold text-slate-700 mb-1">
-                            Nama Konsumen *
+                            Nama Nasabah *
                         </label>
                         <input
                             type="text"
@@ -668,7 +656,7 @@
                     </div>
                     <div>
                         <label for="visitContractField" class="block text-xs font-bold text-slate-700 mb-1">
-                            No. Kontrak / Kwitansi
+                            No. Kontrak / Kwitansi (Opsional)
                         </label>
                         <input
                             type="text"
@@ -679,15 +667,15 @@
                     </div>
                 </div>
 
-                <!-- Angsuran Ke- / Tenor -->
+                <!-- Sewa Beli Ke & Tenor -->
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label for="visitInstallmentKeField" class="block text-xs font-bold text-slate-700 mb-1">
-                            Angsuran Ke-
+                        <label for="visitSewaBeliKeField" class="block text-xs font-bold text-slate-700 mb-1">
+                            Sewa Beli Ke
                         </label>
                         <input
                             type="number"
-                            id="visitInstallmentKeField"
+                            id="visitSewaBeliKeField"
                             min="1"
                             placeholder="Contoh: 3"
                             class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
@@ -707,19 +695,19 @@
                     </div>
                 </div>
 
-                <!-- Pilihan 7 Status Hasil Kunjungan -->
+                <!-- Status Hasil Kunjungan (7 Pilihan) -->
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">
                         Status Hasil Kunjungan *
                     </label>
-                    <input type="hidden" id="visitStatusValue" value="BAYAR">
-                    <div id="visitStatusButtons" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        <!-- Diisi via JavaScript -->
+                    <input type="hidden" id="visitStatusInput" value="BAYAR">
+                    <div id="visitStatusGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <!-- Diisi lewat JavaScript -->
                     </div>
                 </div>
 
-                <!-- Field Dinamis Saat BAYAR -->
-                <div id="fieldGroupBayar" class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3.5">
+                <!-- Field Kondisional: BAYAR -->
+                <div id="conditionalBayarBox" class="bg-emerald-50/85 border border-emerald-200 rounded-2xl p-3.5">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label for="visitAmountField" class="block text-xs font-bold text-emerald-950 mb-1">
@@ -730,7 +718,7 @@
                                 id="visitAmountField"
                                 min="0"
                                 step="1000"
-                                placeholder="Contoh: 250000"
+                                placeholder="Contoh: 350000"
                                 class="w-full bg-white text-slate-900 font-bold border border-emerald-300 focus:border-emerald-600 rounded-xl px-3.5 py-2 text-sm"
                             >
                         </div>
@@ -749,10 +737,10 @@
                     </div>
                 </div>
 
-                <!-- Field Dinamis Saat JB -->
-                <div id="fieldGroupJb" class="hidden bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5">
+                <!-- Field Kondisional: JB -->
+                <div id="conditionalJbBox" class="hidden bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5">
                     <label for="visitJbDateField" class="block text-xs font-bold text-amber-950 mb-1">
-                        Tanggal Janji Bayar (JB) *
+                        Tanggal Janji Bayar *
                     </label>
                     <input
                         type="date"
@@ -761,20 +749,33 @@
                     >
                 </div>
 
-                <!-- Tombol Ambil GPS Opsional -->
+                <!-- Catatan Kunjungan (Opsional) -->
+                <div>
+                    <label for="visitNotesField" class="block text-xs font-bold text-slate-700 mb-1">
+                        Catatan Kunjungan (Opsional)
+                    </label>
+                    <textarea
+                        id="visitNotesField"
+                        rows="2"
+                        placeholder="Catatan hasil kunjungan lapangan..."
+                        class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
+                    ></textarea>
+                </div>
+
+                <!-- Ambil GPS (Opsional) -->
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
                     <div class="min-w-0 flex-1">
-                        <span class="block text-xs font-bold text-slate-700">Koordinat GPS (Opsional)</span>
+                        <label for="visitGpsField" class="block text-xs font-bold text-slate-700">Koordinat GPS (Opsional)</label>
                         <input
                             type="text"
                             id="visitGpsField"
-                            placeholder="Opsional (belum diambil)"
+                            placeholder="Belum diambil (opsional)"
                             class="mt-1 w-full bg-white text-xs text-slate-700 border border-slate-200 rounded-lg px-2.5 py-1.5"
                         >
                     </div>
                     <button
                         type="button"
-                        id="btnTakeGps"
+                        id="btnCaptureGps"
                         class="inline-flex items-center gap-1.5 bg-navy-50 hover:bg-navy-900 hover:text-white text-navy-900 border border-navy-900/20 font-bold text-xs px-3 py-2 rounded-xl transition cursor-pointer shrink-0"
                     >
                         <i data-lucide="map-pin" class="w-3.5 h-3.5 pointer-events-none"></i>
@@ -782,23 +783,11 @@
                     </button>
                 </div>
 
-                <!-- Catatan / Kendala / Stok Foto -->
-                <div>
-                    <label for="visitNotesField" class="block text-xs font-bold text-slate-700 mb-1">
-                        Catatan / Kendala / Info Foto (Opsional)
-                    </label>
-                    <textarea
-                        id="visitNotesField"
-                        rows="2"
-                        placeholder="Catatan kunjungan, kendala, atau keterangan foto..."
-                        class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
-                    ></textarea>
-                </div>
-
+                <!-- Tombol Aksi Form -->
                 <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">
                     <button
                         type="button"
-                        id="btnCancelVisitForm"
+                        id="btnCancelVisitModal"
                         class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
                     >
                         Batal
@@ -816,7 +805,8 @@
     </div>
 
     <!-- =========================================================
-         6B. MODAL KONSUMEN (7 Field Persis + Daftar Tersimpan)
+         7. MODAL TAMBAHKAN KONSUMEN & DAFTAR KONSUMEN TERSIMPAN
+         (Form 7 kolom persis + daftar tersimpan di bawahnya)
          ========================================================= -->
     <div
         id="consumerModal"
@@ -828,8 +818,8 @@
         <div class="bg-white w-full max-w-xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-gold-400/40">
             <div class="bg-gradient-to-r from-navy-950 to-navy-900 text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
                 <div>
-                    <h2 id="consumerModalHeading" class="text-base font-extrabold">Data Konsumen Columbus</h2>
-                    <p class="text-xs text-slate-300">Form 7 field &amp; daftar konsumen tersimpan</p>
+                    <h2 id="consumerModalHeading" class="text-base font-extrabold">Tambahkan Konsumen</h2>
+                    <p class="text-xs text-slate-300">Simpan data konsumen &amp; kelola daftar konsumen tersimpan</p>
                 </div>
                 <button
                     type="button"
@@ -841,43 +831,18 @@
                 </button>
             </div>
 
-            <!-- Tab Form & Daftar Tersimpan -->
-            <div class="grid grid-cols-2 gap-2 p-3 bg-slate-100 border-b border-slate-200 shrink-0">
-                <button
-                    type="button"
-                    id="tabBtnConsumerForm"
-                    class="py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer bg-navy-900 text-gold-300 shadow-xs"
-                >
-                    Tambah Konsumen
-                </button>
-                <button
-                    type="button"
-                    id="tabBtnConsumerList"
-                    class="py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer bg-white text-slate-700 hover:bg-slate-50"
-                >
-                    Daftar Tersimpan (<span id="consumerSavedBadge">0</span>)
-                </button>
-            </div>
-
-            <!-- Form 7 Field Persis:
-                 1. Nama Konsumen
-                 2. Alamat (Opsional)
-                 3. No. Hp (opsional)
-                 4. Sewa Beli Ke
-                 5. Tenor
-                 6. Tanggal Jatuh Tempo
-                 7. Angsuran -->
-            <div id="panelConsumerForm" class="p-5 overflow-y-auto">
+            <div class="p-5 overflow-y-auto space-y-6">
+                <!-- Form Konsumen 7 Kolom Persis -->
                 <form id="consumerForm" class="space-y-3.5">
                     <input type="hidden" id="consumerEditId">
 
                     <div>
-                        <label for="fieldNamaKonsumen" class="block text-xs font-bold text-slate-700 mb-1">
+                        <label for="consNamaField" class="block text-xs font-bold text-slate-700 mb-1">
                             Nama Konsumen *
                         </label>
                         <input
                             type="text"
-                            id="fieldNamaKonsumen"
+                            id="consNamaField"
                             required
                             placeholder="Masukkan Nama Konsumen"
                             class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
@@ -885,11 +850,11 @@
                     </div>
 
                     <div>
-                        <label for="fieldAlamat" class="block text-xs font-bold text-slate-700 mb-1">
+                        <label for="consAlamatField" class="block text-xs font-bold text-slate-700 mb-1">
                             Alamat (Opsional)
                         </label>
                         <textarea
-                            id="fieldAlamat"
+                            id="consAlamatField"
                             rows="2"
                             placeholder="Alamat (Opsional)"
                             class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
@@ -897,12 +862,12 @@
                     </div>
 
                     <div>
-                        <label for="fieldNoHp" class="block text-xs font-bold text-slate-700 mb-1">
+                        <label for="consNoHpField" class="block text-xs font-bold text-slate-700 mb-1">
                             No. Hp (opsional)
                         </label>
                         <input
                             type="tel"
-                            id="fieldNoHp"
+                            id="consNoHpField"
                             placeholder="No. Hp (opsional)"
                             class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
                         >
@@ -910,24 +875,24 @@
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label for="fieldSewaBeliKe" class="block text-xs font-bold text-slate-700 mb-1">
+                            <label for="consSewaBeliKeField" class="block text-xs font-bold text-slate-700 mb-1">
                                 Sewa Beli Ke
                             </label>
                             <input
                                 type="number"
-                                id="fieldSewaBeliKe"
+                                id="consSewaBeliKeField"
                                 min="1"
                                 placeholder="Contoh: 3"
                                 class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
                             >
                         </div>
                         <div>
-                            <label for="fieldTenor" class="block text-xs font-bold text-slate-700 mb-1">
+                            <label for="consTenorField" class="block text-xs font-bold text-slate-700 mb-1">
                                 Tenor
                             </label>
                             <input
                                 type="number"
-                                id="fieldTenor"
+                                id="consTenorField"
                                 min="1"
                                 placeholder="Contoh: 12"
                                 class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
@@ -937,22 +902,22 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label for="fieldTanggalJatuhTempo" class="block text-xs font-bold text-slate-700 mb-1">
+                            <label for="consJatuhTempoField" class="block text-xs font-bold text-slate-700 mb-1">
                                 Tanggal Jatuh Tempo
                             </label>
                             <input
                                 type="date"
-                                id="fieldTanggalJatuhTempo"
+                                id="consJatuhTempoField"
                                 class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
                             >
                         </div>
                         <div>
-                            <label for="fieldAngsuran" class="block text-xs font-bold text-slate-700 mb-1">
+                            <label for="consAngsuranField" class="block text-xs font-bold text-slate-700 mb-1">
                                 Angsuran
                             </label>
                             <input
                                 type="number"
-                                id="fieldAngsuran"
+                                id="consAngsuranField"
                                 min="0"
                                 step="1000"
                                 placeholder="Contoh: 350000"
@@ -967,46 +932,52 @@
                             id="btnResetConsumerForm"
                             class="px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
                         >
-                            Bersihkan
+                            Reset Form
                         </button>
                         <button
                             type="submit"
                             class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white border border-gold-400/60 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition cursor-pointer"
                         >
                             <i data-lucide="user-check" class="w-4 h-4 text-gold-400 pointer-events-none"></i>
-                            <span id="btnConsumerSubmitLabel" class="pointer-events-none">Simpan Konsumen</span>
+                            <span id="btnSaveConsumerLabel" class="pointer-events-none">Simpan Konsumen</span>
                         </button>
                     </div>
                 </form>
-            </div>
 
-            <!-- Daftar Konsumen Tersimpan -->
-            <div id="panelConsumerList" class="hidden p-4 sm:p-5 overflow-y-auto space-y-3">
-                <div class="relative">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                    <input
-                        type="search"
-                        id="searchConsumerInput"
-                        placeholder="Cari nama, alamat, atau no. HP konsumen..."
-                        class="w-full bg-slate-50 text-slate-900 border border-slate-200 focus:border-navy-900 rounded-xl pl-10 pr-3 py-2 text-xs sm:text-sm"
-                    >
-                </div>
+                <!-- Bagian Bawah: Daftar Konsumen Tersimpan -->
+                <div id="savedConsumersSection" class="pt-4 border-t-2 border-slate-100 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900">
+                            Daftar Konsumen Tersimpan (<span id="savedConsumersCount">0</span>)
+                        </h3>
+                    </div>
 
-                <div id="consumerListCards" class="space-y-2.5">
-                    <!-- Dirender via JavaScript -->
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input
+                            type="search"
+                            id="searchConsumerInput"
+                            placeholder="Cari nama konsumen, alamat, atau no. HP..."
+                            class="w-full bg-slate-50 text-slate-900 border border-slate-200 focus:border-navy-900 rounded-xl pl-10 pr-3 py-2 text-xs sm:text-sm"
+                        >
+                    </div>
+
+                    <div id="savedConsumersList" class="space-y-2.5">
+                        <!-- Dirender lewat JavaScript -->
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- =========================================================
-         MODAL KONFIRMASI HAPUS
+         MODAL KONFIRMASI HAPUS (Pengganti confirm() browser)
          ========================================================= -->
     <div
-        id="confirmDialogModal"
+        id="confirmModal"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="confirmDialogTitle"
+        aria-labelledby="confirmModalTitle"
         class="hidden pointer-events-none fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[1px] flex items-center justify-center p-4"
     >
         <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-5 space-y-4 border border-slate-200">
@@ -1015,8 +986,8 @@
                     <i data-lucide="trash-2" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <h3 id="confirmDialogTitle" class="text-sm font-extrabold text-slate-900">Konfirmasi Hapus</h3>
-                    <p id="confirmDialogDesc" class="text-xs text-slate-600 mt-1 leading-relaxed">
+                    <h3 id="confirmModalTitle" class="text-sm font-extrabold text-slate-900">Konfirmasi Hapus</h3>
+                    <p id="confirmModalMessage" class="text-xs text-slate-600 mt-1 leading-relaxed">
                         Yakin ingin menghapus data ini?
                     </p>
                 </div>
@@ -1031,7 +1002,7 @@
                 </button>
                 <button
                     type="button"
-                    id="btnConfirmYes"
+                    id="btnConfirmDelete"
                     class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 transition cursor-pointer"
                 >
                     Hapus
@@ -1042,13 +1013,13 @@
 
     <!-- Notifikasi Toast -->
     <div
-        id="appToast"
+        id="toastBox"
         role="status"
         aria-live="polite"
         class="hidden pointer-events-none fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-navy-950 text-white border border-gold-400/70 px-4 py-2.5 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2 max-w-[90vw]"
     >
         <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
-        <span id="appToastText">Selesai</span>
+        <span id="toastMessage">Tersimpan</span>
     </div>
 
     <script>
@@ -1056,11 +1027,11 @@
             'use strict';
 
             // Konstanta aplikasi
-            const COLLECTOR_NAME = 'Wahyu Handika Saputra';
-            const VISITS_STORAGE_KEY = 'columbus_kunjungan_data_v2';
-            const CONSUMERS_STORAGE_KEY = 'columbus_konsumen_data_v2';
+            const COLLECTOR_LOCKED_NAME = 'Wahyu Handika Saputra';
+            const STORAGE_VISITS_KEY = 'columbus_visits_storage_v3';
+            const STORAGE_CONSUMERS_KEY = 'columbus_consumers_storage_v3';
 
-            const CATEGORIES = [
+            const STATUS_CATEGORIES = [
                 'BAYAR',
                 'JB',
                 'TAO',
@@ -1070,7 +1041,7 @@
                 'TARIK BARANG'
             ];
 
-            const CATEGORY_STYLES = {
+            const STATUS_BADGE_CLASSES = {
                 'BAYAR':        'bg-emerald-100 text-emerald-800 border-emerald-200',
                 'JB':           'bg-amber-100 text-amber-800 border-amber-200',
                 'TAO':          'bg-slate-200 text-slate-800 border-slate-300',
@@ -1080,7 +1051,7 @@
                 'TARIK BARANG': 'bg-purple-100 text-purple-800 border-purple-200'
             };
 
-            const DAYS_ID = [
+            const INDONESIAN_DAYS = [
                 'Minggu',
                 'Senin',
                 'Selasa',
@@ -1090,55 +1061,55 @@
                 'Sabtu'
             ];
 
-            const MONTHS_ID = [
+            const INDONESIAN_MONTHS = [
                 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
                 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'
             ];
 
-            // Utilitas waktu & format
-            function pad2(n) {
-                return String(n).padStart(2, '0');
+            // Fungsi bantu tanggal & format
+            function padZero(num) {
+                return String(num).padStart(2, '0');
             }
 
-            function getTodayStr() {
-                const d = new Date();
-                return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+            function getTodayISO() {
+                const now = new Date();
+                return `${now.getFullYear()}-${padZero(now.getMonth() + 1)}-${padZero(now.getDate())}`;
             }
 
-            function getNowDatetimeLocal() {
-                const d = new Date();
-                return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+            function getNowDateTimeLocal() {
+                const now = new Date();
+                return `${now.getFullYear()}-${padZero(now.getMonth() + 1)}-${padZero(now.getDate())}T${padZero(now.getHours())}:${padZero(now.getMinutes())}`;
             }
 
-            function formatRp(val) {
-                const num = Number(val) || 0;
-                return 'Rp ' + num.toLocaleString('id-ID');
+            function formatRupiah(amount) {
+                const val = Number(amount) || 0;
+                return 'Rp ' + val.toLocaleString('id-ID');
             }
 
-            function formatDayDateTimeId(dtInput) {
+            function formatIndonesianDayDateTime(dtValue) {
                 try {
-                    const d = dtInput instanceof Date ? dtInput : new Date(dtInput);
+                    const d = dtValue instanceof Date ? dtValue : new Date(dtValue);
                     if (Number.isNaN(d.getTime())) return '-';
-                    const hari = DAYS_ID[d.getDay()];
-                    const tgl = d.getDate();
-                    const bln = MONTHS_ID[d.getMonth()];
-                    const thn = d.getFullYear();
-                    const jam = pad2(d.getHours());
-                    const mnt = pad2(d.getMinutes());
-                    return `${hari}, ${tgl} ${bln} ${thn} • ${jam}:${mnt}`;
+                    const dayName = INDONESIAN_DAYS[d.getDay()];
+                    const dayNum = d.getDate();
+                    const monthName = INDONESIAN_MONTHS[d.getMonth()];
+                    const yearNum = d.getFullYear();
+                    const hours = padZero(d.getHours());
+                    const mins = padZero(d.getMinutes());
+                    return `${dayName}, ${dayNum} ${monthName} ${yearNum} • ${hours}:${mins}`;
                 } catch (_e) {
                     return '-';
                 }
             }
 
-            function getDateOnly(dtStr) {
+            function extractDatePart(dtStr) {
                 if (!dtStr) return '';
                 return String(dtStr).slice(0, 10);
             }
 
-            function esc(str) {
-                if (str === null || str === undefined) return '';
-                return String(str)
+            function escapeHtml(text) {
+                if (text === null || text === undefined) return '';
+                return String(text)
                     .replace(/&/g, '&amp;')
                     .replace(/</g, '&lt;')
                     .replace(/>/g, '&gt;')
@@ -1147,59 +1118,59 @@
             }
 
             // State aplikasi
-            const appState = {
-                dateFilterMode: 'TODAY', // 'TODAY' | 'ALL' | 'CUSTOM'
-                selectedDate: getTodayStr(),
-                selectedCategory: 'ALL',
-                searchText: '',
-                consumerSearchText: '',
+            const state = {
+                dateMode: 'TODAY', // 'TODAY' | 'ALL' | 'CUSTOM'
+                activeDate: getTodayISO(),
+                activeCategory: 'ALL',
+                searchQuery: '',
+                consumerSearchQuery: '',
                 visits: [],
                 consumers: [],
-                confirmCallback: null
+                pendingConfirmAction: null
             };
 
-            // Data bawaan awal jika localStorage masih kosong
-            function createInitialVisits() {
-                const today = getTodayStr();
+            // Data sampel awal jika localStorage kosong
+            function getDefaultVisits() {
+                const today = getTodayISO();
                 return [
                     {
-                        id: 'visit-init-1',
-                        collector: COLLECTOR_NAME,
-                        dateTime: `${today}T09:00`,
+                        id: 'v-default-1',
+                        collector: COLLECTOR_LOCKED_NAME,
+                        dateTime: `${today}T09:15`,
                         customerName: 'Ibu Siti Aminah',
-                        contractNo: 'CLB-2026-014',
-                        installmentKe: 3,
+                        contractNo: 'CLB-2026-011',
+                        sewaBeliKe: 3,
                         tenor: 12,
                         status: 'BAYAR',
                         amount: 350000,
                         method: 'Tunai',
                         jbDate: '',
-                        gps: '-7.327400, 108.220700',
-                        notes: 'Angsuran ke-3 dibayar tunai.'
+                        notes: 'Pembayaran angsuran ke-3 lancar.',
+                        gps: '-7.327400, 108.220700'
                     },
                     {
-                        id: 'visit-init-2',
-                        collector: COLLECTOR_NAME,
-                        dateTime: `${today}T10:15`,
+                        id: 'v-default-2',
+                        collector: COLLECTOR_LOCKED_NAME,
+                        dateTime: `${today}T10:04`,
                         customerName: 'Bapak Rudi Hermawan',
-                        contractNo: 'CLB-2026-028',
-                        installmentKe: 2,
+                        contractNo: 'CLB-2026-024',
+                        sewaBeliKe: 2,
                         tenor: 10,
                         status: 'JB',
                         amount: 0,
                         method: 'Tunai',
                         jbDate: today,
-                        gps: '',
-                        notes: 'Janji bayar sore hari.'
+                        notes: 'Janji bayar sore sepulang kerja.',
+                        gps: ''
                     }
                 ];
             }
 
-            function createInitialConsumers() {
-                const today = getTodayStr();
+            function getDefaultConsumers() {
+                const today = getTodayISO();
                 return [
                     {
-                        id: 'cons-init-1',
+                        id: 'c-default-1',
                         namaKonsumen: 'Ibu Siti Aminah',
                         alamat: 'Jl. Merdeka No. 14, Cihideung',
                         noHp: '081234567890',
@@ -1209,7 +1180,7 @@
                         angsuran: 350000
                     },
                     {
-                        id: 'cons-init-2',
+                        id: 'c-default-2',
                         namaKonsumen: 'Bapak Rudi Hermawan',
                         alamat: 'Perum Sukamaju Blok B2, Tawang',
                         noHp: '085223344556',
@@ -1221,117 +1192,116 @@
                 ];
             }
 
-            // Penyimpanan localStorage
-            function loadStorage() {
+            // Persistensi localStorage
+            function loadDataFromStorage() {
                 try {
-                    const rawV = localStorage.getItem(VISITS_STORAGE_KEY);
-                    if (rawV) {
-                        const arrV = JSON.parse(rawV);
-                        appState.visits = Array.isArray(arrV) ? arrV : createInitialVisits();
+                    const rawVisits = localStorage.getItem(STORAGE_VISITS_KEY);
+                    if (rawVisits) {
+                        const parsed = JSON.parse(rawVisits);
+                        state.visits = Array.isArray(parsed) ? parsed : getDefaultVisits();
                     } else {
-                        appState.visits = createInitialVisits();
-                        saveVisitsStorage();
+                        state.visits = getDefaultVisits();
+                        persistVisits();
                     }
-                } catch (_err) {
-                    appState.visits = createInitialVisits();
+                } catch (_e) {
+                    state.visits = getDefaultVisits();
                 }
 
                 try {
-                    const rawC = localStorage.getItem(CONSUMERS_STORAGE_KEY);
-                    if (rawC) {
-                        const arrC = JSON.parse(rawC);
-                        appState.consumers = Array.isArray(arrC) ? arrC : createInitialConsumers();
+                    const rawConsumers = localStorage.getItem(STORAGE_CONSUMERS_KEY);
+                    if (rawConsumers) {
+                        const parsedC = JSON.parse(rawConsumers);
+                        state.consumers = Array.isArray(parsedC) ? parsedC : getDefaultConsumers();
                     } else {
-                        appState.consumers = createInitialConsumers();
-                        saveConsumersStorage();
+                        state.consumers = getDefaultConsumers();
+                        persistConsumers();
                     }
-                } catch (_err) {
-                    appState.consumers = createInitialConsumers();
+                } catch (_e) {
+                    state.consumers = getDefaultConsumers();
                 }
             }
 
-            function saveVisitsStorage() {
+            function persistVisits() {
                 try {
-                    localStorage.setItem(VISITS_STORAGE_KEY, JSON.stringify(appState.visits));
-                } catch (_err) {
-                    showToast('Gagal menyimpan riwayat ke localStorage');
+                    localStorage.setItem(STORAGE_VISITS_KEY, JSON.stringify(state.visits));
+                } catch (_e) {
+                    showToast('Gagal menyimpan kunjungan ke browser');
                 }
             }
 
-            function saveConsumersStorage() {
+            function persistConsumers() {
                 try {
-                    localStorage.setItem(CONSUMERS_STORAGE_KEY, JSON.stringify(appState.consumers));
-                } catch (_err) {
-                    showToast('Gagal menyimpan konsumen ke localStorage');
+                    localStorage.setItem(STORAGE_CONSUMERS_KEY, JSON.stringify(state.consumers));
+                } catch (_e) {
+                    showToast('Gagal menyimpan data konsumen ke browser');
                 }
             }
 
-            // Toast
-            let toastTimeout = null;
-            function showToast(msg) {
-                const toast = document.getElementById('appToast');
-                const toastText = document.getElementById('appToastText');
-                if (!toast || !toastText) return;
+            // Toast notification
+            let toastTimer = null;
+            function showToast(text) {
+                const box = document.getElementById('toastBox');
+                const msg = document.getElementById('toastMessage');
+                if (!box || !msg) return;
 
-                toastText.textContent = msg;
-                toast.classList.remove('hidden', 'pointer-events-none');
-                toast.classList.add('toast-show');
+                msg.textContent = text;
+                box.classList.remove('hidden', 'pointer-events-none');
+                box.classList.add('toast-visible');
 
-                if (toastTimeout) clearTimeout(toastTimeout);
-                toastTimeout = setTimeout(() => {
-                    toast.classList.add('hidden', 'pointer-events-none');
-                    toast.classList.remove('toast-show');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    box.classList.add('hidden', 'pointer-events-none');
+                    box.classList.remove('toast-visible');
                 }, 2200);
             }
 
-            // Render ikon Lucide secara aman
-            function renderIcons() {
+            // Refresh Lucide icons
+            function refreshIcons() {
                 try {
                     if (window.lucide && typeof window.lucide.createIcons === 'function') {
                         window.lucide.createIcons();
                     }
-                } catch (_err) {
-                    // Aman jika offline
+                } catch (_e) {
+                    // Tetap aman jika offline
                 }
             }
 
-            // Filter data kunjungan
-            function getVisitsByDate() {
-                if (appState.dateFilterMode === 'ALL') {
-                    return appState.visits.slice();
+            // Seleksi & Filter Data Kunjungan
+            function getVisitsMatchingDate() {
+                if (state.dateMode === 'ALL') {
+                    return state.visits.slice();
                 }
-                const target = appState.dateFilterMode === 'TODAY' ? getTodayStr() : appState.selectedDate;
-                return appState.visits.filter(v => getDateOnly(v.dateTime) === target);
+                const targetDate = state.dateMode === 'TODAY' ? getTodayISO() : state.activeDate;
+                return state.visits.filter(v => extractDatePart(v.dateTime) === targetDate);
             }
 
-            function getFilteredVisits() {
-                let list = getVisitsByDate();
+            function getVisibleVisits() {
+                let items = getVisitsMatchingDate();
 
-                if (appState.selectedCategory !== 'ALL') {
-                    list = list.filter(v => v.status === appState.selectedCategory);
+                if (state.activeCategory !== 'ALL') {
+                    items = items.filter(v => v.status === state.activeCategory);
                 }
 
-                const q = appState.searchText.trim().toLowerCase();
-                if (q) {
-                    list = list.filter(v => {
-                        const text = [
+                const keyword = state.searchQuery.trim().toLowerCase();
+                if (keyword) {
+                    items = items.filter(v => {
+                        const haystack = [
                             v.customerName,
                             v.contractNo,
-                            v.status,
                             v.notes
                         ].join(' ').toLowerCase();
-                        return text.includes(q);
+                        return haystack.includes(keyword);
                     });
                 }
 
-                list.sort((a, b) => String(b.dateTime || '').localeCompare(String(a.dateTime || '')));
-                return list;
+                items.sort((a, b) => String(b.dateTime || '').localeCompare(String(a.dateTime || '')));
+                return items;
             }
 
-            // Render Kontrol Tanggal
-            function renderDateFilterUI() {
-                if (appState.dateFilterMode === 'TODAY') {
-                    appState.selectedDate = getTodayStr();
+            // Render Header Filter Tanggal
+            function renderHeaderDateControls() {
+                if (state.dateMode === 'TODAY') {
+                    state.activeDate = getTodayISO();
                 }
 
                 const dateInput = document.getElementById('filterDateInput');
@@ -1339,15 +1309,15 @@
                 const btnAll = document.getElementById('btnFilterAll');
                 const periodBadge = document.getElementById('dashboardPeriodBadge');
 
-                if (dateInput && dateInput.value !== appState.selectedDate) {
-                    dateInput.value = appState.selectedDate;
+                if (dateInput && dateInput.value !== state.activeDate) {
+                    dateInput.value = state.activeDate;
                 }
 
                 if (btnToday && btnAll) {
-                    if (appState.dateFilterMode === 'TODAY') {
+                    if (state.dateMode === 'TODAY') {
                         btnToday.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-gold-400 text-navy-950 shadow-xs';
                         btnAll.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20';
-                    } else if (appState.dateFilterMode === 'ALL') {
+                    } else if (state.dateMode === 'ALL') {
                         btnToday.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20';
                         btnAll.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer bg-gold-400 text-navy-950 shadow-xs';
                     } else {
@@ -1357,68 +1327,68 @@
                 }
 
                 if (periodBadge) {
-                    if (appState.dateFilterMode === 'TODAY') {
+                    if (state.dateMode === 'TODAY') {
                         periodBadge.textContent = 'TOTAL TERKUMPUL (HARI INI)';
-                    } else if (appState.dateFilterMode === 'ALL') {
+                    } else if (state.dateMode === 'ALL') {
                         periodBadge.textContent = 'TOTAL TERKUMPUL (SEMUA TANGGAL)';
                     } else {
-                        periodBadge.textContent = `TOTAL TERKUMPUL (${appState.selectedDate})`;
+                        periodBadge.textContent = `TOTAL TERKUMPUL (${state.activeDate})`;
                     }
                 }
             }
 
-            // Render Dashboard & 7 Kotak Kategori
-            function renderDashboardUI() {
-                const dateVisits = getVisitsByDate();
-                const filteredVisits = getFilteredVisits();
+            // Render Dashboard Ringkasan & 7 Kotak Status
+            function renderDashboard() {
+                const dateVisits = getVisitsMatchingDate();
+                const visibleVisits = getVisibleVisits();
 
-                let totalRp = 0;
-                let bayarTx = 0;
-                const counts = {};
-                CATEGORIES.forEach(c => { counts[c] = 0; });
+                let totalCollected = 0;
+                let bayarCount = 0;
+                const categoryCounts = {};
+                STATUS_CATEGORIES.forEach(cat => { categoryCounts[cat] = 0; });
 
                 dateVisits.forEach(v => {
-                    if (Object.prototype.hasOwnProperty.call(counts, v.status)) {
-                        counts[v.status] += 1;
+                    if (Object.prototype.hasOwnProperty.call(categoryCounts, v.status)) {
+                        categoryCounts[v.status] += 1;
                     }
                     if (v.status === 'BAYAR') {
-                        totalRp += Number(v.amount) || 0;
-                        bayarTx += 1;
+                        totalCollected += Number(v.amount) || 0;
+                        bayarCount += 1;
                     }
                 });
 
-                const totalEl = document.getElementById('totalCollectedText');
-                const subEl = document.getElementById('totalCollectedSubtitle');
-                if (totalEl) totalEl.textContent = formatRp(totalRp);
-                if (subEl) subEl.textContent = `${bayarTx} pembayaran BAYAR • ${filteredVisits.length} kunjungan tampil`;
+                const totalText = document.getElementById('totalCollectedText');
+                const subText = document.getElementById('totalCollectedSubtitle');
+                if (totalText) totalText.textContent = formatRupiah(totalCollected);
+                if (subText) subText.textContent = `${bayarCount} pembayaran BAYAR • ${visibleVisits.length} kunjungan tampil`;
 
-                CATEGORIES.forEach(cat => {
-                    const boxCount = document.getElementById(`dashCount-${cat}`);
-                    if (boxCount) boxCount.textContent = String(counts[cat] || 0);
+                STATUS_CATEGORIES.forEach(cat => {
+                    const countEl = document.getElementById(`countBox-${cat}`);
+                    if (countEl) countEl.textContent = String(categoryCounts[cat] || 0);
                 });
 
-                document.querySelectorAll('.dash-status-box').forEach(btn => {
-                    const st = btn.getAttribute('data-dashboard-status');
-                    if (appState.selectedCategory === st) {
-                        btn.classList.add('ring-2', 'ring-navy-900', 'ring-offset-1');
+                document.querySelectorAll('.dash-cat-card').forEach(card => {
+                    const cat = card.getAttribute('data-dash-cat');
+                    if (state.activeCategory === cat) {
+                        card.classList.add('ring-2', 'ring-navy-900', 'ring-offset-1');
                     } else {
-                        btn.classList.remove('ring-2', 'ring-navy-900', 'ring-offset-1');
+                        card.classList.remove('ring-2', 'ring-navy-900', 'ring-offset-1');
                     }
                 });
             }
 
             // Render Pil Filter Kategori
-            function renderCategoryPillsUI() {
+            function renderCategoryPills() {
                 const wrap = document.getElementById('categoryFilterPills');
                 if (!wrap) return;
 
-                const isAll = appState.selectedCategory === 'ALL';
+                const allActive = state.activeCategory === 'ALL';
                 let html = `
                     <button
                         type="button"
-                        data-pill="ALL"
+                        data-filter-pill="ALL"
                         class="shrink-0 px-3.5 py-2 rounded-full text-xs font-extrabold transition cursor-pointer border ${
-                            isAll
+                            allActive
                                 ? 'bg-navy-900 text-gold-300 border-navy-900 shadow-xs'
                                 : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                         }"
@@ -1427,19 +1397,19 @@
                     </button>
                 `;
 
-                CATEGORIES.forEach(cat => {
-                    const active = appState.selectedCategory === cat;
+                STATUS_CATEGORIES.forEach(cat => {
+                    const isActive = state.activeCategory === cat;
                     html += `
                         <button
                             type="button"
-                            data-pill="${esc(cat)}"
+                            data-filter-pill="${escapeHtml(cat)}"
                             class="shrink-0 px-3.5 py-2 rounded-full text-xs font-extrabold transition cursor-pointer border ${
-                                active
+                                isActive
                                     ? 'bg-navy-900 text-gold-300 border-navy-900 shadow-xs'
                                     : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                             }"
                         >
-                            ${esc(cat)}
+                            ${escapeHtml(cat)}
                         </button>
                     `;
                 });
@@ -1447,54 +1417,58 @@
                 wrap.innerHTML = html;
             }
 
-            // Render Kartu Riwayat Kunjungan
-            function renderVisitsUI() {
-                const container = document.getElementById('visitCardsContainer');
-                const titleEl = document.getElementById('visitListTitle');
-                const resetBtn = document.getElementById('btnResetFilters');
+            // Render Daftar Kartu Riwayat Kunjungan
+            function renderVisitList() {
+                const container = document.getElementById('visitCardsList');
+                const heading = document.getElementById('visitListHeading');
+                const resetBtn = document.getElementById('btnResetFilter');
                 if (!container) return;
 
-                const list = getFilteredVisits();
-                if (titleEl) {
-                    titleEl.textContent = `DAFTAR KUNJUNGAN (${list.length})`;
+                const visits = getVisibleVisits();
+                if (heading) {
+                    heading.textContent = `DAFTAR RIWAYAT KUNJUNGAN (${visits.length})`;
                 }
 
-                const filteredActive = appState.selectedCategory !== 'ALL' || appState.searchText.trim() !== '' || appState.dateFilterMode !== 'TODAY';
+                const hasCustomFilter =
+                    state.activeCategory !== 'ALL' ||
+                    state.searchQuery.trim() !== '' ||
+                    state.dateMode !== 'TODAY';
+
                 if (resetBtn) {
-                    resetBtn.classList.toggle('hidden', !filteredActive);
+                    resetBtn.classList.toggle('hidden', !hasCustomFilter);
                 }
 
-                if (list.length === 0) {
+                if (visits.length === 0) {
                     container.innerHTML = `
                         <div class="bg-white border border-dashed border-slate-300 rounded-3xl p-8 text-center space-y-1.5">
-                            <p class="text-sm font-extrabold text-slate-800">Tidak ada data kunjungan</p>
-                            <p class="text-xs text-slate-500">Klik tombol <span class="font-bold text-navy-900">Kunjungan &amp; Konsumen</span> di bawah untuk mencatat kunjungan.</p>
+                            <p class="text-sm font-extrabold text-slate-800">Belum ada riwayat kunjungan</p>
+                            <p class="text-xs text-slate-500">Tekan tombol <span class="font-bold text-navy-900">Kunjungan &amp; Konsumen</span> di bawah untuk mulai mencatat.</p>
                         </div>
                     `;
-                    renderIcons();
+                    refreshIcons();
                     return;
                 }
 
-                container.innerHTML = list.map(v => {
-                    const badgeStyle = CATEGORY_STYLES[v.status] || 'bg-slate-100 text-slate-800 border-slate-200';
-                    const dayDateLabel = formatDayDateTimeId(v.dateTime);
-                    const hasAngsuranInfo = v.installmentKe || v.tenor;
+                container.innerHTML = visits.map(item => {
+                    const badgeClass = STATUS_BADGE_CLASSES[item.status] || 'bg-slate-100 text-slate-800 border-slate-200';
+                    const formattedDateTime = formatIndonesianDayDateTime(item.dateTime);
+                    const hasInstallment = item.sewaBeliKe || item.tenor;
 
-                    let detailBlock = '';
-                    if (v.status === 'BAYAR') {
-                        detailBlock = `
+                    let statusDetailHtml = '';
+                    if (item.status === 'BAYAR') {
+                        statusDetailHtml = `
                             <div class="mt-2.5 flex flex-wrap items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
-                                <span class="text-sm font-extrabold text-emerald-800">${formatRp(v.amount)}</span>
+                                <span class="text-sm font-extrabold text-emerald-800">${formatRupiah(item.amount)}</span>
                                 <span class="text-[11px] font-bold bg-white text-emerald-950 border border-emerald-200 px-2 py-0.5 rounded-lg">
-                                    ${esc(v.method || 'Tunai')}
+                                    ${escapeHtml(item.method || 'Tunai')}
                                 </span>
                             </div>
                         `;
-                    } else if (v.status === 'JB' && v.jbDate) {
-                        detailBlock = `
+                    } else if (item.status === 'JB' && item.jbDate) {
+                        statusDetailHtml = `
                             <div class="mt-2.5 flex items-center gap-1.5 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-xs font-bold text-amber-950">
                                 <i data-lucide="calendar-clock" class="w-4 h-4 text-amber-700 shrink-0"></i>
-                                <span>Janji Bayar: ${esc(v.jbDate)}</span>
+                                <span>Janji Bayar: ${escapeHtml(item.jbDate)}</span>
                             </div>
                         `;
                     }
@@ -1503,27 +1477,27 @@
                         <article class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/90 hover:border-navy-900/30 transition">
                             <div class="flex items-start justify-between gap-2">
                                 <div class="min-w-0">
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold border ${badgeStyle}">
-                                        ${esc(v.status)}
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold border ${badgeClass}">
+                                        ${escapeHtml(item.status)}
                                     </span>
                                     <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1.5 truncate">
-                                        ${esc(v.customerName)}
+                                        ${escapeHtml(item.customerName)}
                                     </h3>
                                 </div>
 
                                 <div class="flex items-center gap-1 shrink-0">
                                     <button
                                         type="button"
-                                        data-edit-visit="${esc(v.id)}"
-                                        aria-label="Edit kunjungan ${esc(v.customerName)}"
+                                        data-edit-visit="${escapeHtml(item.id)}"
+                                        aria-label="Edit kunjungan ${escapeHtml(item.customerName)}"
                                         class="p-2 rounded-xl text-slate-600 hover:text-navy-900 hover:bg-navy-50 transition cursor-pointer"
                                     >
                                         <i data-lucide="pencil" class="w-4 h-4 pointer-events-none"></i>
                                     </button>
                                     <button
                                         type="button"
-                                        data-delete-visit="${esc(v.id)}"
-                                        aria-label="Hapus kunjungan ${esc(v.customerName)}"
+                                        data-delete-visit="${escapeHtml(item.id)}"
+                                        aria-label="Hapus kunjungan ${escapeHtml(item.customerName)}"
                                         class="p-2 rounded-xl text-slate-600 hover:text-rose-700 hover:bg-rose-50 transition cursor-pointer"
                                     >
                                         <i data-lucide="trash-2" class="w-4 h-4 pointer-events-none"></i>
@@ -1534,72 +1508,74 @@
                             <div class="mt-2 space-y-1 text-xs text-slate-600">
                                 <div class="flex items-center gap-1.5 font-semibold text-navy-900">
                                     <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-navy-900 shrink-0"></i>
-                                    <span>${esc(dayDateLabel)}</span>
+                                    <span>${escapeHtml(formattedDateTime)}</span>
                                 </div>
-                                ${v.contractNo ? `
+                                ${item.contractNo ? `
                                     <div class="flex items-center gap-1.5">
                                         <i data-lucide="file-text" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                                        <span class="font-medium text-slate-800">No. Kontrak: ${esc(v.contractNo)}</span>
+                                        <span class="font-medium text-slate-800">No. Kontrak: ${escapeHtml(item.contractNo)}</span>
                                     </div>
                                 ` : ''}
-                                ${hasAngsuranInfo ? `
+                                ${hasInstallment ? `
                                     <div class="flex items-center gap-1.5">
                                         <i data-lucide="layers" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                                        <span>Angsuran Ke-${esc(v.installmentKe || '-')} dari ${esc(v.tenor || '-')}</span>
+                                        <span>Sewa Beli Ke-${escapeHtml(item.sewaBeliKe || '-')} / Tenor ${escapeHtml(item.tenor || '-')}</span>
                                     </div>
                                 ` : ''}
-                                ${v.gps ? `
+                                ${item.gps ? `
                                     <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
                                         <i data-lucide="compass" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                                        <span>GPS: ${esc(v.gps)}</span>
+                                        <span>GPS: ${escapeHtml(item.gps)}</span>
                                     </div>
                                 ` : ''}
-                                ${v.notes ? `
+                                ${item.notes ? `
                                     <p class="text-xs text-slate-600 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 mt-1.5">
-                                        ${esc(v.notes)}
+                                        ${escapeHtml(item.notes)}
                                     </p>
                                 ` : ''}
                             </div>
 
-                            ${detailBlock}
+                            ${statusDetailHtml}
                         </article>
                     `;
                 }).join('');
 
-                renderIcons();
+                refreshIcons();
             }
 
-            // Render Dropdown Auto-Fill & Badge Konsumen
-            function renderConsumerHelpersUI(selectedId = '') {
-                const badge = document.getElementById('consumerSavedBadge');
-                const popupInfo = document.getElementById('centerConsumerCountText');
-                const select = document.getElementById('visitConsumerDropdown');
+            // Render Dropdown Auto-Fill & Ringkasan Konsumen
+            function renderConsumerDropdown(selectedId = '') {
+                const selectEl = document.getElementById('visitConsumerSelect');
+                const summaryEl = document.getElementById('centerConsumerSummary');
+                const countEl = document.getElementById('savedConsumersCount');
 
-                if (badge) badge.textContent = String(appState.consumers.length);
-                if (popupInfo) {
-                    popupInfo.textContent = `${appState.consumers.length} konsumen tersimpan • Form 7 data`;
+                if (summaryEl) {
+                    summaryEl.textContent = `${state.consumers.length} konsumen tersimpan • Form & daftar`;
+                }
+                if (countEl) {
+                    countEl.textContent = String(state.consumers.length);
                 }
 
-                if (select) {
-                    let opts = `<option value="">-- Pilih konsumen tersimpan atau isi manual --</option>`;
-                    appState.consumers.forEach(c => {
-                        const sel = selectedId && c.id === selectedId ? 'selected' : '';
-                        const sbLabel = (c.sewaBeliKe || c.tenor) ? ` (${c.sewaBeliKe || '-'}/${c.tenor || '-'})` : '';
-                        opts += `<option value="${esc(c.id)}" ${sel}>${esc(c.namaKonsumen)}${esc(sbLabel)}</option>`;
+                if (selectEl) {
+                    let optionsHtml = `<option value="">-- Pilih konsumen tersimpan atau isi manual --</option>`;
+                    state.consumers.forEach(c => {
+                        const isSelected = selectedId && c.id === selectedId ? 'selected' : '';
+                        const tenorTag = (c.sewaBeliKe || c.tenor) ? ` (${c.sewaBeliKe || '-'}/${c.tenor || '-'})` : '';
+                        optionsHtml += `<option value="${escapeHtml(c.id)}" ${isSelected}>${escapeHtml(c.namaKonsumen)}${escapeHtml(tenorTag)}</option>`;
                     });
-                    select.innerHTML = opts;
+                    selectEl.innerHTML = optionsHtml;
                 }
             }
 
             // Render Daftar Konsumen Tersimpan di Modal Konsumen
-            function renderSavedConsumersUI() {
-                const listEl = document.getElementById('consumerListCards');
-                const badge = document.getElementById('consumerSavedBadge');
-                if (badge) badge.textContent = String(appState.consumers.length);
-                if (!listEl) return;
+            function renderSavedConsumersList() {
+                const listContainer = document.getElementById('savedConsumersList');
+                const countEl = document.getElementById('savedConsumersCount');
+                if (countEl) countEl.textContent = String(state.consumers.length);
+                if (!listContainer) return;
 
-                const q = appState.consumerSearchText.trim().toLowerCase();
-                const matches = appState.consumers.filter(c => {
+                const q = state.consumerSearchQuery.trim().toLowerCase();
+                const filtered = state.consumers.filter(c => {
                     if (!q) return true;
                     return [
                         c.namaKonsumen,
@@ -1612,61 +1588,61 @@
                     ].join(' ').toLowerCase().includes(q);
                 });
 
-                if (matches.length === 0) {
-                    listEl.innerHTML = `
+                if (filtered.length === 0) {
+                    listContainer.innerHTML = `
                         <div class="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-6 text-center">
-                            <p class="text-xs font-bold text-slate-700">Belum ada konsumen tersimpan</p>
-                            <p class="text-[11px] text-slate-500 mt-1">Tambahkan konsumen baru pada tab "Tambah Konsumen".</p>
+                            <p class="text-xs font-bold text-slate-700">Belum ada data konsumen tersimpan</p>
+                            <p class="text-[11px] text-slate-500 mt-1">Isi form di atas untuk menambahkan konsumen baru.</p>
                         </div>
                     `;
-                    renderIcons();
+                    refreshIcons();
                     return;
                 }
 
-                listEl.innerHTML = matches.map(c => {
-                    const sbInfo = `Sewa Beli Ke: ${esc(c.sewaBeliKe || '-')} • Tenor: ${esc(c.tenor || '-')}`;
-                    const jtInfo = `Jatuh Tempo: ${esc(c.tanggalJatuhTempo || '-')}`;
-                    const angInfo = c.angsuran ? formatRp(c.angsuran) : 'Rp 0';
+                listContainer.innerHTML = filtered.map(c => {
+                    const sbText = `Sewa Beli Ke: ${escapeHtml(c.sewaBeliKe || '-')} • Tenor: ${escapeHtml(c.tenor || '-')}`;
+                    const jtText = `Jatuh Tempo: ${escapeHtml(c.tanggalJatuhTempo || '-')}`;
+                    const angsuranText = c.angsuran ? formatRupiah(c.angsuran) : 'Rp 0';
 
                     return `
-                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2 shadow-2xs">
                             <div class="flex items-start justify-between gap-2">
                                 <div class="min-w-0">
-                                    <h4 class="text-sm font-extrabold text-slate-900 truncate">${esc(c.namaKonsumen)}</h4>
-                                    <p class="text-xs text-slate-600 mt-0.5">${esc(c.alamat || 'Alamat: -')}</p>
-                                    <p class="text-xs text-slate-500 mt-0.5">No. Hp: ${esc(c.noHp || '-')}</p>
+                                    <h4 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(c.namaKonsumen)}</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(c.alamat || 'Alamat: -')}</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">No. Hp: ${escapeHtml(c.noHp || '-')}</p>
                                 </div>
                                 <span class="text-xs font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-xl shrink-0">
-                                    ${esc(angInfo)}
+                                    ${escapeHtml(angsuranText)}
                                 </span>
                             </div>
 
                             <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-semibold text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-xl">
-                                <span>${sbInfo}</span>
-                                <span>${jtInfo}</span>
+                                <span>${sbText}</span>
+                                <span>${jtText}</span>
                             </div>
 
                             <div class="flex items-center justify-end gap-1.5 pt-1">
                                 <button
                                     type="button"
-                                    data-use-consumer="${esc(c.id)}"
+                                    data-pick-consumer="${escapeHtml(c.id)}"
                                     class="inline-flex items-center gap-1 bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition cursor-pointer"
                                 >
                                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-gold-400 pointer-events-none"></i>
-                                    <span class="pointer-events-none">Pakai ke Kunjungan</span>
+                                    <span class="pointer-events-none">Pilih ke Kunjungan</span>
                                 </button>
                                 <button
                                     type="button"
-                                    data-edit-consumer="${esc(c.id)}"
-                                    aria-label="Edit konsumen ${esc(c.namaKonsumen)}"
+                                    data-edit-consumer="${escapeHtml(c.id)}"
+                                    aria-label="Edit konsumen ${escapeHtml(c.namaKonsumen)}"
                                     class="p-1.5 rounded-xl text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition cursor-pointer"
                                 >
                                     <i data-lucide="pencil" class="w-4 h-4 pointer-events-none"></i>
                                 </button>
                                 <button
                                     type="button"
-                                    data-delete-consumer="${esc(c.id)}"
-                                    aria-label="Hapus konsumen ${esc(c.namaKonsumen)}"
+                                    data-delete-consumer="${escapeHtml(c.id)}"
+                                    aria-label="Hapus konsumen ${escapeHtml(c.namaKonsumen)}"
                                     class="p-1.5 rounded-xl text-slate-600 hover:text-rose-700 hover:bg-rose-50 transition cursor-pointer"
                                 >
                                     <i data-lucide="trash-2" class="w-4 h-4 pointer-events-none"></i>
@@ -1676,111 +1652,111 @@
                     `;
                 }).join('');
 
-                renderIcons();
+                refreshIcons();
             }
 
-            function renderAllUI() {
-                renderDateFilterUI();
-                renderDashboardUI();
-                renderCategoryPillsUI();
-                renderVisitsUI();
-                renderConsumerHelpersUI();
-                renderSavedConsumersUI();
-                renderIcons();
+            function renderAll() {
+                renderHeaderDateControls();
+                renderDashboard();
+                renderCategoryPills();
+                renderVisitList();
+                renderConsumerDropdown();
+                renderSavedConsumersList();
+                refreshIcons();
             }
 
-            // Kontrol Popup Tengah Layar (2 Pilihan: Tambahkan Konsumen & Catat Kunjungan)
-            function openCenterMenu() {
-                closeSidebar();
-                renderConsumerHelpersUI();
+            // Kontrol Popup Tengah Layar
+            function openCenterMenuModal() {
+                closeSidebarDrawer();
+                renderConsumerDropdown();
                 const modal = document.getElementById('centerMenuModal');
-                const btn = document.getElementById('btnBottomMainMenu');
+                const triggerBtn = document.getElementById('btnOpenCenterMenu');
                 if (modal) modal.classList.remove('hidden', 'pointer-events-none');
-                if (btn) btn.setAttribute('aria-expanded', 'true');
-                renderIcons();
+                if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'true');
+                refreshIcons();
             }
 
-            function closeCenterMenu() {
+            function closeCenterMenuModal() {
                 const modal = document.getElementById('centerMenuModal');
-                const btn = document.getElementById('btnBottomMainMenu');
+                const triggerBtn = document.getElementById('btnOpenCenterMenu');
                 if (modal) modal.classList.add('hidden', 'pointer-events-none');
-                if (btn) btn.setAttribute('aria-expanded', 'false');
+                if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'false');
             }
 
             // Kontrol Sidebar Drawer
-            function openSidebar() {
-                closeCenterMenu();
-                const overlay = document.getElementById('sidebarOverlay');
+            function openSidebarDrawer() {
+                closeCenterMenuModal();
+                const backdrop = document.getElementById('sidebarBackdrop');
                 const drawer = document.getElementById('sidebarDrawer');
-                if (overlay) overlay.classList.remove('hidden', 'pointer-events-none');
+                if (backdrop) backdrop.classList.remove('hidden', 'pointer-events-none');
                 if (drawer) drawer.classList.remove('hidden', 'pointer-events-none');
-                renderIcons();
+                refreshIcons();
             }
 
-            function closeSidebar() {
-                const overlay = document.getElementById('sidebarOverlay');
+            function closeSidebarDrawer() {
+                const backdrop = document.getElementById('sidebarBackdrop');
                 const drawer = document.getElementById('sidebarDrawer');
-                if (overlay) overlay.classList.add('hidden', 'pointer-events-none');
+                if (backdrop) backdrop.classList.add('hidden', 'pointer-events-none');
                 if (drawer) drawer.classList.add('hidden', 'pointer-events-none');
             }
 
-            // Kontrol Modal Kunjungan
-            function updateLiveDayPreview() {
-                const dtField = document.getElementById('visitDateTimeField');
-                const label = document.getElementById('visitLiveDayLabel');
-                if (!dtField || !label) return;
-                label.textContent = dtField.value ? formatDayDateTimeId(dtField.value) : '-';
+            // Kontrol Form Kunjungan
+            function updateDateTimeDayPreview() {
+                const dtInput = document.getElementById('visitDateTimeField');
+                const preview = document.getElementById('visitDayPreviewText');
+                if (!dtInput || !preview) return;
+                preview.textContent = dtInput.value ? formatIndonesianDayDateTime(dtInput.value) : '-';
             }
 
-            function setVisitStatusSelection(statusName) {
-                const validStatus = CATEGORIES.includes(statusName) ? statusName : 'BAYAR';
-                const hiddenVal = document.getElementById('visitStatusValue');
-                const btnsWrap = document.getElementById('visitStatusButtons');
+            function selectVisitStatus(status) {
+                const activeStatus = STATUS_CATEGORIES.includes(status) ? status : 'BAYAR';
+                const hiddenInput = document.getElementById('visitStatusInput');
+                const grid = document.getElementById('visitStatusGrid');
 
-                if (hiddenVal) hiddenVal.value = validStatus;
+                if (hiddenInput) hiddenInput.value = activeStatus;
 
-                if (btnsWrap) {
-                    btnsWrap.innerHTML = CATEGORIES.map(cat => {
-                        const selected = cat === validStatus;
+                if (grid) {
+                    grid.innerHTML = STATUS_CATEGORIES.map(cat => {
+                        const selected = cat === activeStatus;
                         return `
                             <button
                                 type="button"
-                                data-pick-status="${esc(cat)}"
+                                data-choose-status="${escapeHtml(cat)}"
                                 class="py-2 px-2.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
                                     selected
                                         ? 'bg-navy-900 text-gold-300 border-navy-900 shadow-xs'
                                         : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                                 }"
                             >
-                                ${esc(cat)}
+                                ${escapeHtml(cat)}
                             </button>
                         `;
                     }).join('');
                 }
 
-                const bayarGroup = document.getElementById('fieldGroupBayar');
-                const jbGroup = document.getElementById('fieldGroupJb');
-                if (bayarGroup) bayarGroup.classList.toggle('hidden', validStatus !== 'BAYAR');
-                if (jbGroup) jbGroup.classList.toggle('hidden', validStatus !== 'JB');
+                const bayarBox = document.getElementById('conditionalBayarBox');
+                const jbBox = document.getElementById('conditionalJbBox');
+                if (bayarBox) bayarBox.classList.toggle('hidden', activeStatus !== 'BAYAR');
+                if (jbBox) jbBox.classList.toggle('hidden', activeStatus !== 'JB');
             }
 
-            function applyConsumerToVisitForm(consumerObj) {
-                if (!consumerObj) return;
-                document.getElementById('visitCustomerField').value = consumerObj.namaKonsumen || '';
-                if (consumerObj.sewaBeliKe) {
-                    document.getElementById('visitInstallmentKeField').value = consumerObj.sewaBeliKe;
+            function populateVisitFromConsumer(consumer) {
+                if (!consumer) return;
+                document.getElementById('visitCustomerField').value = consumer.namaKonsumen || '';
+                if (consumer.sewaBeliKe) {
+                    document.getElementById('visitSewaBeliKeField').value = consumer.sewaBeliKe;
                 }
-                if (consumerObj.tenor) {
-                    document.getElementById('visitTenorField').value = consumerObj.tenor;
+                if (consumer.tenor) {
+                    document.getElementById('visitTenorField').value = consumer.tenor;
                 }
-                if (consumerObj.angsuran) {
-                    document.getElementById('visitAmountField').value = consumerObj.angsuran;
+                if (consumer.angsuran) {
+                    document.getElementById('visitAmountField').value = consumer.angsuran;
                 }
             }
 
-            function openVisitModal(editVisit = null, prefillConsumer = null) {
-                closeCenterMenu();
-                closeSidebar();
+            function openVisitModal(visitToEdit = null, consumerPrefill = null) {
+                closeCenterMenuModal();
+                closeSidebarDrawer();
 
                 const modal = document.getElementById('visitModal');
                 const heading = document.getElementById('visitModalHeading');
@@ -1788,39 +1764,39 @@
                 if (!modal || !form) return;
 
                 form.reset();
-                document.getElementById('visitCollectorField').value = COLLECTOR_NAME;
-                renderConsumerHelpersUI(prefillConsumer ? prefillConsumer.id : '');
+                document.getElementById('visitCollectorField').value = COLLECTOR_LOCKED_NAME;
+                renderConsumerDropdown(consumerPrefill ? consumerPrefill.id : '');
 
-                if (editVisit) {
+                if (visitToEdit) {
                     if (heading) heading.textContent = 'Edit Kunjungan';
-                    document.getElementById('visitEditId').value = editVisit.id;
-                    document.getElementById('visitDateTimeField').value = editVisit.dateTime || getNowDatetimeLocal();
-                    document.getElementById('visitCustomerField').value = editVisit.customerName || '';
-                    document.getElementById('visitContractField').value = editVisit.contractNo || '';
-                    document.getElementById('visitInstallmentKeField').value = editVisit.installmentKe || '';
-                    document.getElementById('visitTenorField').value = editVisit.tenor || '';
-                    document.getElementById('visitAmountField').value = editVisit.amount || '';
-                    document.getElementById('visitMethodField').value = editVisit.method || 'Tunai';
-                    document.getElementById('visitJbDateField').value = editVisit.jbDate || '';
-                    document.getElementById('visitGpsField').value = editVisit.gps || '';
-                    document.getElementById('visitNotesField').value = editVisit.notes || '';
-                    setVisitStatusSelection(editVisit.status || 'BAYAR');
+                    document.getElementById('visitEditId').value = visitToEdit.id;
+                    document.getElementById('visitDateTimeField').value = visitToEdit.dateTime || getNowDateTimeLocal();
+                    document.getElementById('visitCustomerField').value = visitToEdit.customerName || '';
+                    document.getElementById('visitContractField').value = visitToEdit.contractNo || '';
+                    document.getElementById('visitSewaBeliKeField').value = visitToEdit.sewaBeliKe || '';
+                    document.getElementById('visitTenorField').value = visitToEdit.tenor || '';
+                    document.getElementById('visitAmountField').value = visitToEdit.amount || '';
+                    document.getElementById('visitMethodField').value = visitToEdit.method || 'Tunai';
+                    document.getElementById('visitJbDateField').value = visitToEdit.jbDate || '';
+                    document.getElementById('visitNotesField').value = visitToEdit.notes || '';
+                    document.getElementById('visitGpsField').value = visitToEdit.gps || '';
+                    selectVisitStatus(visitToEdit.status || 'BAYAR');
                 } else {
-                    if (heading) heading.textContent = 'Catat Kunjungan';
+                    if (heading) heading.textContent = 'Catat Kunjungan Baru';
                     document.getElementById('visitEditId').value = '';
-                    document.getElementById('visitDateTimeField').value = getNowDatetimeLocal();
+                    document.getElementById('visitDateTimeField').value = getNowDateTimeLocal();
                     document.getElementById('visitMethodField').value = 'Tunai';
-                    document.getElementById('visitJbDateField').value = getTodayStr();
-                    setVisitStatusSelection('BAYAR');
+                    document.getElementById('visitJbDateField').value = getTodayISO();
+                    selectVisitStatus('BAYAR');
 
-                    if (prefillConsumer) {
-                        applyConsumerToVisitForm(prefillConsumer);
+                    if (consumerPrefill) {
+                        populateVisitFromConsumer(consumerPrefill);
                     }
                 }
 
-                updateLiveDayPreview();
+                updateDateTimeDayPreview();
                 modal.classList.remove('hidden', 'pointer-events-none');
-                renderIcons();
+                refreshIcons();
             }
 
             function closeVisitModal() {
@@ -1829,68 +1805,49 @@
             }
 
             // Kontrol Modal Konsumen
-            function setConsumerTab(tab) {
-                const btnForm = document.getElementById('tabBtnConsumerForm');
-                const btnList = document.getElementById('tabBtnConsumerList');
-                const panelForm = document.getElementById('panelConsumerForm');
-                const panelList = document.getElementById('panelConsumerList');
-
-                const isForm = tab === 'FORM';
-                if (btnForm && btnList) {
-                    btnForm.className = `py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer ${
-                        isForm ? 'bg-navy-900 text-gold-300 shadow-xs' : 'bg-white text-slate-700 hover:bg-slate-50'
-                    }`;
-                    btnList.className = `py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer ${
-                        !isForm ? 'bg-navy-900 text-gold-300 shadow-xs' : 'bg-white text-slate-700 hover:bg-slate-50'
-                    }`;
-                }
-
-                if (panelForm) panelForm.classList.toggle('hidden', !isForm);
-                if (panelList) panelList.classList.toggle('hidden', isForm);
-
-                if (!isForm) {
-                    renderSavedConsumersUI();
-                }
-            }
-
-            function fillConsumerForm(consumerObj = null) {
+            function resetConsumerFormFields(consumerToEdit = null) {
                 const form = document.getElementById('consumerForm');
-                const submitLabel = document.getElementById('btnConsumerSubmitLabel');
+                const submitLabel = document.getElementById('btnSaveConsumerLabel');
+                const heading = document.getElementById('consumerModalHeading');
                 if (!form) return;
 
                 form.reset();
-                if (consumerObj) {
-                    document.getElementById('consumerEditId').value = consumerObj.id;
-                    document.getElementById('fieldNamaKonsumen').value = consumerObj.namaKonsumen || '';
-                    document.getElementById('fieldAlamat').value = consumerObj.alamat || '';
-                    document.getElementById('fieldNoHp').value = consumerObj.noHp || '';
-                    document.getElementById('fieldSewaBeliKe').value = consumerObj.sewaBeliKe || '';
-                    document.getElementById('fieldTenor').value = consumerObj.tenor || '';
-                    document.getElementById('fieldTanggalJatuhTempo').value = consumerObj.tanggalJatuhTempo || '';
-                    document.getElementById('fieldAngsuran').value = consumerObj.angsuran || '';
+                if (consumerToEdit) {
+                    document.getElementById('consumerEditId').value = consumerToEdit.id;
+                    document.getElementById('consNamaField').value = consumerToEdit.namaKonsumen || '';
+                    document.getElementById('consAlamatField').value = consumerToEdit.alamat || '';
+                    document.getElementById('consNoHpField').value = consumerToEdit.noHp || '';
+                    document.getElementById('consSewaBeliKeField').value = consumerToEdit.sewaBeliKe || '';
+                    document.getElementById('consTenorField').value = consumerToEdit.tenor || '';
+                    document.getElementById('consJatuhTempoField').value = consumerToEdit.tanggalJatuhTempo || '';
+                    document.getElementById('consAngsuranField').value = consumerToEdit.angsuran || '';
                     if (submitLabel) submitLabel.textContent = 'Perbarui Konsumen';
+                    if (heading) heading.textContent = 'Edit Data Konsumen';
                 } else {
                     document.getElementById('consumerEditId').value = '';
                     if (submitLabel) submitLabel.textContent = 'Simpan Konsumen';
+                    if (heading) heading.textContent = 'Tambahkan Konsumen';
                 }
             }
 
-            function openConsumerModal(tab = 'FORM', consumerObj = null) {
-                closeCenterMenu();
-                closeSidebar();
+            function openConsumerModal(scrollToSaved = false, consumerToEdit = null) {
+                closeCenterMenuModal();
+                closeSidebarDrawer();
 
                 const modal = document.getElementById('consumerModal');
-                const heading = document.getElementById('consumerModalHeading');
                 if (!modal) return;
 
-                fillConsumerForm(consumerObj);
-                if (heading) {
-                    heading.textContent = consumerObj ? 'Edit Konsumen' : 'Data Konsumen Columbus';
-                }
-                setConsumerTab(tab);
-
+                resetConsumerFormFields(consumerToEdit);
+                renderSavedConsumersList();
                 modal.classList.remove('hidden', 'pointer-events-none');
-                renderIcons();
+                refreshIcons();
+
+                if (scrollToSaved) {
+                    const savedSec = document.getElementById('savedConsumersSection');
+                    if (savedSec) {
+                        setTimeout(() => savedSec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+                    }
+                }
             }
 
             function closeConsumerModal() {
@@ -1898,33 +1855,33 @@
                 if (modal) modal.classList.add('hidden', 'pointer-events-none');
             }
 
-            // Kontrol Dialog Konfirmasi
-            function openConfirmDialog(title, desc, onYes) {
-                const modal = document.getElementById('confirmDialogModal');
-                const titleEl = document.getElementById('confirmDialogTitle');
-                const descEl = document.getElementById('confirmDialogDesc');
+            // Kontrol Modal Konfirmasi Hapus
+            function openConfirmDialog(title, message, onConfirm) {
+                const modal = document.getElementById('confirmModal');
+                const titleEl = document.getElementById('confirmModalTitle');
+                const msgEl = document.getElementById('confirmModalMessage');
                 if (!modal) return;
 
                 if (titleEl) titleEl.textContent = title || 'Konfirmasi Hapus';
-                if (descEl) descEl.textContent = desc || 'Yakin ingin menghapus data ini?';
-                appState.confirmCallback = onYes;
+                if (msgEl) msgEl.textContent = message || 'Yakin ingin menghapus data ini?';
+                state.pendingConfirmAction = onConfirm;
 
                 modal.classList.remove('hidden', 'pointer-events-none');
-                renderIcons();
+                refreshIcons();
             }
 
             function closeConfirmDialog() {
-                const modal = document.getElementById('confirmDialogModal');
-                appState.confirmCallback = null;
+                const modal = document.getElementById('confirmModal');
+                state.pendingConfirmAction = null;
                 if (modal) modal.classList.add('hidden', 'pointer-events-none');
             }
 
-            // Fokus Dashboard
-            function jumpToDashboard(highlightTargetId, toastMsg) {
-                appState.selectedCategory = 'ALL';
-                renderAllUI();
+            // Navigasi ke Dashboard
+            function scrollToDashboardSection(targetId, toastLabel) {
+                state.activeCategory = 'ALL';
+                renderAll();
 
-                const target = document.getElementById(highlightTargetId || 'dashboardSection');
+                const target = document.getElementById(targetId || 'dashboardSection');
                 if (target) {
                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
@@ -1937,21 +1894,21 @@
                     }, 800);
                 }
 
-                if (toastMsg) showToast(toastMsg);
+                if (toastLabel) showToast(toastLabel);
             }
 
-            // Event Listeners
-            function attachListeners() {
-                // Header: Sidebar & Dashboard
+            // Pasang Semua Event Listener
+            function bindEvents() {
+                // Header: Buka/Tutup Sidebar
                 const btnOpenSidebar = document.getElementById('btnOpenSidebar');
                 const btnCloseSidebar = document.getElementById('btnCloseSidebar');
-                const sidebarOverlay = document.getElementById('sidebarOverlay');
+                const sidebarBackdrop = document.getElementById('sidebarBackdrop');
 
-                if (btnOpenSidebar) btnOpenSidebar.addEventListener('click', openSidebar);
-                if (btnCloseSidebar) btnCloseSidebar.addEventListener('click', closeSidebar);
-                if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeSidebar);
+                if (btnOpenSidebar) btnOpenSidebar.addEventListener('click', openSidebarDrawer);
+                if (btnCloseSidebar) btnCloseSidebar.addEventListener('click', closeSidebarDrawer);
+                if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeSidebarDrawer);
 
-                // Filter Tanggal
+                // Header: Filter Tanggal
                 const filterDateInput = document.getElementById('filterDateInput');
                 const btnFilterToday = document.getElementById('btnFilterToday');
                 const btnFilterAll = document.getElementById('btnFilterAll');
@@ -1959,48 +1916,48 @@
                 if (filterDateInput) {
                     filterDateInput.addEventListener('change', (e) => {
                         if (!e.target.value) return;
-                        appState.dateFilterMode = 'CUSTOM';
-                        appState.selectedDate = e.target.value;
-                        renderAllUI();
+                        state.dateMode = 'CUSTOM';
+                        state.activeDate = e.target.value;
+                        renderAll();
                     });
                 }
 
                 if (btnFilterToday) {
                     btnFilterToday.addEventListener('click', () => {
-                        appState.dateFilterMode = 'TODAY';
-                        appState.selectedDate = getTodayStr();
-                        renderAllUI();
+                        state.dateMode = 'TODAY';
+                        state.activeDate = getTodayISO();
+                        renderAll();
                     });
                 }
 
                 if (btnFilterAll) {
                     btnFilterAll.addEventListener('click', () => {
-                        appState.dateFilterMode = 'ALL';
-                        renderAllUI();
+                        state.dateMode = 'ALL';
+                        renderAll();
                     });
                 }
 
-                // 7 Kotak Status pada Dashboard
-                document.querySelectorAll('.dash-status-box').forEach(box => {
-                    box.addEventListener('click', () => {
-                        const st = box.getAttribute('data-dashboard-status');
-                        appState.selectedCategory = appState.selectedCategory === st ? 'ALL' : st;
-                        renderDashboardUI();
-                        renderCategoryPillsUI();
-                        renderVisitsUI();
+                // Dashboard: Klik 7 Kotak Status
+                document.querySelectorAll('.dash-cat-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const cat = card.getAttribute('data-dash-cat');
+                        state.activeCategory = state.activeCategory === cat ? 'ALL' : cat;
+                        renderDashboard();
+                        renderCategoryPills();
+                        renderVisitList();
                     });
                 });
 
-                // Pil Filter 7 Kategori
+                // Pil Filter Horizontal
                 const pillsWrap = document.getElementById('categoryFilterPills');
                 if (pillsWrap) {
                     pillsWrap.addEventListener('click', (e) => {
-                        const pill = e.target.closest('[data-pill]');
+                        const pill = e.target.closest('[data-filter-pill]');
                         if (!pill) return;
-                        appState.selectedCategory = pill.getAttribute('data-pill') || 'ALL';
-                        renderDashboardUI();
-                        renderCategoryPillsUI();
-                        renderVisitsUI();
+                        state.activeCategory = pill.getAttribute('data-filter-pill') || 'ALL';
+                        renderDashboard();
+                        renderCategoryPills();
+                        renderVisitList();
                     });
                 }
 
@@ -2009,225 +1966,219 @@
                 const btnClearSearch = document.getElementById('btnClearSearch');
                 if (searchVisitInput) {
                     searchVisitInput.addEventListener('input', (e) => {
-                        appState.searchText = e.target.value || '';
+                        state.searchQuery = e.target.value || '';
                         if (btnClearSearch) {
-                            btnClearSearch.classList.toggle('hidden', appState.searchText.trim() === '');
+                            btnClearSearch.classList.toggle('hidden', state.searchQuery.trim() === '');
                         }
-                        renderDashboardUI();
-                        renderVisitsUI();
+                        renderDashboard();
+                        renderVisitList();
                     });
                 }
 
                 if (btnClearSearch && searchVisitInput) {
                     btnClearSearch.addEventListener('click', () => {
                         searchVisitInput.value = '';
-                        appState.searchText = '';
+                        state.searchQuery = '';
                         btnClearSearch.classList.add('hidden');
-                        renderDashboardUI();
-                        renderVisitsUI();
+                        renderDashboard();
+                        renderVisitList();
                         searchVisitInput.focus();
                     });
                 }
 
-                const btnResetFilters = document.getElementById('btnResetFilters');
-                if (btnResetFilters) {
-                    btnResetFilters.addEventListener('click', () => {
-                        appState.dateFilterMode = 'TODAY';
-                        appState.selectedDate = getTodayStr();
-                        appState.selectedCategory = 'ALL';
-                        appState.searchText = '';
+                const btnResetFilter = document.getElementById('btnResetFilter');
+                if (btnResetFilter) {
+                    btnResetFilter.addEventListener('click', () => {
+                        state.dateMode = 'TODAY';
+                        state.activeDate = getTodayISO();
+                        state.activeCategory = 'ALL';
+                        state.searchQuery = '';
                         if (searchVisitInput) searchVisitInput.value = '';
                         if (btnClearSearch) btnClearSearch.classList.add('hidden');
-                        renderAllUI();
+                        renderAll();
                     });
                 }
 
-                // Edit & Hapus Kartu Kunjungan
-                const visitCardsContainer = document.getElementById('visitCardsContainer');
-                if (visitCardsContainer) {
-                    visitCardsContainer.addEventListener('click', (e) => {
+                // Aksi Edit & Hapus Kartu Kunjungan
+                const visitCardsList = document.getElementById('visitCardsList');
+                if (visitCardsList) {
+                    visitCardsList.addEventListener('click', (e) => {
                         const editBtn = e.target.closest('[data-edit-visit]');
                         if (editBtn) {
                             const id = editBtn.getAttribute('data-edit-visit');
-                            const item = appState.visits.find(v => v.id === id);
-                            if (item) openVisitModal(item, null);
+                            const found = state.visits.find(v => v.id === id);
+                            if (found) openVisitModal(found, null);
                             return;
                         }
 
                         const delBtn = e.target.closest('[data-delete-visit]');
                         if (delBtn) {
                             const id = delBtn.getAttribute('data-delete-visit');
-                            const item = appState.visits.find(v => v.id === id);
+                            const found = state.visits.find(v => v.id === id);
                             openConfirmDialog(
-                                'Hapus Kunjungan',
-                                `Hapus kunjungan atas nama "${item ? item.customerName : 'konsumen'}"?`,
+                                'Hapus Riwayat Kunjungan',
+                                `Hapus data kunjungan nasabah "${found ? found.customerName : 'ini'}"?`,
                                 () => {
-                                    appState.visits = appState.visits.filter(v => v.id !== id);
-                                    saveVisitsStorage();
-                                    renderDashboardUI();
-                                    renderVisitsUI();
-                                    showToast('Kunjungan dihapus');
+                                    state.visits = state.visits.filter(v => v.id !== id);
+                                    persistVisits();
+                                    renderDashboard();
+                                    renderVisitList();
+                                    showToast('Riwayat kunjungan dihapus');
                                 }
                             );
                         }
                     });
                 }
 
-                // Tombol Aksi Bawah & Popup Tengah Layar
-                const btnBottomMainMenu = document.getElementById('btnBottomMainMenu');
+                // Bar Aksi Bawah & Popup Tengah Layar
+                const btnOpenCenterMenu = document.getElementById('btnOpenCenterMenu');
                 const centerMenuModal = document.getElementById('centerMenuModal');
                 const btnCloseCenterMenu = document.getElementById('btnCloseCenterMenu');
-                const choiceBtnAddConsumer = document.getElementById('choiceBtnAddConsumer');
-                const choiceBtnRecordVisit = document.getElementById('choiceBtnRecordVisit');
+                const btnChoiceAddConsumer = document.getElementById('btnChoiceAddConsumer');
+                const btnChoiceRecordVisit = document.getElementById('btnChoiceRecordVisit');
 
-                if (btnBottomMainMenu) btnBottomMainMenu.addEventListener('click', openCenterMenu);
-                if (btnCloseCenterMenu) btnCloseCenterMenu.addEventListener('click', closeCenterMenu);
+                if (btnOpenCenterMenu) btnOpenCenterMenu.addEventListener('click', openCenterMenuModal);
+                if (btnCloseCenterMenu) btnCloseCenterMenu.addEventListener('click', closeCenterMenuModal);
                 if (centerMenuModal) {
                     centerMenuModal.addEventListener('click', (e) => {
-                        if (e.target === centerMenuModal) closeCenterMenu();
+                        if (e.target === centerMenuModal) closeCenterMenuModal();
                     });
                 }
-                if (choiceBtnAddConsumer) {
-                    choiceBtnAddConsumer.addEventListener('click', () => openConsumerModal('FORM', null));
+                if (btnChoiceAddConsumer) {
+                    btnChoiceAddConsumer.addEventListener('click', () => openConsumerModal(false, null));
                 }
-                if (choiceBtnRecordVisit) {
-                    choiceBtnRecordVisit.addEventListener('click', () => openVisitModal(null, null));
+                if (btnChoiceRecordVisit) {
+                    btnChoiceRecordVisit.addEventListener('click', () => openVisitModal(null, null));
                 }
 
-                // Sidebar Accordion & Aksi Sub-menu
-                document.querySelectorAll('.accordion-toggle').forEach(toggle => {
-                    toggle.addEventListener('click', () => {
-                        const panelId = toggle.getAttribute('data-accordion-panel');
-                        const panel = document.getElementById(panelId);
-                        const chevron = toggle.querySelector('[data-chevron]');
+                // Sidebar Accordion & Sub-menu
+                document.querySelectorAll('.acc-header-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const targetId = btn.getAttribute('data-acc-target');
+                        const panel = document.getElementById(targetId);
+                        const chevron = btn.querySelector('[data-acc-chevron]');
                         if (!panel) return;
 
-                        const openNow = panel.classList.contains('hidden');
-                        panel.classList.toggle('hidden', !openNow);
-                        toggle.setAttribute('aria-expanded', String(openNow));
-                        if (chevron) chevron.classList.toggle('rotate-180', openNow);
+                        const willOpen = panel.classList.contains('hidden');
+                        panel.classList.toggle('hidden', !willOpen);
+                        btn.setAttribute('aria-expanded', String(willOpen));
+                        if (chevron) chevron.classList.toggle('rotate-180', willOpen);
                     });
                 });
 
-                const sidebarAccordionNav = document.getElementById('sidebarAccordionNav');
-                if (sidebarAccordionNav) {
-                    sidebarAccordionNav.addEventListener('click', (e) => {
-                        const statusBtn = e.target.closest('[data-nav-status]');
-                        if (statusBtn) {
-                            const st = statusBtn.getAttribute('data-nav-status');
-                            appState.selectedCategory = st || 'ALL';
-                            closeSidebar();
-                            renderDashboardUI();
-                            renderCategoryPillsUI();
-                            renderVisitsUI();
-                            const sec = document.getElementById('historySection');
-                            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                            showToast(`Kategori: ${st}`);
+                const sidebarAccordionMenu = document.getElementById('sidebarAccordionMenu');
+                if (sidebarAccordionMenu) {
+                    sidebarAccordionMenu.addEventListener('click', (e) => {
+                        const catBtn = e.target.closest('[data-side-cat]');
+                        if (catBtn) {
+                            const cat = catBtn.getAttribute('data-side-cat') || 'ALL';
+                            state.activeCategory = cat;
+                            closeSidebarDrawer();
+                            renderDashboard();
+                            renderCategoryPills();
+                            renderVisitList();
+                            const historySec = document.getElementById('historySection');
+                            if (historySec) historySec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            showToast(`Filter kategori: ${cat}`);
                             return;
                         }
 
-                        const actionBtn = e.target.closest('[data-nav-action]');
-                        if (!actionBtn) return;
-                        const act = actionBtn.getAttribute('data-nav-action');
-                        closeSidebar();
+                        const actBtn = e.target.closest('[data-side-action]');
+                        if (!actBtn) return;
+                        const action = actBtn.getAttribute('data-side-action');
+                        closeSidebarDrawer();
 
-                        if (act === 'dash-total') {
-                            jumpToDashboard('dashboardSection', 'Total Terkumpul');
-                        } else if (act === 'dash-7cat') {
-                            jumpToDashboard('dashboardStatusGrid', 'Rekap 7 Kategori');
-                        } else if (act === 'dash-today') {
-                            appState.dateFilterMode = 'TODAY';
-                            appState.selectedDate = getTodayStr();
-                            jumpToDashboard('dashboardSection', 'Fokus Hari Ini');
-                        } else if (act === 'open-visit') {
+                        if (action === 'dash-total') {
+                            scrollToDashboardSection('dashboardSection', 'Ringkasan & Total Terkumpul');
+                        } else if (action === 'dash-7cat') {
+                            scrollToDashboardSection('dashboardStatusGrid', 'Rekap 7 Kategori');
+                        } else if (action === 'dash-today') {
+                            state.dateMode = 'TODAY';
+                            state.activeDate = getTodayISO();
+                            scrollToDashboardSection('dashboardSection', 'Fokus Hari Ini');
+                        } else if (action === 'open-visit-new') {
                             openVisitModal(null, null);
-                        } else if (act === 'open-consumer-add') {
-                            openConsumerModal('FORM', null);
-                        } else if (act === 'open-consumer-list') {
-                            openConsumerModal('LIST', null);
-                        } else if (act === 'show-all-history') {
-                            appState.dateFilterMode = 'ALL';
-                            renderAllUI();
-                            showToast('Menampilkan semua riwayat');
-                        } else if (act === 'focus-search') {
+                        } else if (action === 'open-consumer-new') {
+                            openConsumerModal(false, null);
+                        } else if (action === 'open-consumer-saved') {
+                            openConsumerModal(true, null);
+                        } else if (action === 'focus-search') {
                             if (searchVisitInput) {
                                 searchVisitInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
                                 setTimeout(() => searchVisitInput.focus(), 250);
                             }
-                        } else if (act === 'open-visit-gps') {
-                            openVisitModal(null, null);
-                        } else if (act === 'future-slot') {
-                            showToast('Slot menu siap dikembangkan');
+                        } else if (action === 'future-menu') {
+                            showToast('Slot menu tambahan siap digunakan');
                         }
                     });
                 }
 
-                // Modal Kunjungan: Tutup, Otomatis Tanggal & Jam, Auto-Fill, 7 Status, GPS, Simpan
+                // Modal Kunjungan: Tutup, Otomatis Tanggal & Jam, Auto-Fill Konsumen, 7 Status, GPS, Simpan
                 const btnCloseVisitModal = document.getElementById('btnCloseVisitModal');
-                const btnCancelVisitForm = document.getElementById('btnCancelVisitForm');
+                const btnCancelVisitModal = document.getElementById('btnCancelVisitModal');
                 if (btnCloseVisitModal) btnCloseVisitModal.addEventListener('click', closeVisitModal);
-                if (btnCancelVisitForm) btnCancelVisitForm.addEventListener('click', closeVisitModal);
+                if (btnCancelVisitModal) btnCancelVisitModal.addEventListener('click', closeVisitModal);
 
                 const btnOpenConsumerFromVisit = document.getElementById('btnOpenConsumerFromVisit');
                 if (btnOpenConsumerFromVisit) {
                     btnOpenConsumerFromVisit.addEventListener('click', () => {
                         closeVisitModal();
-                        openConsumerModal('LIST', null);
+                        openConsumerModal(true, null);
                     });
                 }
 
-                const btnAutoNow = document.getElementById('btnAutoNow');
+                const btnAutoDateTime = document.getElementById('btnAutoDateTime');
                 const visitDateTimeField = document.getElementById('visitDateTimeField');
-                if (btnAutoNow && visitDateTimeField) {
-                    btnAutoNow.addEventListener('click', () => {
-                        visitDateTimeField.value = getNowDatetimeLocal();
-                        updateLiveDayPreview();
+                if (btnAutoDateTime && visitDateTimeField) {
+                    btnAutoDateTime.addEventListener('click', () => {
+                        visitDateTimeField.value = getNowDateTimeLocal();
+                        updateDateTimeDayPreview();
                         showToast('Tanggal & jam otomatis diperbarui');
                     });
                 }
                 if (visitDateTimeField) {
-                    visitDateTimeField.addEventListener('change', updateLiveDayPreview);
-                    visitDateTimeField.addEventListener('input', updateLiveDayPreview);
+                    visitDateTimeField.addEventListener('input', updateDateTimeDayPreview);
+                    visitDateTimeField.addEventListener('change', updateDateTimeDayPreview);
                 }
 
-                const visitConsumerDropdown = document.getElementById('visitConsumerDropdown');
-                if (visitConsumerDropdown) {
-                    visitConsumerDropdown.addEventListener('change', (e) => {
+                const visitConsumerSelect = document.getElementById('visitConsumerSelect');
+                if (visitConsumerSelect) {
+                    visitConsumerSelect.addEventListener('change', (e) => {
                         const cid = e.target.value;
                         if (!cid) return;
-                        const found = appState.consumers.find(c => c.id === cid);
+                        const found = state.consumers.find(c => c.id === cid);
                         if (found) {
-                            applyConsumerToVisitForm(found);
+                            populateVisitFromConsumer(found);
                             showToast(`Auto-fill: ${found.namaKonsumen}`);
                         }
                     });
                 }
 
-                const visitStatusButtons = document.getElementById('visitStatusButtons');
-                if (visitStatusButtons) {
-                    visitStatusButtons.addEventListener('click', (e) => {
-                        const pick = e.target.closest('[data-pick-status]');
-                        if (!pick) return;
-                        setVisitStatusSelection(pick.getAttribute('data-pick-status'));
+                const visitStatusGrid = document.getElementById('visitStatusGrid');
+                if (visitStatusGrid) {
+                    visitStatusGrid.addEventListener('click', (e) => {
+                        const btn = e.target.closest('[data-choose-status]');
+                        if (!btn) return;
+                        selectVisitStatus(btn.getAttribute('data-choose-status'));
                     });
                 }
 
-                const btnTakeGps = document.getElementById('btnTakeGps');
+                const btnCaptureGps = document.getElementById('btnCaptureGps');
                 const visitGpsField = document.getElementById('visitGpsField');
-                if (btnTakeGps && visitGpsField) {
-                    btnTakeGps.addEventListener('click', () => {
+                if (btnCaptureGps && visitGpsField) {
+                    btnCaptureGps.addEventListener('click', () => {
                         if (!navigator.geolocation) {
-                            showToast('GPS tidak tersedia di perangkat ini');
+                            showToast('Perangkat tidak mendukung GPS');
                             return;
                         }
-                        showToast('Mengambil koordinat GPS...');
+                        showToast('Mengambil lokasi GPS...');
                         navigator.geolocation.getCurrentPosition(
                             (pos) => {
                                 visitGpsField.value = `${pos.coords.latitude.toFixed(6)}, ${pos.coords.longitude.toFixed(6)}`;
-                                showToast('GPS berhasil diambil');
+                                showToast('Lokasi GPS berhasil diambil');
                             },
                             () => {
-                                showToast('Gagal mengambil GPS');
+                                showToast('Gagal mengambil GPS (izin lokasi ditolak/nonaktif)');
                             },
                             { enableHighAccuracy: true, timeout: 8000 }
                         );
@@ -2239,70 +2190,62 @@
                     visitForm.addEventListener('submit', (e) => {
                         e.preventDefault();
                         const editId = document.getElementById('visitEditId').value.trim();
-                        const dateTime = document.getElementById('visitDateTimeField').value || getNowDatetimeLocal();
+                        const dateTime = document.getElementById('visitDateTimeField').value || getNowDateTimeLocal();
                         const customerName = document.getElementById('visitCustomerField').value.trim();
                         const contractNo = document.getElementById('visitContractField').value.trim();
-                        const installmentKeRaw = document.getElementById('visitInstallmentKeField').value;
+                        const sbRaw = document.getElementById('visitSewaBeliKeField').value;
                         const tenorRaw = document.getElementById('visitTenorField').value;
-                        const status = document.getElementById('visitStatusValue').value || 'BAYAR';
+                        const status = document.getElementById('visitStatusInput').value || 'BAYAR';
                         const amount = status === 'BAYAR' ? (Number(document.getElementById('visitAmountField').value) || 0) : 0;
                         const method = document.getElementById('visitMethodField').value || 'Tunai';
                         const jbDate = status === 'JB' ? (document.getElementById('visitJbDateField').value || '') : '';
-                        const gps = document.getElementById('visitGpsField').value.trim();
                         const notes = document.getElementById('visitNotesField').value.trim();
+                        const gps = document.getElementById('visitGpsField').value.trim();
 
                         if (!customerName) {
-                            showToast('Lengkapi Nama Konsumen');
+                            showToast('Nama Nasabah wajib diisi');
                             return;
                         }
 
-                        const payload = {
+                        const visitRecord = {
                             id: editId || `visit-${Date.now()}`,
-                            collector: COLLECTOR_NAME,
+                            collector: COLLECTOR_LOCKED_NAME,
                             dateTime,
                             customerName,
                             contractNo,
-                            installmentKe: installmentKeRaw ? Number(installmentKeRaw) : '',
+                            sewaBeliKe: sbRaw ? Number(sbRaw) : '',
                             tenor: tenorRaw ? Number(tenorRaw) : '',
                             status,
                             amount,
                             method,
                             jbDate,
-                            gps,
-                            notes
+                            notes,
+                            gps
                         };
 
                         if (editId) {
-                            const idx = appState.visits.findIndex(v => v.id === editId);
-                            if (idx !== -1) appState.visits[idx] = payload;
-                            else appState.visits.unshift(payload);
-                            showToast('Kunjungan diperbarui');
+                            const index = state.visits.findIndex(v => v.id === editId);
+                            if (index !== -1) state.visits[index] = visitRecord;
+                            else state.visits.unshift(visitRecord);
+                            showToast('Data kunjungan diperbarui');
                         } else {
-                            appState.visits.unshift(payload);
-                            showToast('Kunjungan tersimpan');
+                            state.visits.unshift(visitRecord);
+                            showToast('Kunjungan berhasil disimpan');
                         }
 
-                        saveVisitsStorage();
+                        persistVisits();
                         closeVisitModal();
-                        renderDashboardUI();
-                        renderVisitsUI();
+                        renderDashboard();
+                        renderVisitList();
                     });
                 }
 
-                // Modal Konsumen: Tab, Form 7 Field, Daftar Tersimpan, Pakai ke Kunjungan, Edit & Hapus
+                // Modal Konsumen: Tutup, Reset, Simpan 7 Field, Daftar Tersimpan
                 const btnCloseConsumerModal = document.getElementById('btnCloseConsumerModal');
-                const tabBtnConsumerForm = document.getElementById('tabBtnConsumerForm');
-                const tabBtnConsumerList = document.getElementById('tabBtnConsumerList');
                 const btnResetConsumerForm = document.getElementById('btnResetConsumerForm');
-
                 if (btnCloseConsumerModal) btnCloseConsumerModal.addEventListener('click', closeConsumerModal);
-                if (tabBtnConsumerForm) tabBtnConsumerForm.addEventListener('click', () => setConsumerTab('FORM'));
-                if (tabBtnConsumerList) tabBtnConsumerList.addEventListener('click', () => setConsumerTab('LIST'));
                 if (btnResetConsumerForm) {
-                    btnResetConsumerForm.addEventListener('click', () => {
-                        fillConsumerForm(null);
-                        document.getElementById('consumerModalHeading').textContent = 'Data Konsumen Columbus';
-                    });
+                    btnResetConsumerForm.addEventListener('click', () => resetConsumerFormFields(null));
                 }
 
                 const consumerForm = document.getElementById('consumerForm');
@@ -2310,64 +2253,62 @@
                     consumerForm.addEventListener('submit', (e) => {
                         e.preventDefault();
                         const editId = document.getElementById('consumerEditId').value.trim();
-                        const namaKonsumen = document.getElementById('fieldNamaKonsumen').value.trim();
-                        const alamat = document.getElementById('fieldAlamat').value.trim();
-                        const noHp = document.getElementById('fieldNoHp').value.trim();
-                        const sewaBeliKeRaw = document.getElementById('fieldSewaBeliKe').value;
-                        const tenorRaw = document.getElementById('fieldTenor').value;
-                        const tanggalJatuhTempo = document.getElementById('fieldTanggalJatuhTempo').value || '';
-                        const angsuranRaw = document.getElementById('fieldAngsuran').value;
+                        const namaKonsumen = document.getElementById('consNamaField').value.trim();
+                        const alamat = document.getElementById('consAlamatField').value.trim();
+                        const noHp = document.getElementById('consNoHpField').value.trim();
+                        const sbRaw = document.getElementById('consSewaBeliKeField').value;
+                        const tenorRaw = document.getElementById('consTenorField').value;
+                        const tanggalJatuhTempo = document.getElementById('consJatuhTempoField').value || '';
+                        const angsuranRaw = document.getElementById('consAngsuranField').value;
 
                         if (!namaKonsumen) {
                             showToast('Nama Konsumen wajib diisi');
                             return;
                         }
 
-                        const record = {
+                        const consumerRecord = {
                             id: editId || `cons-${Date.now()}`,
                             namaKonsumen,
                             alamat,
                             noHp,
-                            sewaBeliKe: sewaBeliKeRaw ? Number(sewaBeliKeRaw) : '',
+                            sewaBeliKe: sbRaw ? Number(sbRaw) : '',
                             tenor: tenorRaw ? Number(tenorRaw) : '',
                             tanggalJatuhTempo,
                             angsuran: angsuranRaw ? Number(angsuranRaw) : 0
                         };
 
                         if (editId) {
-                            const idx = appState.consumers.findIndex(c => c.id === editId);
-                            if (idx !== -1) appState.consumers[idx] = record;
-                            else appState.consumers.unshift(record);
+                            const idx = state.consumers.findIndex(c => c.id === editId);
+                            if (idx !== -1) state.consumers[idx] = consumerRecord;
+                            else state.consumers.unshift(consumerRecord);
                             showToast('Data konsumen diperbarui');
                         } else {
-                            appState.consumers.unshift(record);
-                            showToast('Konsumen disimpan');
+                            state.consumers.unshift(consumerRecord);
+                            showToast('Konsumen berhasil disimpan');
                         }
 
-                        saveConsumersStorage();
-                        fillConsumerForm(null);
-                        document.getElementById('consumerModalHeading').textContent = 'Data Konsumen Columbus';
-                        renderConsumerHelpersUI();
-                        renderSavedConsumersUI();
-                        setConsumerTab('LIST');
+                        persistConsumers();
+                        resetConsumerFormFields(null);
+                        renderConsumerDropdown();
+                        renderSavedConsumersList();
                     });
                 }
 
                 const searchConsumerInput = document.getElementById('searchConsumerInput');
                 if (searchConsumerInput) {
                     searchConsumerInput.addEventListener('input', (e) => {
-                        appState.consumerSearchText = e.target.value || '';
-                        renderSavedConsumersUI();
+                        state.consumerSearchQuery = e.target.value || '';
+                        renderSavedConsumersList();
                     });
                 }
 
-                const consumerListCards = document.getElementById('consumerListCards');
-                if (consumerListCards) {
-                    consumerListCards.addEventListener('click', (e) => {
-                        const useBtn = e.target.closest('[data-use-consumer]');
-                        if (useBtn) {
-                            const cid = useBtn.getAttribute('data-use-consumer');
-                            const found = appState.consumers.find(c => c.id === cid);
+                const savedConsumersList = document.getElementById('savedConsumersList');
+                if (savedConsumersList) {
+                    savedConsumersList.addEventListener('click', (e) => {
+                        const pickBtn = e.target.closest('[data-pick-consumer]');
+                        if (pickBtn) {
+                            const cid = pickBtn.getAttribute('data-pick-consumer');
+                            const found = state.consumers.find(c => c.id === cid);
                             if (found) {
                                 closeConsumerModal();
                                 openVisitModal(null, found);
@@ -2379,23 +2320,27 @@
                         const editBtn = e.target.closest('[data-edit-consumer]');
                         if (editBtn) {
                             const cid = editBtn.getAttribute('data-edit-consumer');
-                            const found = appState.consumers.find(c => c.id === cid);
-                            if (found) openConsumerModal('FORM', found);
+                            const found = state.consumers.find(c => c.id === cid);
+                            if (found) {
+                                resetConsumerFormFields(found);
+                                const formEl = document.getElementById('consumerForm');
+                                if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }
                             return;
                         }
 
                         const delBtn = e.target.closest('[data-delete-consumer]');
                         if (delBtn) {
                             const cid = delBtn.getAttribute('data-delete-consumer');
-                            const found = appState.consumers.find(c => c.id === cid);
+                            const found = state.consumers.find(c => c.id === cid);
                             openConfirmDialog(
                                 'Hapus Konsumen',
                                 `Hapus konsumen "${found ? found.namaKonsumen : 'ini'}" dari daftar tersimpan?`,
                                 () => {
-                                    appState.consumers = appState.consumers.filter(c => c.id !== cid);
-                                    saveConsumersStorage();
-                                    renderConsumerHelpersUI();
-                                    renderSavedConsumersUI();
+                                    state.consumers = state.consumers.filter(c => c.id !== cid);
+                                    persistConsumers();
+                                    renderConsumerDropdown();
+                                    renderSavedConsumersList();
                                     showToast('Konsumen dihapus');
                                 }
                             );
@@ -2405,66 +2350,66 @@
 
                 // Dialog Konfirmasi Hapus
                 const btnConfirmCancel = document.getElementById('btnConfirmCancel');
-                const btnConfirmYes = document.getElementById('btnConfirmYes');
+                const btnConfirmDelete = document.getElementById('btnConfirmDelete');
                 if (btnConfirmCancel) btnConfirmCancel.addEventListener('click', closeConfirmDialog);
-                if (btnConfirmYes) {
-                    btnConfirmYes.addEventListener('click', () => {
-                        const cb = appState.confirmCallback;
+                if (btnConfirmDelete) {
+                    btnConfirmDelete.addEventListener('click', () => {
+                        const fn = state.pendingConfirmAction;
                         closeConfirmDialog();
-                        if (typeof cb === 'function') cb();
+                        if (typeof fn === 'function') fn();
                     });
                 }
 
-                // Tutup overlay / modal aktif dengan tombol Escape
+                // Tutup modal/drawer dengan tombol Escape
                 document.addEventListener('keydown', (e) => {
                     if (e.key !== 'Escape') return;
 
-                    const confirmModal = document.getElementById('confirmDialogModal');
-                    if (confirmModal && !confirmModal.classList.contains('hidden')) {
+                    const confirmM = document.getElementById('confirmModal');
+                    if (confirmM && !confirmM.classList.contains('hidden')) {
                         closeConfirmDialog();
                         return;
                     }
 
-                    const visitModal = document.getElementById('visitModal');
-                    if (visitModal && !visitModal.classList.contains('hidden')) {
+                    const visitM = document.getElementById('visitModal');
+                    if (visitM && !visitM.classList.contains('hidden')) {
                         closeVisitModal();
                         return;
                     }
 
-                    const consumerModal = document.getElementById('consumerModal');
-                    if (consumerModal && !consumerModal.classList.contains('hidden')) {
+                    const consumerM = document.getElementById('consumerModal');
+                    if (consumerM && !consumerM.classList.contains('hidden')) {
                         closeConsumerModal();
                         return;
                     }
 
-                    const centerMenu = document.getElementById('centerMenuModal');
-                    if (centerMenu && !centerMenu.classList.contains('hidden')) {
-                        closeCenterMenu();
+                    const centerM = document.getElementById('centerMenuModal');
+                    if (centerM && !centerM.classList.contains('hidden')) {
+                        closeCenterMenuModal();
                         return;
                     }
 
-                    const sidebarDrawer = document.getElementById('sidebarDrawer');
-                    if (sidebarDrawer && !sidebarDrawer.classList.contains('hidden')) {
-                        closeSidebar();
+                    const drawer = document.getElementById('sidebarDrawer');
+                    if (drawer && !drawer.classList.contains('hidden')) {
+                        closeSidebarDrawer();
                     }
                 });
             }
 
-            // Mulai aplikasi
-            function start() {
+            // Inisialisasi aplikasi
+            function initApp() {
                 try {
-                    loadStorage();
-                    attachListeners();
-                    renderAllUI();
+                    loadDataFromStorage();
+                    bindEvents();
+                    renderAll();
                 } catch (err) {
-                    console.error('Kesalahan inisialisasi:', err);
+                    console.error('Gagal memuat aplikasi:', err);
                 }
             }
 
             if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', start);
+                document.addEventListener('DOMContentLoaded', initApp);
             } else {
-                start();
+                initApp();
             }
         })();
     </script>
