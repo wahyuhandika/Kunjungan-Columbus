@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <!-- Viewport & konfigurasi dasar mobile-first PWA -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172554">
     <title>COLUMBUS COLLECTOR - Lapangan &amp; Rekapitulasi Kunjungan</title>
     <style>
         /* ===================================================================
-           1. DESIGN TOKENS & MOBILE-FIRST RESET (SELF-CONTAINED, NO EXTERNALS)
+           1. DESIGN TOKENS & MOBILE-FIRST RESET (MANDIRI, TANPA DEPENDENSI LUAR)
            =================================================================== */
         :root {
             --bg-outer: #e9eef5;
@@ -69,7 +71,7 @@
         }
 
         /* ===================================================================
-           2. APP SHELL & 3-TAB HEADER NAVIGATION
+           2. APP SHELL & NAVIGASI 3 TAB (KONSUMEN | KUNJUNGAN | REKAP)
            =================================================================== */
         .app-shell {
             width: 100%;
@@ -157,7 +159,6 @@
             flex-shrink: 0;
         }
 
-        /* Left = Konsumen | Center = Kunjungan | Right = Rekap */
         .tab-bar {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -179,7 +180,7 @@
             font-size: 12px;
             font-weight: 700;
             color: #cbd5e1;
-            transition: all 0.16s ease;
+            transition: background-color 0.15s ease, color 0.15s ease;
         }
 
         .tab-btn:hover {
@@ -209,7 +210,7 @@
         }
 
         /* ===================================================================
-           3. CONTAINERS, CARDS, BUTTONS & FORM CONTROLS
+           3. PANEL, KARTU, TOMBOL & KONTROL FORM (HOVER LEMBUT & SELARAS)
            =================================================================== */
         .tab-panel {
             padding: 14px;
@@ -231,6 +232,11 @@
             border-radius: var(--radius-card);
             padding: 14px;
             box-shadow: var(--shadow-card);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .card:hover {
+            border-color: #cbd5e1;
         }
 
         .row-between {
@@ -270,17 +276,17 @@
             font-weight: 700;
             font-size: 12px;
             padding: 9px 13px;
-            transition: all 0.14s ease;
+            transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
         }
 
         .btn-primary {
             background: var(--brand-navy);
             color: #ffffff;
-            box-shadow: 0 2px 6px rgba(23, 37, 84, 0.24);
+            box-shadow: 0 2px 6px rgba(23, 37, 84, 0.2);
         }
 
         .btn-primary:hover {
-            background: var(--brand-blue);
+            background: #1e3a8a;
         }
 
         .btn-secondary {
@@ -291,12 +297,13 @@
 
         .btn-secondary:hover {
             background: #e2e8f0;
+            border-color: #cbd5e1;
         }
 
         .btn-emerald {
             background: var(--accent-emerald);
             color: #ffffff;
-            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.24);
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.2);
         }
 
         .btn-emerald:hover {
@@ -304,13 +311,13 @@
         }
 
         .btn-purple {
-            background: #5b21b6;
+            background: #4c1d95;
             color: #ffffff;
-            box-shadow: 0 2px 6px rgba(91, 33, 182, 0.24);
+            box-shadow: 0 2px 6px rgba(76, 29, 149, 0.2);
         }
 
         .btn-purple:hover {
-            background: #4c1d95;
+            background: #5b21b6;
         }
 
         .btn-danger-soft {
@@ -321,6 +328,7 @@
 
         .btn-danger-soft:hover {
             background: #ffe4e6;
+            border-color: #fda4af;
         }
 
         .field-group {
@@ -367,7 +375,7 @@
         .custom-dd-trigger.is-open {
             background: #ffffff;
             border-color: var(--brand-blue);
-            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14);
         }
 
         .textarea-control {
@@ -409,7 +417,8 @@
 
         .date-btn:hover,
         .custom-dd-trigger:hover {
-            background: #f1f5f9;
+            background: #ffffff;
+            border-color: #94a3b8;
         }
 
         .cal-svg {
@@ -432,11 +441,12 @@
             border-radius: var(--radius-pill);
             font-size: 11px;
             font-weight: 800;
+            opacity: 1;
             white-space: nowrap;
             background: var(--bg-muted);
             color: var(--text-secondary);
             border: 1px solid var(--border-subtle);
-            transition: all 0.14s ease;
+            transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
         }
 
         .chip-btn:hover {
@@ -450,8 +460,34 @@
             border-color: var(--brand-navy);
         }
 
+        .chip-btn.is-active:hover {
+            background: var(--brand-blue);
+            color: #ffffff;
+        }
+
+        /* Gaya tenang & lembut untuk BELUM DIKUNJUNGI */
+        .chip-btn[data-quick-status="BELUM DIKUNJUNGI"] {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            font-weight: 700;
+            opacity: 1;
+        }
+
+        .chip-btn[data-quick-status="BELUM DIKUNJUNGI"]:hover {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .chip-btn[data-quick-status="BELUM DIKUNJUNGI"].is-active {
+            background: #e2e8f0;
+            color: #1e293b;
+            border-color: #94a3b8;
+            font-weight: 800;
+        }
+
         /* ===================================================================
-           4. CONSUMER & RECAP ENTITY CARDS
+           4. KARTU KONSUMEN & RIWAYAT REKAP
            =================================================================== */
         .stack-list {
             display: flex;
@@ -468,6 +504,12 @@
             display: flex;
             flex-direction: column;
             gap: 9px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .entity-card:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
         }
 
         .entity-top {
@@ -572,6 +614,7 @@
         .pill {
             font-size: 10px;
             font-weight: 800;
+            opacity: 1;
             padding: 2px 8px;
             border-radius: var(--radius-pill);
             display: inline-block;
@@ -587,17 +630,24 @@
         .pill-ku-bayar { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
         .pill-ku-alert { background: #ffe4e6; color: #9f1239; border: 1px solid #fecdd3; }
 
-        .st-BAYAR { background: #d1fae5; color: #065f46; }
-        .st-JB { background: #fef3c7; color: #92400e; }
-        .st-TAO { background: #e2e8f0; color: #1e293b; }
-        .st-KU { background: #f3e8ff; color: #6b21a8; }
-        .st-COMPLAIN { background: #ffedd5; color: #9a3412; }
-        .st-BATAL { background: #ffe4e6; color: #9f1239; }
-        .st-TARIK\ BARANG { background: #fee2e2; color: #991b1b; }
-        .st-BELUM\ DIKUNJUNGI { background: #e0f2fe; color: #075985; }
+        .st-BAYAR { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+        .st-JB { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .st-TAO { background: #e2e8f0; color: #0f172a; border: 1px solid #94a3b8; }
+        .st-KU { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+        .st-COMPLAIN { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+        .st-BATAL { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+        .st-TARIK\ BARANG { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+        /* Gaya BELUM DIKUNJUNGI yang tenang & lembut */
+        .st-BELUM\ DIKUNJUNGI {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            font-weight: 700;
+            opacity: 1;
+        }
 
         /* ===================================================================
-           5. KUNJUNGAN FORM, CUSTOM DROPDOWNS & STATUS CONTROLS
+           5. FORM KUNJUNGAN, DROPDOWN KUSTOM & TOMBOL STATUS
            =================================================================== */
         .relative-wrap {
             position: relative;
@@ -617,7 +667,7 @@
             font-weight: 900;
             color: var(--text-secondary);
             flex-shrink: 0;
-            transition: transform 0.15s ease;
+            transition: transform 0.15s ease, color 0.15s ease;
         }
 
         .custom-dd-trigger.is-open .custom-dd-chevron {
@@ -635,7 +685,7 @@
             border-radius: 14px;
             box-shadow: var(--shadow-float);
             z-index: 26;
-            max-height: 230px;
+            max-height: 240px;
             overflow-y: auto;
             animation: fadeSlide 0.12s ease-out;
         }
@@ -650,9 +700,10 @@
             gap: 8px;
             font-size: 13px;
             font-weight: 700;
+            opacity: 1;
             color: var(--text-primary);
             border-bottom: 1px solid #f1f5f9;
-            transition: background-color 0.12s ease;
+            transition: background-color 0.12s ease, color 0.12s ease;
         }
 
         .menu-option-btn:last-child {
@@ -660,12 +711,33 @@
         }
 
         .menu-option-btn:hover {
-            background: var(--brand-blue-soft);
+            background: #f1f5f9;
         }
 
         .menu-option-btn.is-selected {
             background: #eff6ff;
             color: #1e3a8a;
+        }
+
+        .menu-option-btn.is-selected:hover {
+            background: #dbeafe;
+        }
+
+        .menu-option-btn[data-ku-choice="BELUM DIKUNJUNGI"] {
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            opacity: 1;
+        }
+
+        .menu-option-btn[data-ku-choice="BELUM DIKUNJUNGI"]:hover {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .menu-option-btn[data-ku-choice="BELUM DIKUNJUNGI"].is-selected {
+            background: #f1f5f9;
+            color: #1e293b;
         }
 
         .grid-3 {
@@ -728,19 +800,43 @@
             border-radius: 12px;
             font-size: 11px;
             font-weight: 800;
-            border: 2px solid transparent;
-            text-align: center;
-            transition: all 0.14s ease;
+            opacity: 1;
+            border: 1.5px solid transparent;
+            transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
         }
 
         .status-btn[data-status="BAYAR"] { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+        .status-btn[data-status="BAYAR"]:hover { background: #d1fae5; }
+
         .status-btn[data-status="JB"] { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+        .status-btn[data-status="JB"]:hover { background: #fef3c7; }
+
         .status-btn[data-status="TAO"] { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+        .status-btn[data-status="TAO"]:hover { background: #e2e8f0; }
+
         .status-btn[data-status="KU"] { background: #faf5ff; color: #6b21a8; border-color: #e9d5ff; }
+        .status-btn[data-status="KU"]:hover { background: #f3e8ff; }
+
         .status-btn[data-status="COMPLAIN"] { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+        .status-btn[data-status="COMPLAIN"]:hover { background: #ffedd5; }
+
         .status-btn[data-status="BATAL"] { background: #fff1f2; color: #9f1239; border-color: #fecdd3; }
+        .status-btn[data-status="BATAL"]:hover { background: #ffe4e6; }
+
         .status-btn[data-status="TARIK BARANG"] { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
-        .status-btn[data-status="BELUM DIKUNJUNGI"] { background: #f0f9ff; color: #075985; border-color: #bae6fd; }
+        .status-btn[data-status="TARIK BARANG"]:hover { background: #fee2e2; }
+
+        .status-btn[data-status="BELUM DIKUNJUNGI"] {
+            background: #f8fafc;
+            color: #475569;
+            border-color: #cbd5e1;
+            font-weight: 700;
+            opacity: 1;
+        }
+        .status-btn[data-status="BELUM DIKUNJUNGI"]:hover {
+            background: #f1f5f9;
+            color: #334155;
+        }
 
         .status-btn.is-selected[data-status="BAYAR"] { background: #059669; color: #ffffff; border-color: #059669; }
         .status-btn.is-selected[data-status="JB"] { background: #d97706; color: #ffffff; border-color: #d97706; }
@@ -749,7 +845,13 @@
         .status-btn.is-selected[data-status="COMPLAIN"] { background: #ea580c; color: #ffffff; border-color: #ea580c; }
         .status-btn.is-selected[data-status="BATAL"] { background: #e11d48; color: #ffffff; border-color: #e11d48; }
         .status-btn.is-selected[data-status="TARIK BARANG"] { background: #b91c1c; color: #ffffff; border-color: #b91c1c; }
-        .status-btn.is-selected[data-status="BELUM DIKUNJUNGI"] { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+        .status-btn.is-selected[data-status="BELUM DIKUNJUNGI"] {
+            background: #e2e8f0;
+            color: #1e293b;
+            border-color: #94a3b8;
+            font-weight: 800;
+            opacity: 1;
+        }
 
         .ku-panel {
             background: #faf5ff;
@@ -815,7 +917,7 @@
         }
 
         /* ===================================================================
-           6. REKAP HERO & BREAKDOWN
+           6. RINGKASAN STATISTIK REKAP & PENGELOMPOKAN HARIAN
            =================================================================== */
         .hero-box {
             background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
@@ -865,6 +967,11 @@
             border-radius: var(--radius-card);
             padding: 11px 12px;
             box-shadow: var(--shadow-card);
+            transition: border-color 0.15s ease;
+        }
+
+        .kpi-card:hover {
+            border-color: #cbd5e1;
         }
 
         .kpi-label {
@@ -890,7 +997,14 @@
             border-radius: 12px;
             padding: 8px 6px;
             text-align: center;
-            border: 1px solid rgba(15, 23, 42, 0.06);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            opacity: 1;
+            transition: border-color 0.14s ease, filter 0.14s ease;
+        }
+
+        .mini-kpi:hover {
+            border-color: rgba(15, 23, 42, 0.18);
+            filter: brightness(0.985);
         }
 
         .mini-kpi-title {
@@ -902,6 +1016,20 @@
             font-size: 14px;
             font-weight: 900;
             margin-top: 2px;
+        }
+
+        .mini-kpi.is-belum-dikunjungi {
+            background: #f8fafc;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            opacity: 1;
+        }
+
+        .mini-kpi.is-belum-dikunjungi .mini-kpi-title,
+        .mini-kpi.is-belum-dikunjungi .mini-kpi-num {
+            color: #334155;
+            font-weight: 800;
+            opacity: 1;
         }
 
         .date-group-header {
@@ -962,7 +1090,7 @@
         }
 
         /* ===================================================================
-           7. MODALS & POP-UP CALENDAR PICKER
+           7. MODAL & KALENDER DIALOG POP-UP KUSTOM (S S R K J S M)
            =================================================================== */
         .modal-backdrop {
             position: fixed;
@@ -1084,11 +1212,12 @@
             align-items: center;
             justify-content: center;
             color: #e2e8f0;
-            transition: background-color 0.14s ease;
+            transition: background-color 0.14s ease, color 0.14s ease;
         }
 
         .cal-icon-btn:hover {
             background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
         }
 
         .cal-body {
@@ -1112,12 +1241,18 @@
         .cal-select {
             background: transparent;
             color: #f8fafc;
-            border: none;
+            border: 1px solid transparent;
             border-radius: 8px;
             font-size: 13px;
             font-weight: 700;
             padding: 4px 6px;
             outline: none;
+            transition: background-color 0.14s ease, border-color 0.14s ease;
+        }
+
+        .cal-select:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.16);
         }
 
         .cal-select option {
@@ -1153,11 +1288,11 @@
             font-size: 13px;
             font-weight: 600;
             color: #f1f5f9;
-            transition: background-color 0.14s ease;
+            transition: background-color 0.14s ease, color 0.14s ease;
         }
 
         .cal-day:hover {
-            background: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.12);
         }
 
         .cal-day.is-today:not(.is-selected) {
@@ -1169,6 +1304,10 @@
             background: #b4c5ff;
             color: #0f172a;
             font-weight: 800;
+        }
+
+        .cal-day.is-selected:hover {
+            background: #c7d4ff;
         }
 
         .cal-manual-pane {
@@ -1210,13 +1349,15 @@
             font-size: 13px;
             font-weight: 700;
             color: #c4c7ff;
+            transition: background-color 0.14s ease, color 0.14s ease;
         }
 
         .cal-footer-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(196, 199, 255, 0.12);
+            color: #e0e7ff;
         }
 
-        /* Toast Notifications */
+        /* Notifikasi toast */
         .toast-stack {
             position: fixed;
             top: 14px;
@@ -1282,7 +1423,7 @@
     <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
 
     <div class="app-shell">
-        <!-- HEADER & 3-TAB NAVIGATION -->
+        <!-- HEADER & NAVIGASI 3 TAB -->
         <header class="app-header">
             <div class="header-top">
                 <div class="brand-wrap">
@@ -1295,6 +1436,7 @@
                 <span id="storage-badge" class="storage-pill">Tersimpan Lokal</span>
             </div>
 
+            <!-- Urutan tab: Konsumen (kiri, aktif awal) | Kunjungan (tengah) | Rekap (kanan) -->
             <nav class="tab-bar" aria-label="Navigasi Utama">
                 <button type="button" id="tab-btn-konsumen" data-tab="konsumen" class="tab-btn is-active">
                     <span>Konsumen</span>
@@ -1311,7 +1453,7 @@
         </header>
 
         <!-- =================================================================
-             1. TAB KIRI (DEFAULT AKTIF): KONSUMEN
+             1. TAB KIRI (AKTIF SAAT DIBUKA): KONSUMEN
              ================================================================= -->
         <section id="panel-konsumen" class="tab-panel" aria-label="Daftar Konsumen">
             <div class="card" style="display:flex;flex-direction:column;gap:10px;">
@@ -1375,11 +1517,16 @@
                     </button>
                 </div>
 
-                <!-- 1. NAMA KONSUMEN (FIRST FIELD AT TOP) -->
+                <!-- 1. NAMA KONSUMEN * (FIELD PERTAMA DI BAGIAN ATAS) -->
                 <div class="field-group">
                     <div class="row-between">
                         <label for="visit-name" class="field-label">NAMA KONSUMEN <span class="req">*</span></label>
-                        <span id="visit-linked-pill" class="pill pill-aktif hidden">Terhubung</span>
+                        <div class="btn-row" style="gap:6px;">
+                            <span id="visit-linked-pill" class="pill pill-aktif hidden">Terhubung</span>
+                            <button type="button" id="btn-clear-visit-consumer" class="btn btn-secondary mini-btn hidden" style="padding:3px 8px;">
+                                Bersihkan
+                            </button>
+                        </div>
                     </div>
                     <div class="relative-wrap">
                         <input type="text" id="visit-name" required autocomplete="off" class="input-control" placeholder="Ketik atau pilih nama konsumen...">
@@ -1387,7 +1534,7 @@
                     </div>
                 </div>
 
-                <!-- 2. TANGGAL KUNJUNGAN -->
+                <!-- 2. TANGGAL KUNJUNGAN (POP-UP KALENDER KUSTOM) -->
                 <div class="field-group">
                     <label class="field-label">TANGGAL KUNJUNGAN <span class="req">*</span></label>
                     <input type="hidden" id="visit-date" value="">
@@ -1402,7 +1549,7 @@
                     </button>
                 </div>
 
-                <!-- 3. NAMA BARANG: Clean Item-Only Dropdown (No Extra Tenor/Amount Text or Duplicate Input When Registered Item Selected) -->
+                <!-- 3. NAMA BARANG: Dropdown bersih satu kontrol tanpa kotak input ganda -->
                 <div class="field-group">
                     <div class="row-between">
                         <label for="visit-item" class="field-label">NAMA BARANG</label>
@@ -1477,7 +1624,7 @@
                     </div>
                 </div>
 
-                <!-- 8A. CUSTOM DROPDOWN SAAT STATUS = KU -->
+                <!-- 8A. DROPDOWN HASIL KUNJUNG ULANG (KU) -->
                 <div id="visit-ku-panel" class="ku-panel hidden">
                     <label class="field-label" style="color:#6b21a8;">
                         HASIL KUNJUNG ULANG (KU) <span class="req">*</span>
@@ -1525,7 +1672,7 @@
                     </div>
                 </div>
 
-                <!-- 8B. SUB-PANEL SAAT EFEKTIF STATUS = BAYAR -->
+                <!-- 8B. SUB-PANEL SAAT STATUS EFEKTIF = BAYAR -->
                 <div id="visit-bayar-panel" class="bayar-panel">
                     <div class="grid-2">
                         <div class="field-group">
@@ -1556,7 +1703,7 @@
                     </div>
                 </div>
 
-                <!-- 8C. SUB-PANEL SAAT EFEKTIF STATUS = JB -->
+                <!-- 8C. SUB-PANEL SAAT STATUS EFEKTIF = JB -->
                 <div id="visit-jb-panel" class="jb-panel hidden">
                     <label class="field-label" style="color:#92400e;">
                         TANGGAL JANJI BAYAR <span class="req">*</span>
@@ -1632,12 +1779,12 @@
                     <div id="kpi-batal" class="mini-kpi-num" style="color:#881337;">0</div>
                 </div>
                 <div class="mini-kpi" style="background:#fef2f2;">
-                    <div class="mini-kpi-title" style="color:#991b1b;">TARIK</div>
+                    <div class="mini-kpi-title" style="color:#991b1b;">TARIK BARANG</div>
                     <div id="kpi-tarik" class="mini-kpi-num" style="color:#7f1d1d;">0</div>
                 </div>
-                <div class="mini-kpi" style="background:#f0f9ff;grid-column:span 3;">
-                    <div class="mini-kpi-title" style="color:#075985;">BELUM DIKUNJUNGI</div>
-                    <div id="kpi-belum-dikunjungi" class="mini-kpi-num" style="color:#0369a1;">0</div>
+                <div class="mini-kpi is-belum-dikunjungi" style="grid-column:span 3;">
+                    <div class="mini-kpi-title">BELUM DIKUNJUNGI</div>
+                    <div id="kpi-belum-dikunjungi" class="mini-kpi-num">0</div>
                 </div>
             </div>
 
@@ -1825,7 +1972,7 @@
     </div>
 
     <!-- =================================================================
-         MODAL POP-UP KALENDER KUSTOM (SELURUH INPUT TANGGAL)
+         MODAL KALENDER DIALOG POP-UP KUSTOM (S S R K J S M)
          ================================================================= -->
     <div id="calendar-modal" class="modal-backdrop cal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cal-dialog-heading">
         <div class="cal-dialog">
@@ -1890,7 +2037,7 @@
             'use strict';
 
             // =================================================================
-            // 1. SAFESTORAGE (localStorage + AUTOMATIC IN-MEMORY FALLBACK MAP)
+            // 1. SAFESTORAGE (localStorage + FALLBACK MAP IN-MEMORY)
             // =================================================================
             const memoryStore = new Map();
             let localStorageAvailable = false;
@@ -1918,7 +2065,7 @@
                             if (raw !== null) return JSON.parse(raw);
                         }
                     } catch (err) {
-                        // Fall back to in-memory Map when localStorage is restricted
+                        // Gunakan fallback Map in-memory jika localStorage tidak tersedia
                     }
                     return memoryStore.has(key) ? memoryStore.get(key) : fallback;
                 },
@@ -1937,13 +2084,13 @@
             };
 
             const STORAGE_KEYS = {
-                CONSUMERS: 'cb_columbus_consumers_v7',
-                VISITS: 'cb_columbus_visits_v7',
-                COLLECTOR: 'cb_columbus_collector_v7'
+                CONSUMERS: 'cb_columbus_consumers_v10',
+                VISITS: 'cb_columbus_visits_v10',
+                COLLECTOR: 'cb_columbus_collector_v10'
             };
 
             // =================================================================
-            // 2. DATE, CURRENCY & TEXT HELPERS
+            // 2. UTILITAS TANGGAL, RUPIAH & TEKS
             // =================================================================
             const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
             const MONTHS_FULL = [
@@ -2058,7 +2205,7 @@
             }
 
             // =================================================================
-            // 3. STATE & DETERMINISTIC INSTALLMENT SYNCHRONIZATION
+            // 3. STATE, DATA CONTOH REALISTIS & SINKRONISASI ANGSURAN
             // =================================================================
             const ALL_STATUSES = ['BAYAR', 'JB', 'TAO', 'KU', 'COMPLAIN', 'BATAL', 'TARIK BARANG', 'BELUM DIKUNJUNGI'];
             const DEFAULT_COLLECTOR = 'Wahyu Handika Saputra';
@@ -2070,11 +2217,11 @@
             let rekapViewMode = 'RINGKAS';
             let paidManualOverride = false;
 
-            const DEFAULT_CONSUMERS = [
+            const SAMPLE_CONSUMERS = [
                 {
-                    id: 'cons_seed_1',
+                    id: 'cons_sample_1',
                     name: 'Sinta Andi',
-                    item: 'Kulkas Polytron 2 pintu',
+                    item: 'Kulkas Polytron 2 Pintu',
                     baseAngsuranKe: 12,
                     angsuranKe: 12,
                     tenor: 18,
@@ -2082,24 +2229,121 @@
                     nominal: 300000
                 },
                 {
-                    id: 'cons_seed_2',
+                    id: 'cons_sample_2',
                     name: 'Sinta Andi',
-                    item: 'Iphone',
+                    item: 'Smartphone Samsung A15',
                     baseAngsuranKe: 10,
                     angsuranKe: 10,
                     tenor: 12,
-                    jtpDate: '2026-12-10',
-                    nominal: 750000
+                    jtpDate: '2026-12-15',
+                    nominal: 450000
                 },
                 {
-                    id: 'cons_seed_3',
-                    name: 'Nofal',
-                    item: 'Sofa Minimalis',
+                    id: 'cons_sample_3',
+                    name: 'Nofal Pratama',
+                    item: 'Sofa Minimalis 3 Dudukan',
                     baseAngsuranKe: 5,
                     angsuranKe: 5,
                     tenor: 15,
-                    jtpDate: '2026-10-09',
-                    nominal: 300000
+                    jtpDate: '2026-12-10',
+                    nominal: 350000
+                },
+                {
+                    id: 'cons_sample_4',
+                    name: 'Dewi Kusuma',
+                    item: 'Mesin Cuci LG 8 Kg',
+                    baseAngsuranKe: 12,
+                    angsuranKe: 12,
+                    tenor: 12,
+                    jtpDate: '2026-12-12',
+                    nominal: 280000
+                }
+            ];
+
+            const SAMPLE_VISITS = [
+                {
+                    id: 'vis_sample_1',
+                    consumerId: 'cons_sample_3',
+                    sourceTaoId: null,
+                    collector: DEFAULT_COLLECTOR,
+                    visitDate: '2026-12-15',
+                    visitTime: '09.15',
+                    name: 'Nofal Pratama',
+                    item: 'Sofa Minimalis 3 Dudukan',
+                    angsuranKe: 5,
+                    tenor: 15,
+                    jtpDate: '2026-12-10',
+                    nominal: 350000,
+                    status: 'TAO',
+                    kuOutcome: '',
+                    effectiveStatus: 'TAO',
+                    monthsPaid: 0,
+                    paidAmount: 0,
+                    jbDate: '',
+                    notes: 'Konsumen sedang keluar kota, rencana dihubungi sore.'
+                },
+                {
+                    id: 'vis_sample_2',
+                    consumerId: 'cons_sample_3',
+                    sourceTaoId: 'vis_sample_1',
+                    collector: DEFAULT_COLLECTOR,
+                    visitDate: '2026-12-15',
+                    visitTime: '14.20',
+                    name: 'Nofal Pratama',
+                    item: 'Sofa Minimalis 3 Dudukan',
+                    angsuranKe: 5,
+                    tenor: 15,
+                    jtpDate: '2026-12-10',
+                    nominal: 350000,
+                    status: 'KU',
+                    kuOutcome: 'BAYAR',
+                    effectiveStatus: 'BAYAR',
+                    monthsPaid: 1,
+                    paidAmount: 350000,
+                    jbDate: '',
+                    notes: 'Kunjung ulang berhasil, dibayar tunai.'
+                },
+                {
+                    id: 'vis_sample_3',
+                    consumerId: 'cons_sample_4',
+                    sourceTaoId: null,
+                    collector: DEFAULT_COLLECTOR,
+                    visitDate: '2026-12-15',
+                    visitTime: '10.05',
+                    name: 'Dewi Kusuma',
+                    item: 'Mesin Cuci LG 8 Kg',
+                    angsuranKe: 12,
+                    tenor: 12,
+                    jtpDate: '2026-12-12',
+                    nominal: 280000,
+                    status: 'BAYAR',
+                    kuOutcome: '',
+                    effectiveStatus: 'BAYAR',
+                    monthsPaid: 1,
+                    paidAmount: 280000,
+                    jbDate: '',
+                    notes: 'Angsuran terakhir lunas.'
+                },
+                {
+                    id: 'vis_sample_4',
+                    consumerId: null,
+                    sourceTaoId: null,
+                    collector: DEFAULT_COLLECTOR,
+                    visitDate: '2026-12-14',
+                    visitTime: '16.00',
+                    name: 'Budi Santoso',
+                    item: 'TV LED 43 Inch Sharp',
+                    angsuranKe: 4,
+                    tenor: 12,
+                    jtpDate: '2026-12-14',
+                    nominal: 325000,
+                    status: 'JB',
+                    kuOutcome: '',
+                    effectiveStatus: 'JB',
+                    monthsPaid: 0,
+                    paidAmount: 0,
+                    jbDate: '2026-12-18',
+                    notes: 'Janji bayar gajian tanggal 18.'
                 }
             ];
 
@@ -2131,10 +2375,7 @@
                 return clean || `Barang ${idx + 1}`;
             }
 
-            /**
-             * Deterministically recomputes angsuranKe for each consumer contract
-             * from baseAngsuranKe plus all matching BAYAR visits (including KU -> BAYAR).
-             */
+            // Sinkronisasi Angs. Ke- & Sisa Angsuran berdasarkan kunjungan BAYAR atau KU -> BAYAR
             function syncConsumerInstallments() {
                 consumers.forEach((cons) => {
                     const baseKe = Math.max(1, parseInt(cons.baseAngsuranKe ?? cons.angsuranKe, 10) || 1);
@@ -2193,8 +2434,8 @@
             }
 
             function resetSampleData() {
-                consumers = DEFAULT_CONSUMERS.map((c) => ({ ...c }));
-                visits = [];
+                consumers = SAMPLE_CONSUMERS.map((c) => ({ ...c }));
+                visits = SAMPLE_VISITS.map((v) => ({ ...v }));
                 syncConsumerInstallments();
                 renderConsumersTab();
                 renderRekapTab();
@@ -2202,7 +2443,7 @@
             }
 
             // =================================================================
-            // 4. CUSTOM POP-UP CALENDAR MODAL (ALL DATE FIELDS)
+            // 4. MODAL KALENDER DIALOG POP-UP KUSTOM (S S R K J S M)
             // =================================================================
             const calState = {
                 target: null,
@@ -2256,7 +2497,7 @@
                 document.getElementById('cal-month-select').value = String(calState.viewMonth);
                 document.getElementById('cal-year-select').value = String(calState.viewYear);
 
-                // Monday-first grid: S S R K J S M
+                // Grid Senin-Minggu sesuai header S S R K J S M
                 const firstWeekday = new Date(calState.viewYear, calState.viewMonth, 1).getDay();
                 const leadingBlanks = (firstWeekday + 6) % 7;
                 const totalDays = new Date(calState.viewYear, calState.viewMonth + 1, 0).getDate();
@@ -2379,7 +2620,7 @@
             }
 
             // =================================================================
-            // 5. TAB NAVIGATION
+            // 5. NAVIGASI 3 TAB
             // =================================================================
             function switchTab(tabKey) {
                 const panels = {
@@ -2414,7 +2655,7 @@
             }
 
             // =================================================================
-            // 6. KONSUMEN TAB (CRUD, FILTER & BULK IMPORT)
+            // 6. TAB KONSUMEN (TAMBAH, EDIT, HAPUS, IMPORT MASSAL & FILTER)
             // =================================================================
             function updateConsumerModalSisa() {
                 const ke = parseInt(document.getElementById('cons-ke').value, 10) || 1;
@@ -2645,7 +2886,7 @@
                     const pos = group.findIndex((x) => x.id === c.id);
 
                     const statusPill = isLunas
-                        ? `<span class="pill pill-lunas">Lunas</span>`
+                        ? `<span class="pill pill-lunas">LUNAS</span>`
                         : `<span class="pill pill-aktif">Aktif</span>`;
 
                     const multiPill = group.length > 1
@@ -2703,7 +2944,6 @@
                     `;
                 }
 
-                // Group items under a shared consumer header when multiple items for the same consumer are visible
                 const orderedKeys = [];
                 const groupedBuckets = new Map();
                 filtered.forEach((c) => {
@@ -2737,7 +2977,7 @@
             }
 
             // =================================================================
-            // 7. KUNJUNGAN TAB: CLEAN ITEM DROPDOWN, KU DROPDOWN & TAO -> KU
+            // 7. TAB KUNJUNGAN: DROPDOWN BARANG, DROPDOWN KU & ALUR TAO -> KU
             // =================================================================
             function closeDropdown(triggerId, menuId) {
                 const trig = document.getElementById(triggerId);
@@ -2788,21 +3028,21 @@
                 menu.classList.remove('hidden');
             }
 
-            /**
-             * Clean Item-Only Dropdown:
-             * - Shows only registered item names on button & options (no extra tenor/installment text).
-             * - Hides the duplicate text input when a registered item is selected.
-             * - Supports custom text input when "+ Input Barang Baru / Lainnya..." is chosen or typed.
-             */
             function syncItemDropdownForName(consumerName, preferredConsumerId, preferredItemText) {
                 const ddWrap = document.getElementById('visit-item-dd-wrap');
                 const ddLabel = document.getElementById('visit-item-dd-label');
                 const ddMenu = document.getElementById('visit-item-dd-menu');
                 const itemInput = document.getElementById('visit-item');
                 const itemBadge = document.getElementById('visit-item-badge');
+                const clearBtn = document.getElementById('btn-clear-visit-consumer');
 
                 const matches = getConsumersByName(consumerName);
                 closeDropdown('visit-item-dd-btn', 'visit-item-dd-menu');
+
+                const hasNameOrLink = Boolean(String(consumerName || '').trim()) || Boolean(document.getElementById('visit-consumer-id').value);
+                if (clearBtn) {
+                    clearBtn.classList.toggle('hidden', !hasNameOrLink);
+                }
 
                 if (!matches.length) {
                     ddMenu.innerHTML = '';
@@ -3076,6 +3316,7 @@
                 document.getElementById('banner-visit-edit').classList.add('hidden');
                 document.getElementById('banner-visit-tao').classList.add('hidden');
                 document.getElementById('visit-linked-pill').classList.add('hidden');
+                document.getElementById('btn-clear-visit-consumer').classList.add('hidden');
                 document.getElementById('btn-submit-visit').textContent = 'Simpan Kunjungan';
 
                 const today = getTodayISO();
@@ -3292,7 +3533,7 @@
             }
 
             // =================================================================
-            // 8. REKAP TAB, EXACT COUNTING RULES, WHATSAPP COPY & CSV EXPORT
+            // 8. TAB REKAP: COUNTER, ATURAN KU, SALIN WA & UNDUH CSV
             // =================================================================
             function syncRekapFilterUI() {
                 const dateVal = document.getElementById('rekap-date-val').value;
@@ -3314,7 +3555,7 @@
                 const eff = getEffectiveStatus(v.status, v.kuOutcome);
                 if (v.status === 'TAO') {
                     const info = getTaoFollowupStatus(v);
-                    if (info && !info.followedUp) return 1; // Menunggu KU highest priority
+                    if (info && !info.followedUp) return 1;
                 }
                 if (eff === 'BAYAR') return 2;
                 if (eff === 'JB') return 3;
@@ -3399,18 +3640,19 @@
                 filtered.forEach((v) => {
                     const eff = getEffectiveStatus(v.status, v.kuOutcome);
 
-                    // Recording a KU visit does NOT increment Jumlah Kunjungan
+                    // Pencatatan kunjungan ulang KU tidak menambah Jumlah Kunjungan
                     if (v.status !== 'KU') {
                         primaryVisitCount += 1;
                     }
 
-                    // BAYAR or KU -> BAYAR adds to TOTAL TERTAGIH and Jumlah BAYAR
+                    // BAYAR maupun KU -> BAYAR menambah TOTAL TERTAGIH dan counter BAYAR
                     if (eff === 'BAYAR') {
                         totalTertagih += Number(v.paidAmount) || 0;
                         counts.BAYAR += 1;
                     }
 
-                    // Recording a KU visit increments KU and does NOT increment TAO, JB, COMPLAIN, BATAL, TARIK, or BELUM DIKUNJUNGI
+                    // Pencatatan kunjungan ulang KU hanya menambah counter kotak KU (dan nominal tertagih jika hasil akhirnya bayar),
+                    // tanpa menambah counter status lain (TAO, JB, COMPLAIN, BATAL, TARIK BARANG, BELUM DIKUNJUNGI)
                     if (v.status === 'KU') {
                         counts.KU += 1;
                     } else if (v.status !== 'BAYAR' && Object.prototype.hasOwnProperty.call(counts, v.status)) {
@@ -3704,15 +3946,13 @@
             }
 
             // =================================================================
-            // 9. EVENT DELEGATION & BOOTSTRAP
+            // 9. REGISTRASI EVENT & INISIALISASI APLIKASI
             // =================================================================
             function wireEvents() {
-                // Navigation Tabs
                 document.getElementById('tab-btn-konsumen').addEventListener('click', () => switchTab('konsumen'));
                 document.getElementById('tab-btn-kunjungan').addEventListener('click', () => switchTab('kunjungan'));
                 document.getElementById('tab-btn-rekap').addEventListener('click', () => switchTab('rekap'));
 
-                // Konsumen Tab
                 document.getElementById('btn-open-add-consumer').addEventListener('click', () => openConsumerModal(null));
                 document.getElementById('btn-close-consumer-modal').addEventListener('click', closeConsumerModal);
                 document.getElementById('btn-cancel-consumer-modal').addEventListener('click', closeConsumerModal);
@@ -3776,20 +4016,37 @@
                     }
                 });
 
-                // Import Modal
                 document.getElementById('btn-open-import').addEventListener('click', openImportModal);
                 document.getElementById('btn-close-import-modal').addEventListener('click', closeImportModal);
                 document.getElementById('btn-cancel-import-modal').addEventListener('click', closeImportModal);
                 document.getElementById('btn-fill-import-sample').addEventListener('click', fillImportExample);
                 document.getElementById('btn-process-import').addEventListener('click', processImportBulk);
 
-                // Kunjungan Form
+                document.getElementById('btn-clear-visit-consumer').addEventListener('click', () => {
+                    document.getElementById('visit-name').value = '';
+                    document.getElementById('visit-consumer-id').value = '';
+                    document.getElementById('visit-linked-pill').classList.add('hidden');
+                    document.getElementById('btn-clear-visit-consumer').classList.add('hidden');
+                    closeDropdown('visit-item-dd-btn', 'visit-item-dd-menu');
+                    document.getElementById('visit-item-dd-wrap').classList.add('hidden');
+                    document.getElementById('visit-item-badge').classList.add('hidden');
+                    document.getElementById('visit-item').value = '';
+                    document.getElementById('visit-item').classList.remove('hidden');
+                    document.getElementById('visit-name-menu').classList.add('hidden');
+                    document.getElementById('visit-name').focus();
+                });
+
                 document.getElementById('visit-name').addEventListener('input', () => {
                     renderConsumerNameAutocomplete();
                     const nameVal = document.getElementById('visit-name').value;
                     const matches = getConsumersByName(nameVal);
                     const curId = document.getElementById('visit-consumer-id').value;
                     const stillValid = matches.some((m) => m.id === curId);
+
+                    const clearBtn = document.getElementById('btn-clear-visit-consumer');
+                    if (clearBtn) {
+                        clearBtn.classList.toggle('hidden', !nameVal.trim() && !curId);
+                    }
 
                     if (matches.length) {
                         syncItemDropdownForName(nameVal, stillValid ? curId : matches[0].id, '');
@@ -3814,7 +4071,6 @@
                     prefillVisitFromConsumer(opt.getAttribute('data-pick-cons'), false);
                 });
 
-                // Custom NAMA BARANG Dropdown
                 document.getElementById('visit-item-dd-btn').addEventListener('click', (e) => {
                     e.stopPropagation();
                     closeDropdown('visit-ku-dd-btn', 'visit-ku-dd-menu');
@@ -3847,7 +4103,6 @@
                     }
                 });
 
-                // Status Buttons & KU Outcome Custom Dropdown
                 document.getElementById('visit-status-grid').addEventListener('click', (e) => {
                     const btn = e.target.closest('[data-status]');
                     if (!btn) return;
@@ -3872,7 +4127,6 @@
                     document.getElementById('banner-visit-tao').classList.add('hidden');
                 });
 
-                // Outside click closes floating menus
                 document.addEventListener('click', (e) => {
                     const itemWrap = document.getElementById('visit-item-dd-wrap');
                     if (itemWrap && !itemWrap.contains(e.target)) {
@@ -3916,7 +4170,6 @@
                 document.getElementById('btn-reset-visit').addEventListener('click', resetVisitForm);
                 document.getElementById('btn-cancel-visit-edit').addEventListener('click', resetVisitForm);
 
-                // Rekap Tab
                 document.getElementById('btn-rekap-all-dates').addEventListener('click', () => {
                     document.getElementById('rekap-date-val').value = '';
                     refreshAllDateButtonLabels();
@@ -3972,14 +4225,12 @@
                     }
                 });
 
-                // Pop-up Calendar Triggers (ALL 5 date fields)
                 document.getElementById('cons-jtp-btn').addEventListener('click', () => openCalendar('cons-jtp'));
                 document.getElementById('visit-date-btn').addEventListener('click', () => openCalendar('visit-date'));
                 document.getElementById('visit-jtp-btn').addEventListener('click', () => openCalendar('visit-jtp'));
                 document.getElementById('visit-jb-date-btn').addEventListener('click', () => openCalendar('visit-jb-date'));
                 document.getElementById('rekap-date-btn').addEventListener('click', () => openCalendar('rekap-date'));
 
-                // Calendar Dialog Controls
                 document.getElementById('cal-toggle-manual').addEventListener('click', () => setCalendarManualMode());
                 document.getElementById('cal-month-select').addEventListener('change', (e) => {
                     calState.viewMonth = parseInt(e.target.value, 10);
@@ -4021,16 +4272,23 @@
                 detectStorage();
                 initCalendarDropdowns();
 
+                const storedCollector = SafeStorage.get(STORAGE_KEYS.COLLECTOR, null);
+                if (!storedCollector) {
+                    SafeStorage.set(STORAGE_KEYS.COLLECTOR, DEFAULT_COLLECTOR);
+                }
+
                 const storedConsumers = SafeStorage.get(STORAGE_KEYS.CONSUMERS, null);
                 consumers = Array.isArray(storedConsumers) && storedConsumers.length
                     ? storedConsumers.map((c) => ({
                         ...c,
                         baseAngsuranKe: Math.max(1, parseInt(c.baseAngsuranKe ?? c.angsuranKe, 10) || 1)
                     }))
-                    : DEFAULT_CONSUMERS.map((c) => ({ ...c }));
+                    : SAMPLE_CONSUMERS.map((c) => ({ ...c }));
 
-                const storedVisits = SafeStorage.get(STORAGE_KEYS.VISITS, []);
-                visits = Array.isArray(storedVisits) ? storedVisits : [];
+                const storedVisits = SafeStorage.get(STORAGE_KEYS.VISITS, null);
+                visits = Array.isArray(storedVisits)
+                    ? storedVisits
+                    : SAMPLE_VISITS.map((v) => ({ ...v }));
 
                 syncConsumerInstallments();
 
