@@ -36,7 +36,7 @@
         };
     </script>
     <style>
-        /* Hide scrollbars on horizontal pill filter bar while preserving scroll */
+        /* Menyembunyikan scrollbar horizontal pada bar pil filter */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -45,7 +45,7 @@
             scrollbar-width: none;
         }
 
-        /* Consistent accessible focus outlines */
+        /* Fokus aksesibel yang konsisten */
         button:focus-visible,
         input:focus-visible,
         select:focus-visible,
@@ -59,7 +59,7 @@
     <div id="app" class="max-w-3xl mx-auto min-h-screen bg-slate-50 shadow-xl relative flex flex-col">
 
         <!-- =========================================================
-             1. HEADER ATAS RINGKAS (Menu + Filter Tanggal saja)
+             1. HEADER ATAS RINGKAS (Menu + Info Tanggal + Filter Tanggal)
              ========================================================= -->
         <header class="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white px-4 sm:px-6 pt-4 pb-6 rounded-b-3xl shadow-md">
             <div class="flex items-center justify-between gap-3">
@@ -77,7 +77,7 @@
                     <span>Menu</span>
                 </button>
 
-                <span id="activeDateInfoPill" class="text-xs font-semibold text-gold-300 bg-navy-950/60 border border-gold-400/30 px-3 py-1.5 rounded-full">
+                <span id="activeDateInfoPill" class="text-xs font-semibold text-gold-300 bg-navy-950/60 border border-gold-400/30 px-3 py-1.5 rounded-full truncate max-w-[65%]">
                     Hari Ini
                 </span>
             </div>
@@ -143,7 +143,7 @@
             </section>
 
             <!-- =========================================================
-                 4. DAFTAR KUNJUNGAN PER TANGGAL (Banner & Akses Cepat)
+                 4. BANNER DAFTAR KUNJUNGAN PER TANGGAL
                  ========================================================= -->
             <section id="scheduleBannerSection" class="px-4 sm:px-6 mt-4">
                 <div class="bg-white border border-navy-900/15 rounded-2xl p-3.5 sm:p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
@@ -174,7 +174,7 @@
             </section>
 
             <!-- =========================================================
-                 5. PENCARIAN & RIWAYAT KUNJUNGAN
+                 5. PENCARIAN & DAFTAR RIWAYAT KUNJUNGAN
                  ========================================================= -->
             <section id="historySection" class="px-4 sm:px-6 mt-4 space-y-3.5">
                 <!-- Kolom Pencarian Instan -->
@@ -193,7 +193,7 @@
                     >
                 </div>
 
-                <!-- Pil Filter 7 Kategori + Semua -->
+                <!-- Pil Filter Horizontal (Semua + 7 Kategori) -->
                 <div id="categoryFilterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
                     <!-- Dirender lewat JavaScript -->
                 </div>
@@ -220,7 +220,7 @@
         </main>
 
         <!-- =========================================================
-             6. BAR AKSI BAWAH (Tombol Kunjungan & Konsumen)
+             6. BAR AKSI BAWAH (Tombol + Kunjungan & Konsumen)
              ========================================================= -->
         <div class="fixed bottom-0 inset-x-0 z-30 pointer-events-none">
             <div class="max-w-3xl mx-auto px-4 sm:px-6 pb-4 pt-2 flex justify-center">
@@ -332,20 +332,27 @@
                 </div>
             </div>
 
-            <!-- Grup 3: Kategori Hasil (7) -->
+            <!-- Grup 3: Kategori Hasil (7) + Pintasan Tindak Lanjut TAO -> KU -->
             <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/60">
                 <button
                     type="button"
                     data-accordion-toggle="acc-categories"
-                    aria-expanded="false"
+                    aria-expanded="true"
                     class="w-full flex items-center justify-between px-3.5 py-3 text-left text-xs font-extrabold uppercase tracking-wider text-navy-900 hover:bg-navy-50 transition cursor-pointer"
                 >
                     <span>Kategori Hasil (7)</span>
-                    <svg data-accordion-icon="acc-categories" class="w-4 h-4 text-navy-900 transition-transform pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg data-accordion-icon="acc-categories" class="w-4 h-4 text-navy-900 transition-transform rotate-180 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
                 </button>
-                <div id="acc-categories" class="hidden px-2 pb-2.5 space-y-1 bg-white border-t border-slate-100">
+                <div id="acc-categories" class="px-2 pb-2.5 space-y-1 bg-white border-t border-slate-100">
+                    <button type="button" data-side-action="filter-tao-followup" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-extrabold text-navy-900 bg-gold-100/80 hover:bg-gold-100 border border-gold-400/50 text-left transition cursor-pointer mb-1">
+                        <span class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-navy-900 shrink-0"></span>
+                            <span>Tindak Lanjut TAO → KU</span>
+                        </span>
+                        <span id="sidebarTaoPendingBadge" class="text-[10px] font-extrabold bg-navy-900 text-gold-400 px-2 py-0.5 rounded-full">0</span>
+                    </button>
                     <button type="button" data-side-category="BAYAR" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-800 hover:bg-emerald-50 text-left transition cursor-pointer">
                         <span>BAYAR</span><span class="text-[10px] opacity-75">Filter</span>
                     </button>
@@ -419,7 +426,7 @@
     </aside>
 
     <!-- =========================================================
-         6B. POPUP TENGAH LAYAR (Pilihan Terpisah)
+         6B. POPUP TENGAH LAYAR (Menu Aksi Cepat)
          ========================================================= -->
     <div
         id="centerActionModal"
@@ -531,7 +538,7 @@
     </div>
 
     <!-- =========================================================
-         7A. MODAL TAMBAHKAN KONSUMEN (Khusus Form 7 Field)
+         7. MODAL 7A: TAMBAHKAN KONSUMEN (Form Khusus 7 Field)
          ========================================================= -->
     <div
         id="addConsumerModal"
@@ -562,7 +569,7 @@
             <form id="consumerForm" class="flex-1 overflow-y-auto p-5 space-y-4">
                 <input type="hidden" id="consumerEditId" value="">
 
-                <!-- 1. Nama Konsumen -->
+                <!-- 1. Nama Konsumen * -->
                 <div>
                     <label for="consumerNama" class="block text-xs font-bold text-slate-700 mb-1">
                         Nama Konsumen *
@@ -678,7 +685,7 @@
     </div>
 
     <!-- =========================================================
-         7B. MODAL DAFTAR KONSUMEN (Khusus Daftar Tersimpan)
+         8. MODAL 7B: DAFTAR KONSUMEN (Modal Mandiri)
          ========================================================= -->
     <div
         id="listConsumerModal"
@@ -739,7 +746,7 @@
     </div>
 
     <!-- =========================================================
-         7C. MODAL CATAT KUNJUNGAN
+         9. MODAL 7C: CATAT KUNJUNGAN
          ========================================================= -->
     <div
         id="recordVisitModal"
@@ -976,7 +983,7 @@
     </div>
 
     <!-- =========================================================
-         4B. MODAL DAFTAR KUNJUNGAN PER TANGGAL
+         10. MODAL 4B: DAFTAR KUNJUNGAN PER TANGGAL
          ========================================================= -->
     <div
         id="dailyScheduleModal"
@@ -1070,7 +1077,173 @@
     </div>
 
     <!-- =========================================================
-         MODAL KONFIRMASI HAPUS (Pengganti confirm())
+         11. MODAL TINDAK LANJUT TAO -> KU / UPDATE STATUS
+         ========================================================= -->
+    <div
+        id="taoFollowupModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="taoFollowupModalHeading"
+        class="hidden pointer-events-none fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+    >
+        <div class="bg-white w-full max-w-xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border-2 border-gold-400">
+            <div class="bg-gradient-to-r from-navy-950 to-navy-900 text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+                <div>
+                    <p class="text-[10px] font-extrabold uppercase tracking-widest text-gold-400">TINDAK LANJUT KUNJUNGAN ULANG</p>
+                    <h2 id="taoFollowupModalHeading" class="text-base font-extrabold mt-0.5">Tindak Lanjut TAO → KU</h2>
+                </div>
+                <button
+                    type="button"
+                    id="btnCloseTaoFollowupModal"
+                    aria-label="Tutup Modal Tindak Lanjut TAO"
+                    class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer shrink-0"
+                >
+                    <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="taoFollowupForm" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <input type="hidden" id="taoFollowupVisitId" value="">
+                <input type="hidden" id="taoFollowupStatusValue" value="KU">
+
+                <!-- Ringkasan Data TAO Sebelumnya -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-slate-200 text-slate-800 border border-slate-300">
+                            STATUS AWAL: TAO
+                        </span>
+                        <span id="taoPrevTimestampText" class="text-xs font-bold text-slate-600">-</span>
+                    </div>
+                    <h3 id="taoCustomerNameDisplay" class="text-base font-extrabold text-navy-900">-</h3>
+                    <p id="taoContractDisplay" class="text-xs font-semibold text-slate-500 hidden">Kontrak: -</p>
+                    <p id="taoPrevNotesDisplay" class="text-xs text-slate-600 bg-white border border-slate-200/80 rounded-xl px-3 py-2 hidden"></p>
+                </div>
+
+                <!-- Waktu Kunjungan Ulang (KU) + Otomatis -->
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <label for="taoFollowupDateTimeInput" class="text-xs font-bold text-slate-700">
+                            Tanggal &amp; Jam Tindak Lanjut *
+                        </label>
+                        <button
+                            type="button"
+                            id="btnTaoAutoDateTime"
+                            class="inline-flex items-center gap-1 bg-gold-100 hover:bg-gold-300/70 text-navy-900 border border-gold-400 px-2.5 py-1 rounded-xl text-xs font-extrabold transition cursor-pointer"
+                        >
+                            <span>Otomatis</span>
+                        </button>
+                    </div>
+                    <input
+                        type="datetime-local"
+                        id="taoFollowupDateTimeInput"
+                        required
+                        class="w-full bg-slate-50 text-slate-900 border border-slate-300 focus:border-navy-900 focus:bg-white rounded-2xl px-3.5 py-2.5 text-sm font-medium transition cursor-pointer"
+                    >
+                    <p id="taoFollowupDayPreview" class="text-xs font-bold text-navy-900 bg-navy-50 border border-navy-900/10 rounded-xl px-3 py-1.5 mt-1.5">
+                        Hari: -
+                    </p>
+                </div>
+
+                <!-- Pilihan Status Hasil Tindak Lanjut (Default KU + 7 Kategori) -->
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="text-xs font-bold text-slate-700">
+                            Update Status Hasil Tindak Lanjut *
+                        </span>
+                        <span class="text-[11px] font-bold text-sky-800 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-lg">
+                            Default: KU (Kunjungan Ulang)
+                        </span>
+                    </div>
+                    <div id="taoStatusSelectorPills" class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                        <!-- Dirender lewat JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Field Dinamis: BAYAR -->
+                <div id="taoDynamicBayarFields" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 space-y-3">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">Detail Pembayaran (BAYAR)</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="taoAmountInput" class="block text-xs font-bold text-slate-700 mb-1">
+                                Nominal Bayar (Rp) *
+                            </label>
+                            <input
+                                type="number"
+                                id="taoAmountInput"
+                                min="0"
+                                step="100"
+                                placeholder="350000"
+                                class="w-full bg-white text-slate-900 border border-emerald-300 focus:border-emerald-700 rounded-xl px-3 py-2 text-sm font-bold transition"
+                            >
+                        </div>
+                        <div>
+                            <label for="taoMethodInput" class="block text-xs font-bold text-slate-700 mb-1">
+                                Metode Pembayaran
+                            </label>
+                            <select
+                                id="taoMethodInput"
+                                class="w-full bg-white text-slate-900 border border-emerald-300 focus:border-emerald-700 rounded-xl px-3 py-2 text-sm font-semibold transition cursor-pointer"
+                            >
+                                <option value="Tunai">Tunai</option>
+                                <option value="Transfer">Transfer</option>
+                                <option value="QRIS / VA">QRIS / VA</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Field Dinamis: JB -->
+                <div id="taoDynamicJbFields" class="hidden bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5 space-y-2">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Detail Janji Bayar (JB)</p>
+                    <div>
+                        <label for="taoJbDateInput" class="block text-xs font-bold text-slate-700 mb-1">
+                            Tanggal Janji Bayar *
+                        </label>
+                        <input
+                            type="date"
+                            id="taoJbDateInput"
+                            class="w-full bg-white text-slate-900 border border-amber-300 focus:border-amber-700 rounded-xl px-3 py-2 text-sm font-semibold transition cursor-pointer"
+                        >
+                    </div>
+                </div>
+
+                <!-- Catatan KU / Tindak Lanjut -->
+                <div>
+                    <label for="taoFollowupNotesInput" class="block text-xs font-bold text-slate-700 mb-1">
+                        Catatan KU / Tindak Lanjut
+                    </label>
+                    <textarea
+                        id="taoFollowupNotesInput"
+                        rows="2"
+                        placeholder="Contoh: Kunjungan ulang ke rumah, bertemu konsumen / hasil follow-up..."
+                        class="w-full bg-slate-50 text-slate-900 border border-slate-300 focus:border-navy-900 focus:bg-white rounded-2xl px-3.5 py-2.5 text-sm font-medium transition"
+                    ></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button
+                        type="button"
+                        id="btnCancelTaoFollowup"
+                        class="px-4 py-3 rounded-2xl text-xs font-extrabold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer"
+                    >
+                        Batal
+                    </button>
+                    <button
+                        type="submit"
+                        class="flex-1 sm:flex-initial bg-navy-900 hover:bg-navy-800 active:bg-navy-950 text-white border border-gold-400/70 font-extrabold py-3 px-6 rounded-2xl text-sm shadow-md transition cursor-pointer"
+                    >
+                        Simpan Update Status
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         12. DIALOG KONFIRMASI HAPUS KUSTOM
          ========================================================= -->
     <div
         id="confirmDialogModal"
@@ -1331,7 +1504,9 @@
                         method: 'Tunai',
                         jbDate: '',
                         notes: 'Angsuran ke-3 diterima tunai di rumah.',
-                        gps: ''
+                        gps: '',
+                        previousStatus: '',
+                        previousTaoDateTime: ''
                     },
                     {
                         id: 'vis-2',
@@ -1345,7 +1520,9 @@
                         method: 'Tunai',
                         jbDate: today,
                         notes: 'Menunggu gajian siang hari.',
-                        gps: ''
+                        gps: '',
+                        previousStatus: '',
+                        previousTaoDateTime: ''
                     }
                 ];
             }
@@ -1454,7 +1631,8 @@
                             visit.status,
                             visit.method,
                             visit.notes,
-                            visit.collectorName
+                            visit.collectorName,
+                            visit.previousStatus
                         ].join(' ').toLowerCase();
                         return hay.includes(query);
                     })
@@ -1687,14 +1865,42 @@
                         `;
                     }
 
+                    const taoNeedsKuBadge = visit.status === 'TAO'
+                        ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">Perlu KU (Kunjungan Ulang)</span>`
+                        : '';
+
+                    const exTaoBadge = visit.previousStatus === 'TAO'
+                        ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-sky-100 text-sky-900 border border-sky-300">Ex-TAO → ${escapeHTML(visit.status)}${visit.previousTaoDateTime ? ' (' + escapeHTML(formatVisitDateTimeWithDay(visit.previousTaoDateTime)) + ')' : ''}</span>`
+                        : '';
+
+                    const taoFollowupAction = visit.status === 'TAO'
+                        ? `
+                            <div class="pt-0.5">
+                                <button
+                                    type="button"
+                                    data-tao-followup="${escapeHTML(visit.id)}"
+                                    class="w-full inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 active:bg-navy-950 text-white border-2 border-gold-400 text-xs font-extrabold py-2.5 px-4 rounded-xl shadow-xs transition cursor-pointer"
+                                >
+                                    <svg class="w-4 h-4 text-gold-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="23 4 23 10 17 10"></polyline>
+                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                    </svg>
+                                    <span class="pointer-events-none">Tindak Lanjut KU / Update Status</span>
+                                </button>
+                            </div>
+                        `
+                        : '';
+
                     return `
-                        <article class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-2xs space-y-2.5">
+                        <article class="bg-white border ${visit.status === 'TAO' ? 'border-amber-300/90' : 'border-slate-200/90'} rounded-2xl p-4 shadow-2xs space-y-2.5">
                             <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0 flex-1">
-                                    <div class="flex flex-wrap items-center gap-2">
+                                    <div class="flex flex-wrap items-center gap-1.5">
                                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold border ${stStyle.badge}">
                                             ${escapeHTML(visit.status)}
                                         </span>
+                                        ${taoNeedsKuBadge}
+                                        ${exTaoBadge}
                                         <span class="text-xs font-bold text-navy-900">
                                             ${escapeHTML(formatVisitDateTimeWithDay(visit.dateTime))}
                                         </span>
@@ -1735,6 +1941,8 @@
 
                             ${visit.notes ? `<p class="text-xs text-slate-600 bg-slate-50 rounded-xl px-3 py-2">${escapeHTML(visit.notes)}</p>` : ''}
 
+                            ${taoFollowupAction}
+
                             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px] text-slate-500">
                                 <span>Kolektor: <strong class="text-slate-700">${escapeHTML(visit.collectorName || LOCKED_COLLECTOR_NAME)}</strong></span>
                                 ${visit.gps ? `<span>GPS: ${escapeHTML(visit.gps)}</span>` : ''}
@@ -1747,14 +1955,19 @@
             function renderPopupCounts() {
                 const descEl = document.getElementById('popupConsumerCountDesc');
                 const badgeEl = document.getElementById('popupScheduleBadge');
+                const sidebarTaoBadge = document.getElementById('sidebarTaoPendingBadge');
                 const targetISO = getEffectiveScheduleDateISO();
                 const schedCount = getScheduleConsumerIds(targetISO).length;
+                const taoCount = getDateFilteredVisits().filter(v => v.status === 'TAO').length;
 
                 if (descEl) {
                     descEl.textContent = `${appState.consumers.length} konsumen tersimpan`;
                 }
                 if (badgeEl) {
                     badgeEl.textContent = `${schedCount} Jadwal`;
+                }
+                if (sidebarTaoBadge) {
+                    sidebarTaoBadge.textContent = String(taoCount);
                 }
             }
 
@@ -1933,22 +2146,39 @@
                         extraInfo = `<span class="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-xl">JB: ${escapeHTML(formatIndonesianDateLabel(matchedVisit.jbDate))}</span>`;
                     }
 
-                    const primaryBtn = isVisited
-                        ? `<button
-                               type="button"
-                               data-schedule-edit-visit="${escapeHTML(matchedVisit.id)}"
-                               class="bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer"
-                           >
-                               Edit Kunjungan
-                           </button>`
-                        : `<button
-                               type="button"
-                               data-schedule-record-consumer="${escapeHTML(consumer.id)}"
-                               data-schedule-date="${escapeHTML(targetISO)}"
-                               class="bg-navy-900 hover:bg-navy-800 text-white border border-gold-400/60 text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer"
-                           >
-                               Catat Kunjungan
-                           </button>`;
+                    let primaryBtn = '';
+                    if (!isVisited) {
+                        primaryBtn = `
+                            <button
+                                type="button"
+                                data-schedule-record-consumer="${escapeHTML(consumer.id)}"
+                                data-schedule-date="${escapeHTML(targetISO)}"
+                                class="bg-navy-900 hover:bg-navy-800 text-white border border-gold-400/60 text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer"
+                            >
+                                Catat Kunjungan
+                            </button>
+                        `;
+                    } else if (matchedVisit.status === 'TAO') {
+                        primaryBtn = `
+                            <button
+                                type="button"
+                                data-schedule-tao-followup="${escapeHTML(matchedVisit.id)}"
+                                class="bg-navy-900 hover:bg-navy-800 text-white border border-gold-400 text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer"
+                            >
+                                Tindak Lanjut KU / Update Status
+                            </button>
+                        `;
+                    } else {
+                        primaryBtn = `
+                            <button
+                                type="button"
+                                data-schedule-edit-visit="${escapeHTML(matchedVisit.id)}"
+                                class="bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer"
+                            >
+                                Edit Kunjungan
+                            </button>
+                        `;
+                    }
 
                     return `
                         <article class="bg-white border ${isVisited ? 'border-slate-200' : 'border-amber-300'} rounded-2xl p-4 space-y-2.5 shadow-2xs">
@@ -1959,6 +2189,8 @@
                                             ${escapeHTML(statusText)}
                                         </span>
                                         ${!isVisited ? `<span class="text-[11px] font-semibold text-amber-800">Menunggu pencatatan kunjungan</span>` : ''}
+                                        ${isVisited && matchedVisit.status === 'TAO' ? `<span class="text-[11px] font-extrabold text-amber-900 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-lg">Perlu KU</span>` : ''}
+                                        ${isVisited && matchedVisit.previousStatus === 'TAO' ? `<span class="text-[11px] font-extrabold text-sky-900 bg-sky-100 border border-sky-300 px-2 py-0.5 rounded-lg">Ex-TAO → ${escapeHTML(matchedVisit.status)}</span>` : ''}
                                     </div>
                                     <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1.5 truncate">
                                         ${escapeHTML(consumer.namaKonsumen)}
@@ -1973,7 +2205,7 @@
                                 <div class="flex items-center gap-2 flex-wrap">
                                     ${extraInfo}
                                 </div>
-                                <div class="flex items-center gap-2 ml-auto">
+                                <div class="flex items-center gap-2 ml-auto flex-wrap">
                                     ${primaryBtn}
                                     <button
                                         type="button"
@@ -2014,6 +2246,7 @@
                 'listConsumerModal',
                 'recordVisitModal',
                 'dailyScheduleModal',
+                'taoFollowupModal',
                 'confirmDialogModal'
             ];
 
@@ -2170,6 +2403,103 @@
                 toggleDynamicVisitFields();
             }
 
+            // =====================================================
+            // KONTROL MODAL TINDAK LANJUT TAO -> KU
+            // =====================================================
+            function updateTaoFollowupDayPreview() {
+                const input = document.getElementById('taoFollowupDateTimeInput');
+                const preview = document.getElementById('taoFollowupDayPreview');
+                if (!input || !preview) return;
+                if (!input.value) {
+                    preview.textContent = 'Hari: -';
+                    return;
+                }
+                preview.textContent = `Hari: ${formatVisitDateTimeWithDay(input.value)}`;
+            }
+
+            function renderTaoStatusPills(selectedStatus) {
+                const container = document.getElementById('taoStatusSelectorPills');
+                if (!container) return;
+
+                container.innerHTML = CATEGORIES.map(cat => {
+                    const isSelected = selectedStatus === cat;
+                    const isPrimaryKu = cat === 'KU';
+                    let btnClass = 'bg-slate-50 text-slate-700 border-slate-200 hover:border-navy-900';
+
+                    if (isSelected) {
+                        btnClass = 'bg-navy-900 text-gold-400 border-gold-400 ring-2 ring-navy-900/20 shadow-xs';
+                    } else if (isPrimaryKu) {
+                        btnClass = 'bg-sky-50 text-sky-900 border-sky-300 hover:border-sky-600';
+                    }
+
+                    return `
+                        <button
+                            type="button"
+                            data-tao-select-status="${escapeHTML(cat)}"
+                            aria-pressed="${isSelected ? 'true' : 'false'}"
+                            class="px-2.5 py-2.5 rounded-xl text-xs font-extrabold border text-center transition cursor-pointer ${btnClass}"
+                        >
+                            ${escapeHTML(cat)}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            function setTaoFollowupStatus(newStatus) {
+                const status = CATEGORIES.includes(newStatus) ? newStatus : 'KU';
+                document.getElementById('taoFollowupStatusValue').value = status;
+                renderTaoStatusPills(status);
+
+                const bayarBox = document.getElementById('taoDynamicBayarFields');
+                const jbBox = document.getElementById('taoDynamicJbFields');
+                if (bayarBox) bayarBox.classList.toggle('hidden', status !== 'BAYAR');
+                if (jbBox) jbBox.classList.toggle('hidden', status !== 'JB');
+            }
+
+            function openTaoFollowupModal(visitId) {
+                const visit = appState.visits.find(v => v.id === visitId);
+                if (!visit) {
+                    showToast('Data kunjungan TAO tidak ditemukan');
+                    return;
+                }
+
+                openModalById('taoFollowupModal');
+
+                document.getElementById('taoFollowupVisitId').value = visit.id;
+                document.getElementById('taoPrevTimestampText').textContent = formatVisitDateTimeWithDay(visit.dateTime);
+                document.getElementById('taoCustomerNameDisplay').textContent = visit.customerName || '-';
+
+                const contractEl = document.getElementById('taoContractDisplay');
+                if (visit.contractNo) {
+                    contractEl.textContent = `Kontrak: ${visit.contractNo}`;
+                    contractEl.classList.remove('hidden');
+                } else {
+                    contractEl.classList.add('hidden');
+                }
+
+                const prevNotesEl = document.getElementById('taoPrevNotesDisplay');
+                if (visit.notes) {
+                    prevNotesEl.textContent = `Catatan TAO: ${visit.notes}`;
+                    prevNotesEl.classList.remove('hidden');
+                } else {
+                    prevNotesEl.classList.add('hidden');
+                }
+
+                document.getElementById('taoFollowupDateTimeInput').value = getLocalNowDateTimeLocal();
+                updateTaoFollowupDayPreview();
+
+                const linkedConsumer = visit.consumerId
+                    ? appState.consumers.find(c => c.id === visit.consumerId)
+                    : appState.consumers.find(c => (c.namaKonsumen || '').trim().toLowerCase() === (visit.customerName || '').trim().toLowerCase());
+
+                document.getElementById('taoAmountInput').value = visit.amount || (linkedConsumer && linkedConsumer.angsuran ? linkedConsumer.angsuran : '');
+                document.getElementById('taoMethodInput').value = visit.method || 'Tunai';
+                document.getElementById('taoJbDateInput').value = visit.jbDate || getLocalTodayISO();
+                document.getElementById('taoFollowupNotesInput').value = '';
+
+                setTaoFollowupStatus('KU');
+            }
+
             function openConfirmModal(title, message, onConfirm) {
                 document.getElementById('confirmDialogTitle').textContent = title;
                 document.getElementById('confirmDialogMessage').textContent = message;
@@ -2242,6 +2572,10 @@
                             openRecordVisitModal({});
                         } else if (action === 'open-daily-schedule') {
                             openDailyScheduleModal();
+                        } else if (action === 'filter-tao-followup') {
+                            appState.selectedCategory = 'TAO';
+                            renderAllUI();
+                            document.getElementById('historySection').scrollIntoView({ behavior: 'smooth' });
                         } else if (action === 'focus-search') {
                             const searchInput = document.getElementById('visitSearchInput');
                             if (searchInput) searchInput.focus();
@@ -2297,8 +2631,15 @@
                     renderAllUI();
                 });
 
-                // Aksi Edit & Hapus pada kartu riwayat kunjungan
+                // Aksi Edit, Hapus & Tindak Lanjut TAO -> KU pada kartu riwayat kunjungan
                 document.getElementById('visitCardsContainer').addEventListener('click', (e) => {
+                    const taoBtn = e.target.closest('[data-tao-followup]');
+                    if (taoBtn) {
+                        const vid = taoBtn.getAttribute('data-tao-followup');
+                        openTaoFollowupModal(vid);
+                        return;
+                    }
+
                     const editBtn = e.target.closest('[data-edit-visit]');
                     if (editBtn) {
                         const vid = editBtn.getAttribute('data-edit-visit');
@@ -2509,6 +2850,8 @@
                         return;
                     }
 
+                    const existing = editId ? appState.visits.find(v => v.id === editId) : null;
+
                     const record = {
                         id: editId || `vis-${Date.now()}`,
                         consumerId,
@@ -2521,7 +2864,9 @@
                         method,
                         jbDate,
                         notes,
-                        gps
+                        gps,
+                        previousStatus: existing ? (existing.previousStatus || '') : '',
+                        previousTaoDateTime: existing ? (existing.previousTaoDateTime || '') : ''
                     };
 
                     if (editId) {
@@ -2578,6 +2923,13 @@
                 });
 
                 document.getElementById('dailyScheduleItemsContainer').addEventListener('click', (e) => {
+                    const schedTaoBtn = e.target.closest('[data-schedule-tao-followup]');
+                    if (schedTaoBtn) {
+                        const vid = schedTaoBtn.getAttribute('data-schedule-tao-followup');
+                        openTaoFollowupModal(vid);
+                        return;
+                    }
+
                     const recordBtn = e.target.closest('[data-schedule-record-consumer]');
                     if (recordBtn) {
                         const cid = recordBtn.getAttribute('data-schedule-record-consumer');
@@ -2608,6 +2960,70 @@
                         renderAllUI();
                         showToast('Dikeluarkan dari jadwal tanggal');
                     }
+                });
+
+                // Modal 11: Tindak Lanjut TAO -> KU / Update Status
+                document.getElementById('btnCloseTaoFollowupModal').addEventListener('click', () => closeModalById('taoFollowupModal'));
+                document.getElementById('btnCancelTaoFollowup').addEventListener('click', () => closeModalById('taoFollowupModal'));
+                document.getElementById('taoFollowupModal').addEventListener('click', (e) => {
+                    if (e.target.id === 'taoFollowupModal') closeModalById('taoFollowupModal');
+                });
+
+                document.getElementById('btnTaoAutoDateTime').addEventListener('click', () => {
+                    document.getElementById('taoFollowupDateTimeInput').value = getLocalNowDateTimeLocal();
+                    updateTaoFollowupDayPreview();
+                    showToast('Waktu tindak lanjut otomatis diisi');
+                });
+
+                document.getElementById('taoFollowupDateTimeInput').addEventListener('change', updateTaoFollowupDayPreview);
+                document.getElementById('taoFollowupDateTimeInput').addEventListener('input', updateTaoFollowupDayPreview);
+
+                document.getElementById('taoStatusSelectorPills').addEventListener('click', (e) => {
+                    const pill = e.target.closest('[data-tao-select-status]');
+                    if (!pill) return;
+                    const chosen = pill.getAttribute('data-tao-select-status');
+                    setTaoFollowupStatus(chosen);
+                });
+
+                document.getElementById('taoFollowupForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const visitId = document.getElementById('taoFollowupVisitId').value.trim();
+                    const idx = appState.visits.findIndex(v => v.id === visitId);
+                    if (idx === -1) {
+                        showToast('Data kunjungan tidak ditemukan');
+                        return;
+                    }
+
+                    const oldVisit = appState.visits[idx];
+                    const newStatus = document.getElementById('taoFollowupStatusValue').value || 'KU';
+                    const newDateTime = document.getElementById('taoFollowupDateTimeInput').value || getLocalNowDateTimeLocal();
+                    const followupNote = document.getElementById('taoFollowupNotesInput').value.trim();
+                    const newAmount = newStatus === 'BAYAR' ? (Number(document.getElementById('taoAmountInput').value) || 0) : 0;
+                    const newMethod = newStatus === 'BAYAR' ? (document.getElementById('taoMethodInput').value || 'Tunai') : 'Tunai';
+                    const newJbDate = newStatus === 'JB' ? (document.getElementById('taoJbDateInput').value || '') : '';
+
+                    const prevTaoDT = oldVisit.previousTaoDateTime || oldVisit.dateTime;
+                    const combinedNotes = followupNote
+                        ? (oldVisit.notes ? `[KU: ${followupNote}] • Sebelumnya: ${oldVisit.notes}` : `[KU] ${followupNote}`)
+                        : (oldVisit.notes || '');
+
+                    appState.visits[idx] = {
+                        ...oldVisit,
+                        collectorName: LOCKED_COLLECTOR_NAME,
+                        previousStatus: oldVisit.status === 'TAO' ? 'TAO' : (oldVisit.previousStatus || ''),
+                        previousTaoDateTime: prevTaoDT,
+                        dateTime: newDateTime,
+                        status: newStatus,
+                        amount: newAmount,
+                        method: newMethod,
+                        jbDate: newJbDate,
+                        notes: combinedNotes
+                    };
+
+                    saveVisitsToStorage();
+                    closeModalById('taoFollowupModal');
+                    renderAllUI();
+                    showToast(`Status diperbarui: TAO → ${newStatus}`);
                 });
 
                 // Dialog Konfirmasi Hapus
