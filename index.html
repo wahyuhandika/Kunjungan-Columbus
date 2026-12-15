@@ -4,14 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riwayat Kunjungan Kolektor Columbus</title>
-    <!-- Tailwind CSS -->
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>
         tailwind.config = {
@@ -64,7 +62,7 @@
             outline-offset: 2px;
         }
 
-        @keyframes toastSlide {
+        @keyframes toastSlideUp {
             from {
                 opacity: 0;
                 transform: translate(-50%, 10px);
@@ -76,7 +74,7 @@
         }
 
         .toast-visible {
-            animation: toastSlide 0.2s ease-out forwards;
+            animation: toastSlideUp 0.2s ease-out forwards;
         }
     </style>
 </head>
@@ -86,30 +84,37 @@
 
         <!-- =========================================================
              1. HEADER ATAS RINGKAS
-             (Hanya tombol Menu di kiri & baris filter tanggal di bawahnya)
              ========================================================= -->
-        <header id="topHeader" class="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white px-4 sm:px-6 pt-5 pb-16 rounded-b-3xl shadow-md relative overflow-hidden">
-            <!-- Dekorasi halus emas -->
+        <header id="topHeader" class="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white px-4 sm:px-6 pt-5 pb-16 rounded-b-3xl shadow-md border-b-2 border-gold-400/50 relative overflow-hidden">
             <div class="pointer-events-none absolute -right-12 -top-12 w-44 h-44 rounded-full bg-gold-400/15 blur-2xl"></div>
             <div class="pointer-events-none absolute -left-10 bottom-0 w-36 h-36 rounded-full bg-gold-300/10 blur-xl"></div>
 
-            <!-- Baris Atas: Tombol Menu (kiri) -->
+            <!-- Baris Atas: Tombol Menu Kiri -->
             <div class="flex items-center justify-between relative z-10">
                 <button
                     type="button"
                     id="btnOpenSidebar"
                     aria-label="Buka Menu Sidebar"
-                    class="inline-flex items-center gap-2 bg-navy-950/80 hover:bg-navy-800 active:bg-navy-950 text-white border border-gold-400/75 px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer shadow-xs"
+                    class="inline-flex items-center gap-2 bg-navy-950/85 hover:bg-navy-800 active:bg-navy-950 text-white border border-gold-400/80 px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer shadow-xs"
                 >
-                    <i data-lucide="menu" class="w-4 h-4 text-gold-400 pointer-events-none"></i>
+                    <svg class="w-4 h-4 text-gold-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
                     <span class="pointer-events-none">Menu</span>
                 </button>
             </div>
 
-            <!-- Baris Filter Tanggal: Tanggal:, Date Picker, Hari Ini, Semua -->
-            <div class="mt-4 bg-navy-950/60 backdrop-blur-xs border border-gold-400/25 rounded-2xl p-2.5 flex flex-wrap items-center justify-between gap-2 relative z-10">
+            <!-- Baris Filter Tanggal -->
+            <div class="mt-4 bg-navy-950/65 backdrop-blur-xs border border-gold-400/30 rounded-2xl p-2.5 flex flex-wrap items-center justify-between gap-2 relative z-10">
                 <div class="flex items-center gap-2 min-w-0">
-                    <i data-lucide="calendar" class="w-4 h-4 text-gold-400 shrink-0"></i>
+                    <svg class="w-4 h-4 text-gold-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
                     <label for="filterDateInput" class="text-xs font-semibold text-slate-200 shrink-0">Tanggal:</label>
                     <input
                         type="date"
@@ -143,7 +148,6 @@
         <main class="flex-1">
             <section id="dashboardSection" class="px-4 sm:px-6 -mt-12 relative z-10 scroll-mt-4">
                 <div id="dashboardCard" class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border border-slate-200/90 transition">
-                    <!-- Kartu TOTAL TERKUMPUL -->
                     <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
                         <div class="min-w-0">
                             <span id="dashboardPeriodBadge" class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-navy-900 bg-gold-100 border border-gold-400/50 px-2.5 py-0.5 rounded-full">
@@ -158,11 +162,15 @@
                         </div>
 
                         <div class="w-12 h-12 rounded-2xl bg-navy-900 text-gold-400 border border-gold-400/50 flex items-center justify-center shrink-0 shadow-xs">
-                            <i data-lucide="wallet" class="w-6 h-6"></i>
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                                <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                                <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                            </svg>
                         </div>
                     </div>
 
-                    <!-- Grid 7 Kotak Ringkasan Interaktif -->
+                    <!-- 7 Kotak Ringkasan Interaktif -->
                     <div id="dashboardStatusGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
                         <button type="button" data-dash-cat="BAYAR" class="dash-cat-card text-left p-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer">
                             <div id="countBox-BAYAR" class="text-xl font-extrabold text-emerald-700">0</div>
@@ -206,9 +214,12 @@
                  4. PENCARIAN & DAFTAR RIWAYAT KUNJUNGAN
                  ========================================================= -->
             <section id="historySection" class="px-4 sm:px-6 mt-5 space-y-3.5">
-                <!-- Kolom Pencarian Saja (Tanpa Tombol Salin WA & Ekspor Excel/CSV) -->
+                <!-- Hanya Kotak Pencarian (Tanpa Salin WA / Ekspor Excel) -->
                 <div class="relative">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
                     <input
                         type="search"
                         id="searchVisitInput"
@@ -222,13 +233,16 @@
                         aria-label="Hapus kata kunci"
                         class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 rounded-lg cursor-pointer"
                     >
-                        <i data-lucide="x" class="w-4 h-4 pointer-events-none"></i>
+                        <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
                     </button>
                 </div>
 
                 <!-- Baris Pil Filter Horizontal -->
                 <div id="categoryFilterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filter Kategori Kunjungan">
-                    <!-- Diisi lewat JavaScript -->
+                    <!-- Dirender lewat JavaScript -->
                 </div>
 
                 <!-- Judul Daftar Riwayat -->
@@ -266,7 +280,10 @@
                     class="pointer-events-auto w-full sm:w-auto sm:min-w-[300px] inline-flex items-center justify-center gap-2.5 bg-navy-900 hover:bg-navy-800 active:bg-navy-950 text-white border-2 border-gold-400 font-extrabold text-sm sm:text-base py-3.5 px-6 rounded-full shadow-xl transition cursor-pointer"
                 >
                     <span class="w-6 h-6 rounded-full border-2 border-gold-400 text-gold-400 flex items-center justify-center shrink-0 pointer-events-none">
-                        <i data-lucide="plus" class="w-4 h-4 pointer-events-none"></i>
+                        <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
                     </span>
                     <span class="pointer-events-none">Kunjungan &amp; Konsumen</span>
                 </button>
@@ -275,7 +292,7 @@
     </div>
 
     <!-- =========================================================
-         5B. POPUP MODAL TENGAH LAYAR (2 Pilihan Menu)
+         5B. POPUP MODAL TENGAH LAYAR (3 Menu Terpisah)
          ========================================================= -->
     <div
         id="centerMenuModal"
@@ -284,7 +301,7 @@
         aria-labelledby="centerMenuTitle"
         class="hidden pointer-events-none fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-[1px] flex items-center justify-center p-4"
     >
-        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border-2 border-gold-400/80 overflow-hidden">
+        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border-2 border-gold-400/85 overflow-hidden">
             <div class="bg-gradient-to-r from-navy-950 to-navy-900 text-white px-5 py-4 flex items-center justify-between gap-3">
                 <div>
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-gold-400">Menu Aksi Cepat</span>
@@ -296,7 +313,10 @@
                     aria-label="Tutup Menu Pilihan"
                     class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer shrink-0"
                 >
-                    <i data-lucide="x" class="w-4 h-4 pointer-events-none"></i>
+                    <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                 </button>
             </div>
 
@@ -305,36 +325,75 @@
                 <button
                     type="button"
                     id="btnChoiceAddConsumer"
-                    class="w-full flex items-center gap-3.5 p-4 rounded-2xl bg-slate-50 hover:bg-navy-50 active:bg-blue-100 border-2 border-slate-200 hover:border-navy-900 text-left transition cursor-pointer group"
+                    class="w-full flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-50 hover:bg-navy-50 active:bg-blue-100 border-2 border-slate-200 hover:border-navy-900 text-left transition cursor-pointer group"
                 >
-                    <span class="w-12 h-12 rounded-2xl bg-navy-900 group-hover:bg-navy-800 text-gold-400 flex items-center justify-center shrink-0 shadow-xs pointer-events-none">
-                        <i data-lucide="user-plus" class="w-6 h-6 pointer-events-none"></i>
+                    <span class="w-11 h-11 rounded-2xl bg-navy-900 group-hover:bg-navy-800 text-gold-400 flex items-center justify-center shrink-0 shadow-xs pointer-events-none">
+                        <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <line x1="20" y1="8" x2="20" y2="14"></line>
+                            <line x1="23" y1="11" x2="17" y2="11"></line>
+                        </svg>
                     </span>
                     <div class="min-w-0 flex-1 pointer-events-none">
-                        <div class="text-sm sm:text-base font-extrabold text-navy-900">Tambahkan Konsumen</div>
-                        <div id="centerConsumerSummary" class="text-xs text-slate-600 mt-0.5">
-                            Input data konsumen &amp; daftar tersimpan
+                        <div class="text-sm font-extrabold text-navy-900">Tambahkan Konsumen</div>
+                        <div class="text-xs text-slate-600 mt-0.5">
+                            Form input data konsumen baru
                         </div>
                     </div>
-                    <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:text-navy-900 shrink-0 pointer-events-none"></i>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-navy-900 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
                 </button>
 
-                <!-- Pilihan 2: Catat Kunjungan -->
+                <!-- Pilihan 2: Daftar Konsumen -->
+                <button
+                    type="button"
+                    id="btnChoiceListConsumer"
+                    class="w-full flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-50 hover:bg-navy-50 active:bg-blue-100 border-2 border-slate-200 hover:border-navy-900 text-left transition cursor-pointer group"
+                >
+                    <span class="w-11 h-11 rounded-2xl bg-gold-100 border border-gold-400/60 text-navy-900 flex items-center justify-center shrink-0 shadow-xs pointer-events-none">
+                        <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </span>
+                    <div class="min-w-0 flex-1 pointer-events-none">
+                        <div class="text-sm font-extrabold text-navy-900">Daftar Konsumen</div>
+                        <div id="centerConsumerCountSubtitle" class="text-xs text-slate-600 mt-0.5">
+                            0 konsumen tersimpan • Cari, pilih &amp; kelola
+                        </div>
+                    </div>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-navy-900 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+
+                <!-- Pilihan 3: Catat Kunjungan -->
                 <button
                     type="button"
                     id="btnChoiceRecordVisit"
-                    class="w-full flex items-center gap-3.5 p-4 rounded-2xl bg-navy-900 hover:bg-navy-800 active:bg-navy-950 border-2 border-gold-400 text-left transition cursor-pointer shadow-md"
+                    class="w-full flex items-center gap-3.5 p-3.5 rounded-2xl bg-navy-900 hover:bg-navy-800 active:bg-navy-950 border-2 border-gold-400 text-left transition cursor-pointer shadow-md"
                 >
-                    <span class="w-12 h-12 rounded-2xl bg-gold-400 text-navy-950 flex items-center justify-center shrink-0 shadow-xs pointer-events-none">
-                        <i data-lucide="clipboard-plus" class="w-6 h-6 pointer-events-none"></i>
+                    <span class="w-11 h-11 rounded-2xl bg-gold-400 text-navy-950 flex items-center justify-center shrink-0 shadow-xs pointer-events-none">
+                        <svg class="w-5 h-5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                            <line x1="12" y1="11" x2="12" y2="17"></line>
+                            <line x1="9" y1="14" x2="15" y2="14"></line>
+                        </svg>
                     </span>
                     <div class="min-w-0 flex-1 pointer-events-none">
-                        <div class="text-sm sm:text-base font-extrabold text-white">Catat Kunjungan</div>
+                        <div class="text-sm font-extrabold text-white">Catat Kunjungan</div>
                         <div class="text-xs text-slate-200 mt-0.5">
                             Input hasil kunjungan lapangan (7 kategori)
                         </div>
                     </div>
-                    <i data-lucide="chevron-right" class="w-5 h-5 text-gold-400 shrink-0 pointer-events-none"></i>
+                    <svg class="w-5 h-5 text-gold-400 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
                 </button>
             </div>
         </div>
@@ -372,7 +431,10 @@
                 aria-label="Tutup Sidebar"
                 class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer shrink-0"
             >
-                <i data-lucide="x" class="w-4 h-4 pointer-events-none"></i>
+                <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
             </button>
         </div>
 
@@ -387,23 +449,30 @@
                 >
                     <span class="flex items-center gap-2.5 min-w-0">
                         <span class="w-8 h-8 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0">
-                            <i data-lucide="layout-dashboard" class="w-4 h-4 pointer-events-none"></i>
+                            <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
                         </span>
                         <span class="text-xs font-extrabold text-slate-900 truncate">Dashboard</span>
                     </span>
-                    <i data-lucide="chevron-down" data-acc-chevron class="w-4 h-4 text-slate-500 rotate-180 transition-transform duration-200 shrink-0 pointer-events-none"></i>
+                    <svg data-acc-chevron class="w-4 h-4 text-slate-500 rotate-180 transition-transform duration-200 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
                 </button>
                 <div id="panelAccDashboard" class="px-2.5 py-2 space-y-1 border-t border-slate-100">
                     <button type="button" data-side-action="dash-total" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
-                        <i data-lucide="wallet" class="w-4 h-4 text-emerald-600 shrink-0 pointer-events-none"></i>
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
                         <span>Ringkasan &amp; Total Terkumpul</span>
                     </button>
                     <button type="button" data-side-action="dash-7cat" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
-                        <i data-lucide="grid" class="w-4 h-4 text-navy-900 shrink-0 pointer-events-none"></i>
+                        <span class="w-2 h-2 rounded-full bg-navy-900 shrink-0"></span>
                         <span>Rekap 7 Kategori</span>
                     </button>
                     <button type="button" data-side-action="dash-today" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
-                        <i data-lucide="calendar-check" class="w-4 h-4 text-gold-500 shrink-0 pointer-events-none"></i>
+                        <span class="w-2 h-2 rounded-full bg-gold-500 shrink-0"></span>
                         <span>Fokus Hari Ini</span>
                     </button>
                 </div>
@@ -419,23 +488,30 @@
                 >
                     <span class="flex items-center gap-2.5 min-w-0">
                         <span class="w-8 h-8 rounded-xl bg-navy-50 text-navy-900 border border-navy-900/15 flex items-center justify-center shrink-0">
-                            <i data-lucide="users" class="w-4 h-4 pointer-events-none"></i>
+                            <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
                         </span>
                         <span class="text-xs font-extrabold text-slate-900 truncate">Kunjungan &amp; Konsumen</span>
                     </span>
-                    <i data-lucide="chevron-down" data-acc-chevron class="w-4 h-4 text-slate-500 rotate-180 transition-transform duration-200 shrink-0 pointer-events-none"></i>
+                    <svg data-acc-chevron class="w-4 h-4 text-slate-500 rotate-180 transition-transform duration-200 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
                 </button>
                 <div id="panelAccVisitConsumer" class="px-2.5 py-2 space-y-1 border-t border-slate-100">
                     <button type="button" data-side-action="open-visit-new" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
-                        <i data-lucide="clipboard-plus" class="w-4 h-4 text-navy-900 shrink-0 pointer-events-none"></i>
+                        <span class="w-2 h-2 rounded-full bg-navy-900 shrink-0"></span>
                         <span>Catat Kunjungan Baru</span>
                     </button>
                     <button type="button" data-side-action="open-consumer-new" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
-                        <i data-lucide="user-plus" class="w-4 h-4 text-emerald-600 shrink-0 pointer-events-none"></i>
-                        <span>Tambahkan Konsumen Baru</span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                        <span>Tambahkan Konsumen</span>
                     </button>
                     <button type="button" data-side-action="open-consumer-saved" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
-                        <i data-lucide="contact" class="w-4 h-4 text-amber-600 shrink-0 pointer-events-none"></i>
+                        <span class="w-2 h-2 rounded-full bg-amber-600 shrink-0"></span>
                         <span>Daftar Konsumen Tersimpan</span>
                     </button>
                 </div>
@@ -451,11 +527,16 @@
                 >
                     <span class="flex items-center gap-2.5 min-w-0">
                         <span class="w-8 h-8 rounded-xl bg-gold-100 text-navy-900 border border-gold-400/50 flex items-center justify-center shrink-0">
-                            <i data-lucide="tags" class="w-4 h-4 pointer-events-none"></i>
+                            <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                            </svg>
                         </span>
                         <span class="text-xs font-extrabold text-slate-900 truncate">Kategori Hasil (7)</span>
                     </span>
-                    <i data-lucide="chevron-down" data-acc-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 pointer-events-none"></i>
+                    <svg data-acc-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
                 </button>
                 <div id="panelAccCategories" class="hidden px-2.5 py-2 space-y-1 border-t border-slate-100">
                     <button type="button" data-side-cat="BAYAR" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-800 hover:bg-emerald-50 text-left transition cursor-pointer">
@@ -492,20 +573,25 @@
                 >
                     <span class="flex items-center gap-2.5 min-w-0">
                         <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-                            <i data-lucide="camera" class="w-4 h-4 pointer-events-none"></i>
+                            <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                <circle cx="12" cy="13" r="4"></circle>
+                            </svg>
                         </span>
                         <span class="text-xs font-extrabold text-slate-900 truncate">Stok Foto &amp; Lapangan</span>
                     </span>
-                    <i data-lucide="chevron-down" data-acc-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 pointer-events-none"></i>
+                    <svg data-acc-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
                 </button>
                 <div id="panelAccField" class="hidden px-2.5 py-2 space-y-1 border-t border-slate-100">
                     <button type="button" data-side-action="focus-search" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
-                        <i data-lucide="search" class="w-4 h-4 text-navy-900 shrink-0 pointer-events-none"></i>
-                        <span>Cari Catatan &amp; Dokumentasi</span>
+                        <span class="w-2 h-2 rounded-full bg-navy-900 shrink-0"></span>
+                        <span>Catatan Foto &amp; Bukti Kunjungan</span>
                     </button>
                     <button type="button" data-side-action="open-visit-new" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900 text-left transition cursor-pointer">
-                        <i data-lucide="map-pin" class="w-4 h-4 text-rose-600 shrink-0 pointer-events-none"></i>
-                        <span>Catat Titik GPS Kunjungan</span>
+                        <span class="w-2 h-2 rounded-full bg-rose-600 shrink-0"></span>
+                        <span>Cek Titik Lokasi GPS</span>
                     </button>
                 </div>
             </div>
@@ -520,16 +606,22 @@
                 >
                     <span class="flex items-center gap-2.5 min-w-0">
                         <span class="w-8 h-8 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center shrink-0">
-                            <i data-lucide="folder-plus" class="w-4 h-4 pointer-events-none"></i>
+                            <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                                <line x1="12" y1="11" x2="12" y2="17"></line>
+                                <line x1="9" y1="14" x2="15" y2="14"></line>
+                            </svg>
                         </span>
                         <span class="text-xs font-extrabold text-slate-800 truncate">Rencana Menu Lainnya</span>
                     </span>
-                    <i data-lucide="chevron-down" data-acc-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 pointer-events-none"></i>
+                    <svg data-acc-chevron class="w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
                 </button>
                 <div id="panelAccFuture" class="hidden px-2.5 py-2 space-y-1 border-t border-slate-100">
                     <button type="button" data-side-action="future-menu" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100 text-left transition cursor-pointer">
-                        <i data-lucide="layers" class="w-4 h-4 text-slate-500 shrink-0 pointer-events-none"></i>
-                        <span>Slot Menu Tambahan (Siap Pakai)</span>
+                        <span class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+                        <span>Slot siap ditambah kapan saja</span>
                     </button>
                 </div>
             </div>
@@ -563,7 +655,10 @@
                     aria-label="Tutup Form Kunjungan"
                     class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
                 >
-                    <i data-lucide="x" class="w-4 h-4 pointer-events-none"></i>
+                    <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                 </button>
             </div>
 
@@ -584,23 +679,25 @@
                             aria-readonly="true"
                             class="w-full bg-slate-100 text-slate-800 font-bold border border-slate-200 rounded-xl px-3.5 py-2.5 pr-10 text-sm select-none cursor-not-allowed"
                         >
-                        <i data-lucide="lock" class="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <svg class="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
                     </div>
                 </div>
 
                 <!-- Pilihan Cepat Daftar Konsumen Tersimpan -->
                 <div class="bg-navy-50/90 border border-navy-900/15 rounded-2xl p-3">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <label for="visitConsumerSelect" class="text-xs font-bold text-navy-900 flex items-center gap-1.5">
-                            <i data-lucide="user-check" class="w-3.5 h-3.5 text-navy-900"></i>
-                            <span>Pilih dari Daftar Konsumen Tersimpan</span>
+                        <label for="visitConsumerSelect" class="text-xs font-bold text-navy-900">
+                            Pilih dari Daftar Konsumen Tersimpan
                         </label>
                         <button
                             type="button"
-                            id="btnOpenConsumerFromVisit"
+                            id="btnOpenConsumerListFromVisit"
                             class="text-[11px] font-extrabold text-navy-900 hover:underline cursor-pointer"
                         >
-                            + Kelola Konsumen
+                            Buka Daftar Konsumen
                         </button>
                     </div>
                     <select
@@ -611,7 +708,7 @@
                     </select>
                 </div>
 
-                <!-- Tanggal & Jam Kunjungan + Tombol Otomatis + Pratinjau Nama Hari Indonesia -->
+                <!-- Tanggal & Jam Kunjungan + Tombol Otomatis + Pratinjau Hari Indonesia -->
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <label for="visitDateTimeField" class="text-xs font-bold text-slate-800">
@@ -622,9 +719,17 @@
                             id="btnAutoDateTime"
                             class="inline-flex items-center gap-1.5 bg-gold-400 hover:bg-gold-300 active:bg-gold-500 text-navy-950 font-extrabold text-xs px-3 py-1.5 rounded-xl shadow-xs transition cursor-pointer"
                         >
-                            <i data-lucide="clock" class="w-3.5 h-3.5 pointer-events-none"></i>
+                            <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
                             <span class="pointer-events-none">Otomatis</span>
                         </button>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 bg-white border border-navy-900/15 rounded-xl px-3 py-2 text-xs">
+                        <span class="text-slate-500 font-medium">Waktu Terpilih:</span>
+                        <span id="visitDayPreviewText" class="font-extrabold text-navy-900">-</span>
                     </div>
 
                     <input
@@ -633,14 +738,9 @@
                         required
                         class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3 py-2 text-sm font-medium"
                     >
-
-                    <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                        <span class="text-slate-500 font-medium">Pratinjau Hari &amp; Waktu:</span>
-                        <span id="visitDayPreviewText" class="font-extrabold text-navy-900">-</span>
-                    </div>
                 </div>
 
-                <!-- Nama Nasabah * & No. Kontrak / Kwitansi (opsional) -->
+                <!-- Nama Nasabah * & No. Kontrak / Kwitansi * -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="visitCustomerField" class="block text-xs font-bold text-slate-700 mb-1">
@@ -656,22 +756,23 @@
                     </div>
                     <div>
                         <label for="visitContractField" class="block text-xs font-bold text-slate-700 mb-1">
-                            No. Kontrak / Kwitansi (Opsional)
+                            No. Kontrak / Kwitansi *
                         </label>
                         <input
                             type="text"
                             id="visitContractField"
+                            required
                             placeholder="Contoh: CLB-2026-001"
                             class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
                         >
                     </div>
                 </div>
 
-                <!-- Sewa Beli Ke & Tenor -->
+                <!-- Angsuran Ke- / Tenor -->
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label for="visitSewaBeliKeField" class="block text-xs font-bold text-slate-700 mb-1">
-                            Sewa Beli Ke
+                            Angsuran Ke-
                         </label>
                         <input
                             type="number"
@@ -702,7 +803,7 @@
                     </label>
                     <input type="hidden" id="visitStatusInput" value="BAYAR">
                     <div id="visitStatusGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        <!-- Diisi lewat JavaScript -->
+                        <!-- Dirender lewat JavaScript -->
                     </div>
                 </div>
 
@@ -711,7 +812,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label for="visitAmountField" class="block text-xs font-bold text-emerald-950 mb-1">
-                                Nominal Bayar (Rp) *
+                                Nominal Pembayaran (Rp) *
                             </label>
                             <input
                                 type="number"
@@ -749,10 +850,10 @@
                     >
                 </div>
 
-                <!-- Catatan Kunjungan (Opsional) -->
+                <!-- Catatan Kunjungan -->
                 <div>
                     <label for="visitNotesField" class="block text-xs font-bold text-slate-700 mb-1">
-                        Catatan Kunjungan (Opsional)
+                        Catatan Kunjungan
                     </label>
                     <textarea
                         id="visitNotesField"
@@ -778,7 +879,10 @@
                         id="btnCaptureGps"
                         class="inline-flex items-center gap-1.5 bg-navy-50 hover:bg-navy-900 hover:text-white text-navy-900 border border-navy-900/20 font-bold text-xs px-3 py-2 rounded-xl transition cursor-pointer shrink-0"
                     >
-                        <i data-lucide="map-pin" class="w-3.5 h-3.5 pointer-events-none"></i>
+                        <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
                         <span class="pointer-events-none">Ambil GPS</span>
                     </button>
                 </div>
@@ -796,7 +900,11 @@
                         type="submit"
                         class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white border border-gold-400/60 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition cursor-pointer"
                     >
-                        <i data-lucide="save" class="w-4 h-4 text-gold-400 pointer-events-none"></i>
+                        <svg class="w-4 h-4 text-gold-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                            <polyline points="7 3 7 8 15 8"></polyline>
+                        </svg>
                         <span class="pointer-events-none">Simpan Kunjungan</span>
                     </button>
                 </div>
@@ -805,167 +913,249 @@
     </div>
 
     <!-- =========================================================
-         7. MODAL TAMBAHKAN KONSUMEN & DAFTAR KONSUMEN TERSIMPAN
-         (Form 7 kolom persis + daftar tersimpan di bawahnya)
+         7A. MODAL 1: TAMBAHKAN KONSUMEN (Form Khusus 7 Kolom)
          ========================================================= -->
     <div
-        id="consumerModal"
+        id="consumerFormModal"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="consumerModalHeading"
+        aria-labelledby="consumerFormModalHeading"
         class="hidden pointer-events-none fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4"
     >
         <div class="bg-white w-full max-w-xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-gold-400/40">
             <div class="bg-gradient-to-r from-navy-950 to-navy-900 text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
                 <div>
-                    <h2 id="consumerModalHeading" class="text-base font-extrabold">Tambahkan Konsumen</h2>
-                    <p class="text-xs text-slate-300">Simpan data konsumen &amp; kelola daftar konsumen tersimpan</p>
+                    <h2 id="consumerFormModalHeading" class="text-base font-extrabold">Tambahkan Konsumen</h2>
+                    <p class="text-xs text-slate-300">Form input data konsumen Columbus</p>
                 </div>
                 <button
                     type="button"
-                    id="btnCloseConsumerModal"
-                    aria-label="Tutup Modal Konsumen"
+                    id="btnCloseConsumerFormModal"
+                    aria-label="Tutup Form Konsumen"
                     class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
                 >
-                    <i data-lucide="x" class="w-4 h-4 pointer-events-none"></i>
+                    <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                 </button>
             </div>
 
-            <div class="p-5 overflow-y-auto space-y-6">
-                <!-- Form Konsumen 7 Kolom Persis -->
-                <form id="consumerForm" class="space-y-3.5">
-                    <input type="hidden" id="consumerEditId">
+            <form id="consumerForm" class="p-5 overflow-y-auto space-y-4">
+                <input type="hidden" id="consumerEditId">
 
+                <!-- 1) Nama Konsumen -->
+                <div>
+                    <label for="consNamaField" class="block text-xs font-bold text-slate-700 mb-1">
+                        Nama Konsumen *
+                    </label>
+                    <input
+                        type="text"
+                        id="consNamaField"
+                        required
+                        placeholder="Masukkan Nama Konsumen"
+                        class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2.5 text-sm"
+                    >
+                </div>
+
+                <!-- 2) Alamat (Opsional) -->
+                <div>
+                    <label for="consAlamatField" class="block text-xs font-bold text-slate-700 mb-1">
+                        Alamat (Opsional)
+                    </label>
+                    <textarea
+                        id="consAlamatField"
+                        rows="2"
+                        placeholder="Alamat (Opsional)"
+                        class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
+                    ></textarea>
+                </div>
+
+                <!-- 3) No. Hp (opsional) -->
+                <div>
+                    <label for="consNoHpField" class="block text-xs font-bold text-slate-700 mb-1">
+                        No. Hp (opsional)
+                    </label>
+                    <input
+                        type="tel"
+                        id="consNoHpField"
+                        placeholder="No. Hp (opsional)"
+                        class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2.5 text-sm"
+                    >
+                </div>
+
+                <!-- 4) Sewa Beli Ke & 5) Tenor -->
+                <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label for="consNamaField" class="block text-xs font-bold text-slate-700 mb-1">
-                            Nama Konsumen *
+                        <label for="consSewaBeliKeField" class="block text-xs font-bold text-slate-700 mb-1">
+                            Sewa Beli Ke
                         </label>
                         <input
-                            type="text"
-                            id="consNamaField"
-                            required
-                            placeholder="Masukkan Nama Konsumen"
-                            class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
+                            type="number"
+                            id="consSewaBeliKeField"
+                            min="1"
+                            placeholder="Contoh: 3"
+                            class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2.5 text-sm"
                         >
                     </div>
-
                     <div>
-                        <label for="consAlamatField" class="block text-xs font-bold text-slate-700 mb-1">
-                            Alamat (Opsional)
-                        </label>
-                        <textarea
-                            id="consAlamatField"
-                            rows="2"
-                            placeholder="Alamat (Opsional)"
-                            class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
-                        ></textarea>
-                    </div>
-
-                    <div>
-                        <label for="consNoHpField" class="block text-xs font-bold text-slate-700 mb-1">
-                            No. Hp (opsional)
+                        <label for="consTenorField" class="block text-xs font-bold text-slate-700 mb-1">
+                            Tenor
                         </label>
                         <input
-                            type="tel"
-                            id="consNoHpField"
-                            placeholder="No. Hp (opsional)"
-                            class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
+                            type="number"
+                            id="consTenorField"
+                            min="1"
+                            placeholder="Contoh: 12"
+                            class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2.5 text-sm"
                         >
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label for="consSewaBeliKeField" class="block text-xs font-bold text-slate-700 mb-1">
-                                Sewa Beli Ke
-                            </label>
-                            <input
-                                type="number"
-                                id="consSewaBeliKeField"
-                                min="1"
-                                placeholder="Contoh: 3"
-                                class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
-                            >
-                        </div>
-                        <div>
-                            <label for="consTenorField" class="block text-xs font-bold text-slate-700 mb-1">
-                                Tenor
-                            </label>
-                            <input
-                                type="number"
-                                id="consTenorField"
-                                min="1"
-                                placeholder="Contoh: 12"
-                                class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
-                            >
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label for="consJatuhTempoField" class="block text-xs font-bold text-slate-700 mb-1">
-                                Tanggal Jatuh Tempo
-                            </label>
-                            <input
-                                type="date"
-                                id="consJatuhTempoField"
-                                class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
-                            >
-                        </div>
-                        <div>
-                            <label for="consAngsuranField" class="block text-xs font-bold text-slate-700 mb-1">
-                                Angsuran
-                            </label>
-                            <input
-                                type="number"
-                                id="consAngsuranField"
-                                min="0"
-                                step="1000"
-                                placeholder="Contoh: 350000"
-                                class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2 text-sm"
-                            >
-                        </div>
-                    </div>
-
-                    <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100">
-                        <button
-                            type="button"
-                            id="btnResetConsumerForm"
-                            class="px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
-                        >
-                            Reset Form
-                        </button>
-                        <button
-                            type="submit"
-                            class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white border border-gold-400/60 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition cursor-pointer"
-                        >
-                            <i data-lucide="user-check" class="w-4 h-4 text-gold-400 pointer-events-none"></i>
-                            <span id="btnSaveConsumerLabel" class="pointer-events-none">Simpan Konsumen</span>
-                        </button>
-                    </div>
-                </form>
-
-                <!-- Bagian Bawah: Daftar Konsumen Tersimpan -->
-                <div id="savedConsumersSection" class="pt-4 border-t-2 border-slate-100 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy-900">
-                            Daftar Konsumen Tersimpan (<span id="savedConsumersCount">0</span>)
-                        </h3>
-                    </div>
-
-                    <div class="relative">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                        <input
-                            type="search"
-                            id="searchConsumerInput"
-                            placeholder="Cari nama konsumen, alamat, atau no. HP..."
-                            class="w-full bg-slate-50 text-slate-900 border border-slate-200 focus:border-navy-900 rounded-xl pl-10 pr-3 py-2 text-xs sm:text-sm"
-                        >
-                    </div>
-
-                    <div id="savedConsumersList" class="space-y-2.5">
-                        <!-- Dirender lewat JavaScript -->
                     </div>
                 </div>
+
+                <!-- 6) Tanggal Jatuh Tempo & 7) Angsuran -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="consJatuhTempoField" class="block text-xs font-bold text-slate-700 mb-1">
+                            Tanggal Jatuh Tempo
+                        </label>
+                        <input
+                            type="date"
+                            id="consJatuhTempoField"
+                            class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2.5 text-sm"
+                        >
+                    </div>
+                    <div>
+                        <label for="consAngsuranField" class="block text-xs font-bold text-slate-700 mb-1">
+                            Angsuran
+                        </label>
+                        <input
+                            type="number"
+                            id="consAngsuranField"
+                            min="0"
+                            step="1000"
+                            placeholder="Contoh: 350000"
+                            class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl px-3.5 py-2.5 text-sm"
+                        >
+                    </div>
+                </div>
+
+                <!-- Tautan Cepat ke Daftar Konsumen -->
+                <div class="bg-navy-50/80 border border-navy-900/15 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-700 font-medium">Ingin melihat data yang sudah tersimpan?</span>
+                    <button
+                        type="button"
+                        id="btnSwitchToConsumerList"
+                        class="text-xs font-extrabold text-navy-900 hover:underline shrink-0 cursor-pointer"
+                    >
+                        Buka Daftar Konsumen &rarr;
+                    </button>
+                </div>
+
+                <!-- Tombol Simpan & Reset -->
+                <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100">
+                    <button
+                        type="button"
+                        id="btnResetConsumerForm"
+                        class="px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+                    >
+                        Reset Form
+                    </button>
+                    <button
+                        type="submit"
+                        class="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white border border-gold-400/60 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition cursor-pointer"
+                    >
+                        <svg class="w-4 h-4 text-gold-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        <span id="btnSaveConsumerLabel" class="pointer-events-none">Simpan Konsumen</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         7B. MODAL 2: DAFTAR KONSUMEN (Tampilan Khusus Data Banyak)
+         ========================================================= -->
+    <div
+        id="consumerListModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="consumerListModalHeading"
+        class="hidden pointer-events-none fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+    >
+        <div class="bg-white w-full max-w-2xl h-[92vh] sm:h-[88vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-gold-400/40">
+            <!-- Header Modal Daftar Konsumen -->
+            <div class="bg-gradient-to-r from-navy-950 to-navy-900 text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 id="consumerListModalHeading" class="text-base font-extrabold">Daftar Konsumen</h2>
+                            <span id="savedConsumersCountBadge" class="text-[11px] font-extrabold bg-gold-400 text-navy-950 px-2.5 py-0.5 rounded-full">
+                                0
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-0.5">Kelola &amp; pilih konsumen untuk kunjungan</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button
+                        type="button"
+                        id="btnAddConsumerFromList"
+                        class="inline-flex items-center gap-1.5 bg-gold-400 hover:bg-gold-300 text-navy-950 font-extrabold text-xs px-3 py-2 rounded-xl transition cursor-pointer"
+                    >
+                        <svg class="w-3.5 h-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span class="pointer-events-none">Tambah</span>
+                    </button>
+                    <button
+                        type="button"
+                        id="btnCloseConsumerListModal"
+                        aria-label="Tutup Daftar Konsumen"
+                        class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
+                    >
+                        <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bar Pencarian Instan Daftar Konsumen -->
+            <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 shrink-0">
+                <div class="relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input
+                        type="search"
+                        id="searchConsumerInput"
+                        placeholder="Cari nama konsumen, alamat, atau no. HP..."
+                        aria-label="Cari daftar konsumen"
+                        class="w-full bg-white text-slate-900 border border-slate-300 focus:border-navy-900 rounded-xl pl-10 pr-9 py-2.5 text-xs sm:text-sm font-medium"
+                    >
+                    <button
+                        type="button"
+                        id="btnClearConsumerSearch"
+                        aria-label="Hapus pencarian konsumen"
+                        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 rounded-lg cursor-pointer"
+                    >
+                        <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Daftar Kartu Konsumen -->
+            <div id="savedConsumersList" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 bg-slate-50/60">
+                <!-- Dirender lewat JavaScript -->
             </div>
         </div>
     </div>
@@ -983,7 +1173,10 @@
         <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-5 space-y-4 border border-slate-200">
             <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
-                    <i data-lucide="trash-2" class="w-5 h-5"></i>
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
                 </div>
                 <div>
                     <h3 id="confirmModalTitle" class="text-sm font-extrabold text-slate-900">Konfirmasi Hapus</h3>
@@ -1018,7 +1211,9 @@
         aria-live="polite"
         class="hidden pointer-events-none fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-navy-950 text-white border border-gold-400/70 px-4 py-2.5 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2 max-w-[90vw]"
     >
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+        <svg class="w-4 h-4 text-gold-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
         <span id="toastMessage">Tersimpan</span>
     </div>
 
@@ -1026,10 +1221,9 @@
         (function () {
             'use strict';
 
-            // Konstanta aplikasi
             const COLLECTOR_LOCKED_NAME = 'Wahyu Handika Saputra';
-            const STORAGE_VISITS_KEY = 'columbus_visits_storage_v3';
-            const STORAGE_CONSUMERS_KEY = 'columbus_consumers_storage_v3';
+            const STORAGE_VISITS_KEY = 'columbus_visits_data_v4';
+            const STORAGE_CONSUMERS_KEY = 'columbus_consumers_data_v4';
 
             const STATUS_CATEGORIES = [
                 'BAYAR',
@@ -1066,7 +1260,6 @@
                 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'
             ];
 
-            // Fungsi bantu tanggal & format
             function padZero(num) {
                 return String(num).padStart(2, '0');
             }
@@ -1117,7 +1310,6 @@
                     .replace(/'/g, '&#39;');
             }
 
-            // State aplikasi
             const state = {
                 dateMode: 'TODAY', // 'TODAY' | 'ALL' | 'CUSTOM'
                 activeDate: getTodayISO(),
@@ -1129,12 +1321,11 @@
                 pendingConfirmAction: null
             };
 
-            // Data sampel awal jika localStorage kosong
             function getDefaultVisits() {
                 const today = getTodayISO();
                 return [
                     {
-                        id: 'v-default-1',
+                        id: 'v-seed-1',
                         collector: COLLECTOR_LOCKED_NAME,
                         dateTime: `${today}T09:15`,
                         customerName: 'Ibu Siti Aminah',
@@ -1149,9 +1340,9 @@
                         gps: '-7.327400, 108.220700'
                     },
                     {
-                        id: 'v-default-2',
+                        id: 'v-seed-2',
                         collector: COLLECTOR_LOCKED_NAME,
-                        dateTime: `${today}T10:04`,
+                        dateTime: `${today}T10:05`,
                         customerName: 'Bapak Rudi Hermawan',
                         contractNo: 'CLB-2026-024',
                         sewaBeliKe: 2,
@@ -1170,7 +1361,7 @@
                 const today = getTodayISO();
                 return [
                     {
-                        id: 'c-default-1',
+                        id: 'c-seed-1',
                         namaKonsumen: 'Ibu Siti Aminah',
                         alamat: 'Jl. Merdeka No. 14, Cihideung',
                         noHp: '081234567890',
@@ -1180,7 +1371,7 @@
                         angsuran: 350000
                     },
                     {
-                        id: 'c-default-2',
+                        id: 'c-seed-2',
                         namaKonsumen: 'Bapak Rudi Hermawan',
                         alamat: 'Perum Sukamaju Blok B2, Tawang',
                         noHp: '085223344556',
@@ -1192,11 +1383,10 @@
                 ];
             }
 
-            // Persistensi localStorage
             function loadDataFromStorage() {
                 try {
                     const rawVisits = localStorage.getItem(STORAGE_VISITS_KEY);
-                    if (rawVisits) {
+                    if (rawVisits !== null) {
                         const parsed = JSON.parse(rawVisits);
                         state.visits = Array.isArray(parsed) ? parsed : getDefaultVisits();
                     } else {
@@ -1209,7 +1399,7 @@
 
                 try {
                     const rawConsumers = localStorage.getItem(STORAGE_CONSUMERS_KEY);
-                    if (rawConsumers) {
+                    if (rawConsumers !== null) {
                         const parsedC = JSON.parse(rawConsumers);
                         state.consumers = Array.isArray(parsedC) ? parsedC : getDefaultConsumers();
                     } else {
@@ -1225,7 +1415,7 @@
                 try {
                     localStorage.setItem(STORAGE_VISITS_KEY, JSON.stringify(state.visits));
                 } catch (_e) {
-                    showToast('Gagal menyimpan kunjungan ke browser');
+                    showToast('Gagal menyimpan kunjungan');
                 }
             }
 
@@ -1233,11 +1423,10 @@
                 try {
                     localStorage.setItem(STORAGE_CONSUMERS_KEY, JSON.stringify(state.consumers));
                 } catch (_e) {
-                    showToast('Gagal menyimpan data konsumen ke browser');
+                    showToast('Gagal menyimpan data konsumen');
                 }
             }
 
-            // Toast notification
             let toastTimer = null;
             function showToast(text) {
                 const box = document.getElementById('toastBox');
@@ -1255,18 +1444,6 @@
                 }, 2200);
             }
 
-            // Refresh Lucide icons
-            function refreshIcons() {
-                try {
-                    if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                        window.lucide.createIcons();
-                    }
-                } catch (_e) {
-                    // Tetap aman jika offline
-                }
-            }
-
-            // Seleksi & Filter Data Kunjungan
             function getVisitsMatchingDate() {
                 if (state.dateMode === 'ALL') {
                     return state.visits.slice();
@@ -1298,7 +1475,6 @@
                 return items;
             }
 
-            // Render Header Filter Tanggal
             function renderHeaderDateControls() {
                 if (state.dateMode === 'TODAY') {
                     state.activeDate = getTodayISO();
@@ -1337,7 +1513,6 @@
                 }
             }
 
-            // Render Dashboard Ringkasan & 7 Kotak Status
             function renderDashboard() {
                 const dateVisits = getVisitsMatchingDate();
                 const visibleVisits = getVisibleVisits();
@@ -1377,7 +1552,6 @@
                 });
             }
 
-            // Render Pil Filter Kategori
             function renderCategoryPills() {
                 const wrap = document.getElementById('categoryFilterPills');
                 if (!wrap) return;
@@ -1417,7 +1591,6 @@
                 wrap.innerHTML = html;
             }
 
-            // Render Daftar Kartu Riwayat Kunjungan
             function renderVisitList() {
                 const container = document.getElementById('visitCardsList');
                 const heading = document.getElementById('visitListHeading');
@@ -1445,7 +1618,6 @@
                             <p class="text-xs text-slate-500">Tekan tombol <span class="font-bold text-navy-900">Kunjungan &amp; Konsumen</span> di bawah untuk mulai mencatat.</p>
                         </div>
                     `;
-                    refreshIcons();
                     return;
                 }
 
@@ -1467,11 +1639,18 @@
                     } else if (item.status === 'JB' && item.jbDate) {
                         statusDetailHtml = `
                             <div class="mt-2.5 flex items-center gap-1.5 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-xs font-bold text-amber-950">
-                                <i data-lucide="calendar-clock" class="w-4 h-4 text-amber-700 shrink-0"></i>
                                 <span>Janji Bayar: ${escapeHtml(item.jbDate)}</span>
                             </div>
                         `;
                     }
+
+                    const gpsLinkHtml = item.gps
+                        ? `<div class="flex items-center gap-1.5 text-[11px] text-navy-900">
+                               <a href="https://maps.google.com/?q=${encodeURIComponent(item.gps)}" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-navy-700">
+                                   Lokasi GPS: ${escapeHtml(item.gps)}
+                               </a>
+                           </div>`
+                        : '';
 
                     return `
                         <article class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/90 hover:border-navy-900/30 transition">
@@ -1492,7 +1671,10 @@
                                         aria-label="Edit kunjungan ${escapeHtml(item.customerName)}"
                                         class="p-2 rounded-xl text-slate-600 hover:text-navy-900 hover:bg-navy-50 transition cursor-pointer"
                                     >
-                                        <i data-lucide="pencil" class="w-4 h-4 pointer-events-none"></i>
+                                        <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
                                     </button>
                                     <button
                                         type="button"
@@ -1500,34 +1682,29 @@
                                         aria-label="Hapus kunjungan ${escapeHtml(item.customerName)}"
                                         class="p-2 rounded-xl text-slate-600 hover:text-rose-700 hover:bg-rose-50 transition cursor-pointer"
                                     >
-                                        <i data-lucide="trash-2" class="w-4 h-4 pointer-events-none"></i>
+                                        <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                        </svg>
                                     </button>
                                 </div>
                             </div>
 
                             <div class="mt-2 space-y-1 text-xs text-slate-600">
-                                <div class="flex items-center gap-1.5 font-semibold text-navy-900">
-                                    <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-navy-900 shrink-0"></i>
-                                    <span>${escapeHtml(formattedDateTime)}</span>
+                                <div class="font-semibold text-navy-900">
+                                    ${escapeHtml(formattedDateTime)}
                                 </div>
                                 ${item.contractNo ? `
-                                    <div class="flex items-center gap-1.5">
-                                        <i data-lucide="file-text" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                                        <span class="font-medium text-slate-800">No. Kontrak: ${escapeHtml(item.contractNo)}</span>
+                                    <div class="font-medium text-slate-800">
+                                        No. Kontrak: ${escapeHtml(item.contractNo)}
                                     </div>
                                 ` : ''}
                                 ${hasInstallment ? `
-                                    <div class="flex items-center gap-1.5">
-                                        <i data-lucide="layers" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                                        <span>Sewa Beli Ke-${escapeHtml(item.sewaBeliKe || '-')} / Tenor ${escapeHtml(item.tenor || '-')}</span>
+                                    <div>
+                                        Angsuran Ke-${escapeHtml(item.sewaBeliKe || '-')} / Tenor ${escapeHtml(item.tenor || '-')}
                                     </div>
                                 ` : ''}
-                                ${item.gps ? `
-                                    <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
-                                        <i data-lucide="compass" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                                        <span>GPS: ${escapeHtml(item.gps)}</span>
-                                    </div>
-                                ` : ''}
+                                ${gpsLinkHtml}
                                 ${item.notes ? `
                                     <p class="text-xs text-slate-600 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 mt-1.5">
                                         ${escapeHtml(item.notes)}
@@ -1539,39 +1716,35 @@
                         </article>
                     `;
                 }).join('');
-
-                refreshIcons();
             }
 
-            // Render Dropdown Auto-Fill & Ringkasan Konsumen
-            function renderConsumerDropdown(selectedId = '') {
+            function renderConsumerSummariesAndDropdown(selectedId = '') {
+                const count = state.consumers.length;
+                const centerSubtitle = document.getElementById('centerConsumerCountSubtitle');
+                const listBadge = document.getElementById('savedConsumersCountBadge');
                 const selectEl = document.getElementById('visitConsumerSelect');
-                const summaryEl = document.getElementById('centerConsumerSummary');
-                const countEl = document.getElementById('savedConsumersCount');
 
-                if (summaryEl) {
-                    summaryEl.textContent = `${state.consumers.length} konsumen tersimpan • Form & daftar`;
+                if (centerSubtitle) {
+                    centerSubtitle.textContent = `${count} konsumen tersimpan • Cari, pilih & kelola`;
                 }
-                if (countEl) {
-                    countEl.textContent = String(state.consumers.length);
+                if (listBadge) {
+                    listBadge.textContent = String(count);
                 }
-
                 if (selectEl) {
                     let optionsHtml = `<option value="">-- Pilih konsumen tersimpan atau isi manual --</option>`;
                     state.consumers.forEach(c => {
                         const isSelected = selectedId && c.id === selectedId ? 'selected' : '';
-                        const tenorTag = (c.sewaBeliKe || c.tenor) ? ` (${c.sewaBeliKe || '-'}/${c.tenor || '-'})` : '';
+                        const tenorTag = (c.sewaBeliKe || c.tenor) ? ` (Ke-${c.sewaBeliKe || '-'}/${c.tenor || '-'})` : '';
                         optionsHtml += `<option value="${escapeHtml(c.id)}" ${isSelected}>${escapeHtml(c.namaKonsumen)}${escapeHtml(tenorTag)}</option>`;
                     });
                     selectEl.innerHTML = optionsHtml;
                 }
             }
 
-            // Render Daftar Konsumen Tersimpan di Modal Konsumen
             function renderSavedConsumersList() {
                 const listContainer = document.getElementById('savedConsumersList');
-                const countEl = document.getElementById('savedConsumersCount');
-                if (countEl) countEl.textContent = String(state.consumers.length);
+                const listBadge = document.getElementById('savedConsumersCountBadge');
+                if (listBadge) listBadge.textContent = String(state.consumers.length);
                 if (!listContainer) return;
 
                 const q = state.consumerSearchQuery.trim().toLowerCase();
@@ -1590,69 +1763,85 @@
 
                 if (filtered.length === 0) {
                     listContainer.innerHTML = `
-                        <div class="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-6 text-center">
-                            <p class="text-xs font-bold text-slate-700">Belum ada data konsumen tersimpan</p>
-                            <p class="text-[11px] text-slate-500 mt-1">Isi form di atas untuk menambahkan konsumen baru.</p>
+                        <div class="bg-white border border-dashed border-slate-300 rounded-3xl p-8 text-center space-y-2">
+                            <p class="text-sm font-extrabold text-slate-800">
+                                ${q ? 'Konsumen tidak ditemukan' : 'Belum ada data konsumen tersimpan'}
+                            </p>
+                            <p class="text-xs text-slate-500">
+                                ${q ? 'Coba kata kunci lain pada kolom pencarian di atas.' : 'Klik tombol Tambah di kanan atas untuk memasukkan konsumen baru.'}
+                            </p>
                         </div>
                     `;
-                    refreshIcons();
                     return;
                 }
 
                 listContainer.innerHTML = filtered.map(c => {
-                    const sbText = `Sewa Beli Ke: ${escapeHtml(c.sewaBeliKe || '-')} • Tenor: ${escapeHtml(c.tenor || '-')}`;
-                    const jtText = `Jatuh Tempo: ${escapeHtml(c.tanggalJatuhTempo || '-')}`;
                     const angsuranText = c.angsuran ? formatRupiah(c.angsuran) : 'Rp 0';
-
                     return `
-                        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2 shadow-2xs">
+                        <article class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5 shadow-2xs">
                             <div class="flex items-start justify-between gap-2">
                                 <div class="min-w-0">
-                                    <h4 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(c.namaKonsumen)}</h4>
-                                    <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(c.alamat || 'Alamat: -')}</p>
-                                    <p class="text-xs text-slate-500 mt-0.5">No. Hp: ${escapeHtml(c.noHp || '-')}</p>
+                                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+                                        ${escapeHtml(c.namaKonsumen)}
+                                    </h3>
+                                    <p class="text-xs text-slate-600 mt-0.5">
+                                        Alamat: ${escapeHtml(c.alamat || '-')}
+                                    </p>
+                                    <p class="text-xs text-slate-600 mt-0.5">
+                                        No. Hp: ${escapeHtml(c.noHp || '-')}
+                                    </p>
                                 </div>
-                                <span class="text-xs font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-xl shrink-0">
-                                    ${escapeHtml(angsuranText)}
-                                </span>
+                                <div class="text-right shrink-0">
+                                    <span class="block text-[10px] font-bold uppercase text-slate-400">Angsuran</span>
+                                    <span class="inline-block mt-0.5 text-xs font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-xl">
+                                        ${escapeHtml(angsuranText)}
+                                    </span>
+                                </div>
                             </div>
 
-                            <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-semibold text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-xl">
-                                <span>${sbText}</span>
-                                <span>${jtText}</span>
+                            <div class="grid grid-cols-3 gap-2 text-[11px] bg-slate-50 border border-slate-100 rounded-xl p-2.5">
+                                <div>
+                                    <span class="block text-slate-400 font-medium">Sewa Beli Ke</span>
+                                    <span class="font-extrabold text-slate-800">${escapeHtml(c.sewaBeliKe || '-')}</span>
+                                </div>
+                                <div>
+                                    <span class="block text-slate-400 font-medium">Tenor</span>
+                                    <span class="font-extrabold text-slate-800">${escapeHtml(c.tenor || '-')}</span>
+                                </div>
+                                <div>
+                                    <span class="block text-slate-400 font-medium">Jatuh Tempo</span>
+                                    <span class="font-extrabold text-navy-900">${escapeHtml(c.tanggalJatuhTempo || '-')}</span>
+                                </div>
                             </div>
 
-                            <div class="flex items-center justify-end gap-1.5 pt-1">
+                            <div class="flex items-center justify-end gap-2 pt-1">
                                 <button
                                     type="button"
                                     data-pick-consumer="${escapeHtml(c.id)}"
-                                    class="inline-flex items-center gap-1 bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition cursor-pointer"
+                                    class="inline-flex items-center gap-1.5 bg-navy-900 hover:bg-navy-800 text-white border border-gold-400/50 text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer"
                                 >
-                                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-gold-400 pointer-events-none"></i>
                                     <span class="pointer-events-none">Pilih ke Kunjungan</span>
                                 </button>
                                 <button
                                     type="button"
                                     data-edit-consumer="${escapeHtml(c.id)}"
                                     aria-label="Edit konsumen ${escapeHtml(c.namaKonsumen)}"
-                                    class="p-1.5 rounded-xl text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition cursor-pointer"
+                                    class="px-3 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer"
                                 >
-                                    <i data-lucide="pencil" class="w-4 h-4 pointer-events-none"></i>
+                                    Edit
                                 </button>
                                 <button
                                     type="button"
                                     data-delete-consumer="${escapeHtml(c.id)}"
                                     aria-label="Hapus konsumen ${escapeHtml(c.namaKonsumen)}"
-                                    class="p-1.5 rounded-xl text-slate-600 hover:text-rose-700 hover:bg-rose-50 transition cursor-pointer"
+                                    class="px-3 py-2 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 transition cursor-pointer"
                                 >
-                                    <i data-lucide="trash-2" class="w-4 h-4 pointer-events-none"></i>
+                                    Hapus
                                 </button>
                             </div>
-                        </div>
+                        </article>
                     `;
                 }).join('');
-
-                refreshIcons();
             }
 
             function renderAll() {
@@ -1660,20 +1849,18 @@
                 renderDashboard();
                 renderCategoryPills();
                 renderVisitList();
-                renderConsumerDropdown();
+                renderConsumerSummariesAndDropdown();
                 renderSavedConsumersList();
-                refreshIcons();
             }
 
             // Kontrol Popup Tengah Layar
             function openCenterMenuModal() {
                 closeSidebarDrawer();
-                renderConsumerDropdown();
+                renderConsumerSummariesAndDropdown();
                 const modal = document.getElementById('centerMenuModal');
                 const triggerBtn = document.getElementById('btnOpenCenterMenu');
                 if (modal) modal.classList.remove('hidden', 'pointer-events-none');
                 if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'true');
-                refreshIcons();
             }
 
             function closeCenterMenuModal() {
@@ -1690,7 +1877,6 @@
                 const drawer = document.getElementById('sidebarDrawer');
                 if (backdrop) backdrop.classList.remove('hidden', 'pointer-events-none');
                 if (drawer) drawer.classList.remove('hidden', 'pointer-events-none');
-                refreshIcons();
             }
 
             function closeSidebarDrawer() {
@@ -1700,7 +1886,7 @@
                 if (drawer) drawer.classList.add('hidden', 'pointer-events-none');
             }
 
-            // Kontrol Form Kunjungan
+            // Kontrol Modal Form Kunjungan
             function updateDateTimeDayPreview() {
                 const dtInput = document.getElementById('visitDateTimeField');
                 const preview = document.getElementById('visitDayPreviewText');
@@ -1757,6 +1943,8 @@
             function openVisitModal(visitToEdit = null, consumerPrefill = null) {
                 closeCenterMenuModal();
                 closeSidebarDrawer();
+                closeConsumerFormModal();
+                closeConsumerListModal();
 
                 const modal = document.getElementById('visitModal');
                 const heading = document.getElementById('visitModalHeading');
@@ -1765,7 +1953,7 @@
 
                 form.reset();
                 document.getElementById('visitCollectorField').value = COLLECTOR_LOCKED_NAME;
-                renderConsumerDropdown(consumerPrefill ? consumerPrefill.id : '');
+                renderConsumerSummariesAndDropdown(consumerPrefill ? consumerPrefill.id : '');
 
                 if (visitToEdit) {
                     if (heading) heading.textContent = 'Edit Kunjungan';
@@ -1796,7 +1984,6 @@
 
                 updateDateTimeDayPreview();
                 modal.classList.remove('hidden', 'pointer-events-none');
-                refreshIcons();
             }
 
             function closeVisitModal() {
@@ -1804,11 +1991,11 @@
                 if (modal) modal.classList.add('hidden', 'pointer-events-none');
             }
 
-            // Kontrol Modal Konsumen
+            // Kontrol Modal 1: Tambahkan Konsumen (Form Khusus)
             function resetConsumerFormFields(consumerToEdit = null) {
                 const form = document.getElementById('consumerForm');
                 const submitLabel = document.getElementById('btnSaveConsumerLabel');
-                const heading = document.getElementById('consumerModalHeading');
+                const heading = document.getElementById('consumerFormModalHeading');
                 if (!form) return;
 
                 form.reset();
@@ -1830,28 +2017,38 @@
                 }
             }
 
-            function openConsumerModal(scrollToSaved = false, consumerToEdit = null) {
+            function openConsumerFormModal(consumerToEdit = null) {
                 closeCenterMenuModal();
                 closeSidebarDrawer();
+                closeConsumerListModal();
 
-                const modal = document.getElementById('consumerModal');
+                const modal = document.getElementById('consumerFormModal');
                 if (!modal) return;
 
                 resetConsumerFormFields(consumerToEdit);
-                renderSavedConsumersList();
                 modal.classList.remove('hidden', 'pointer-events-none');
-                refreshIcons();
-
-                if (scrollToSaved) {
-                    const savedSec = document.getElementById('savedConsumersSection');
-                    if (savedSec) {
-                        setTimeout(() => savedSec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-                    }
-                }
             }
 
-            function closeConsumerModal() {
-                const modal = document.getElementById('consumerModal');
+            function closeConsumerFormModal() {
+                const modal = document.getElementById('consumerFormModal');
+                if (modal) modal.classList.add('hidden', 'pointer-events-none');
+            }
+
+            // Kontrol Modal 2: Daftar Konsumen (Tampilan Daftar Khusus)
+            function openConsumerListModal() {
+                closeCenterMenuModal();
+                closeSidebarDrawer();
+                closeConsumerFormModal();
+
+                const modal = document.getElementById('consumerListModal');
+                if (!modal) return;
+
+                renderSavedConsumersList();
+                modal.classList.remove('hidden', 'pointer-events-none');
+            }
+
+            function closeConsumerListModal() {
+                const modal = document.getElementById('consumerListModal');
                 if (modal) modal.classList.add('hidden', 'pointer-events-none');
             }
 
@@ -1867,7 +2064,6 @@
                 state.pendingConfirmAction = onConfirm;
 
                 modal.classList.remove('hidden', 'pointer-events-none');
-                refreshIcons();
             }
 
             function closeConfirmDialog() {
@@ -1876,7 +2072,6 @@
                 if (modal) modal.classList.add('hidden', 'pointer-events-none');
             }
 
-            // Navigasi ke Dashboard
             function scrollToDashboardSection(targetId, toastLabel) {
                 state.activeCategory = 'ALL';
                 renderAll();
@@ -1897,7 +2092,6 @@
                 if (toastLabel) showToast(toastLabel);
             }
 
-            // Pasang Semua Event Listener
             function bindEvents() {
                 // Header: Buka/Tutup Sidebar
                 const btnOpenSidebar = document.getElementById('btnOpenSidebar');
@@ -2030,11 +2224,12 @@
                     });
                 }
 
-                // Bar Aksi Bawah & Popup Tengah Layar
+                // Bar Aksi Bawah & Popup Tengah Layar (3 Menu Terpisah)
                 const btnOpenCenterMenu = document.getElementById('btnOpenCenterMenu');
                 const centerMenuModal = document.getElementById('centerMenuModal');
                 const btnCloseCenterMenu = document.getElementById('btnCloseCenterMenu');
                 const btnChoiceAddConsumer = document.getElementById('btnChoiceAddConsumer');
+                const btnChoiceListConsumer = document.getElementById('btnChoiceListConsumer');
                 const btnChoiceRecordVisit = document.getElementById('btnChoiceRecordVisit');
 
                 if (btnOpenCenterMenu) btnOpenCenterMenu.addEventListener('click', openCenterMenuModal);
@@ -2045,7 +2240,10 @@
                     });
                 }
                 if (btnChoiceAddConsumer) {
-                    btnChoiceAddConsumer.addEventListener('click', () => openConsumerModal(false, null));
+                    btnChoiceAddConsumer.addEventListener('click', () => openConsumerFormModal(null));
+                }
+                if (btnChoiceListConsumer) {
+                    btnChoiceListConsumer.addEventListener('click', () => openConsumerListModal());
                 }
                 if (btnChoiceRecordVisit) {
                     btnChoiceRecordVisit.addEventListener('click', () => openVisitModal(null, null));
@@ -2099,9 +2297,9 @@
                         } else if (action === 'open-visit-new') {
                             openVisitModal(null, null);
                         } else if (action === 'open-consumer-new') {
-                            openConsumerModal(false, null);
+                            openConsumerFormModal(null);
                         } else if (action === 'open-consumer-saved') {
-                            openConsumerModal(true, null);
+                            openConsumerListModal();
                         } else if (action === 'focus-search') {
                             if (searchVisitInput) {
                                 searchVisitInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2113,17 +2311,17 @@
                     });
                 }
 
-                // Modal Kunjungan: Tutup, Otomatis Tanggal & Jam, Auto-Fill Konsumen, 7 Status, GPS, Simpan
+                // Modal Form Kunjungan
                 const btnCloseVisitModal = document.getElementById('btnCloseVisitModal');
                 const btnCancelVisitModal = document.getElementById('btnCancelVisitModal');
                 if (btnCloseVisitModal) btnCloseVisitModal.addEventListener('click', closeVisitModal);
                 if (btnCancelVisitModal) btnCancelVisitModal.addEventListener('click', closeVisitModal);
 
-                const btnOpenConsumerFromVisit = document.getElementById('btnOpenConsumerFromVisit');
-                if (btnOpenConsumerFromVisit) {
-                    btnOpenConsumerFromVisit.addEventListener('click', () => {
+                const btnOpenConsumerListFromVisit = document.getElementById('btnOpenConsumerListFromVisit');
+                if (btnOpenConsumerListFromVisit) {
+                    btnOpenConsumerListFromVisit.addEventListener('click', () => {
                         closeVisitModal();
-                        openConsumerModal(true, null);
+                        openConsumerListModal();
                     });
                 }
 
@@ -2202,8 +2400,8 @@
                         const notes = document.getElementById('visitNotesField').value.trim();
                         const gps = document.getElementById('visitGpsField').value.trim();
 
-                        if (!customerName) {
-                            showToast('Nama Nasabah wajib diisi');
+                        if (!customerName || !contractNo) {
+                            showToast('Nama Nasabah & No. Kontrak wajib diisi');
                             return;
                         }
 
@@ -2240,12 +2438,17 @@
                     });
                 }
 
-                // Modal Konsumen: Tutup, Reset, Simpan 7 Field, Daftar Tersimpan
-                const btnCloseConsumerModal = document.getElementById('btnCloseConsumerModal');
+                // Modal 1: Form Tambahkan Konsumen
+                const btnCloseConsumerFormModal = document.getElementById('btnCloseConsumerFormModal');
                 const btnResetConsumerForm = document.getElementById('btnResetConsumerForm');
-                if (btnCloseConsumerModal) btnCloseConsumerModal.addEventListener('click', closeConsumerModal);
+                const btnSwitchToConsumerList = document.getElementById('btnSwitchToConsumerList');
+
+                if (btnCloseConsumerFormModal) btnCloseConsumerFormModal.addEventListener('click', closeConsumerFormModal);
                 if (btnResetConsumerForm) {
                     btnResetConsumerForm.addEventListener('click', () => resetConsumerFormFields(null));
+                }
+                if (btnSwitchToConsumerList) {
+                    btnSwitchToConsumerList.addEventListener('click', () => openConsumerListModal());
                 }
 
                 const consumerForm = document.getElementById('consumerForm');
@@ -2281,24 +2484,48 @@
                             const idx = state.consumers.findIndex(c => c.id === editId);
                             if (idx !== -1) state.consumers[idx] = consumerRecord;
                             else state.consumers.unshift(consumerRecord);
+                            persistConsumers();
+                            resetConsumerFormFields(null);
+                            renderConsumerSummariesAndDropdown();
+                            openConsumerListModal();
                             showToast('Data konsumen diperbarui');
                         } else {
                             state.consumers.unshift(consumerRecord);
-                            showToast('Konsumen berhasil disimpan');
+                            persistConsumers();
+                            resetConsumerFormFields(null);
+                            renderConsumerSummariesAndDropdown();
+                            renderSavedConsumersList();
+                            showToast('Konsumen berhasil ditambahkan');
                         }
-
-                        persistConsumers();
-                        resetConsumerFormFields(null);
-                        renderConsumerDropdown();
-                        renderSavedConsumersList();
                     });
                 }
 
+                // Modal 2: Daftar Konsumen
+                const btnCloseConsumerListModal = document.getElementById('btnCloseConsumerListModal');
+                const btnAddConsumerFromList = document.getElementById('btnAddConsumerFromList');
+                if (btnCloseConsumerListModal) btnCloseConsumerListModal.addEventListener('click', closeConsumerListModal);
+                if (btnAddConsumerFromList) {
+                    btnAddConsumerFromList.addEventListener('click', () => openConsumerFormModal(null));
+                }
+
                 const searchConsumerInput = document.getElementById('searchConsumerInput');
+                const btnClearConsumerSearch = document.getElementById('btnClearConsumerSearch');
                 if (searchConsumerInput) {
                     searchConsumerInput.addEventListener('input', (e) => {
                         state.consumerSearchQuery = e.target.value || '';
+                        if (btnClearConsumerSearch) {
+                            btnClearConsumerSearch.classList.toggle('hidden', state.consumerSearchQuery.trim() === '');
+                        }
                         renderSavedConsumersList();
+                    });
+                }
+                if (btnClearConsumerSearch && searchConsumerInput) {
+                    btnClearConsumerSearch.addEventListener('click', () => {
+                        searchConsumerInput.value = '';
+                        state.consumerSearchQuery = '';
+                        btnClearConsumerSearch.classList.add('hidden');
+                        renderSavedConsumersList();
+                        searchConsumerInput.focus();
                     });
                 }
 
@@ -2310,7 +2537,7 @@
                             const cid = pickBtn.getAttribute('data-pick-consumer');
                             const found = state.consumers.find(c => c.id === cid);
                             if (found) {
-                                closeConsumerModal();
+                                closeConsumerListModal();
                                 openVisitModal(null, found);
                                 showToast(`Dipilih: ${found.namaKonsumen}`);
                             }
@@ -2322,9 +2549,7 @@
                             const cid = editBtn.getAttribute('data-edit-consumer');
                             const found = state.consumers.find(c => c.id === cid);
                             if (found) {
-                                resetConsumerFormFields(found);
-                                const formEl = document.getElementById('consumerForm');
-                                if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                openConsumerFormModal(found);
                             }
                             return;
                         }
@@ -2339,7 +2564,7 @@
                                 () => {
                                     state.consumers = state.consumers.filter(c => c.id !== cid);
                                     persistConsumers();
-                                    renderConsumerDropdown();
+                                    renderConsumerSummariesAndDropdown();
                                     renderSavedConsumersList();
                                     showToast('Konsumen dihapus');
                                 }
@@ -2376,9 +2601,15 @@
                         return;
                     }
 
-                    const consumerM = document.getElementById('consumerModal');
-                    if (consumerM && !consumerM.classList.contains('hidden')) {
-                        closeConsumerModal();
+                    const consFormM = document.getElementById('consumerFormModal');
+                    if (consFormM && !consFormM.classList.contains('hidden')) {
+                        closeConsumerFormModal();
+                        return;
+                    }
+
+                    const consListM = document.getElementById('consumerListModal');
+                    if (consListM && !consListM.classList.contains('hidden')) {
+                        closeConsumerListModal();
                         return;
                     }
 
@@ -2395,7 +2626,6 @@
                 });
             }
 
-            // Inisialisasi aplikasi
             function initApp() {
                 try {
                     loadDataFromStorage();
