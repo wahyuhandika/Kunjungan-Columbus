@@ -9,328 +9,245 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-page: #f8fafc;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f1f5f9;
-      --border-soft: #e2e8f0;
-      --border-accent: #c7d2fe;
-      --accent: #4f46e5;
-      --accent-hover: #4338ca;
-      --accent-soft: #eef2ff;
-      --accent-text: #3730a3;
-      --ring-accent: rgba(79, 70, 229, 0.22);
-      --sticky-bg: rgba(248, 250, 252, 0.92);
-      --sticky-stuck-bg: rgba(255, 255, 255, 0.97);
-    }
-
-    html {
-      font-size: 16px;
-      overflow-x: clip;
-    }
-
+    /* Locked Slate & Indigo mobile-first styling */
     body {
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg-page);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
       color: #0f172a;
-      -webkit-tap-highlight-color: transparent;
-      overflow-x: clip;
+      overflow-x: hidden;
     }
-
     .num-tabular {
       font-variant-numeric: tabular-nums;
     }
-
-    /* Locked Slate & Indigo surfaces & controls */
-    .theme-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-
-    .theme-subtle {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-soft);
-    }
-
-    .theme-btn-primary {
-      background-color: var(--accent);
-      color: #ffffff;
-    }
-    .theme-btn-primary:hover:not(:disabled) {
-      background-color: var(--accent-hover);
-    }
-
-    .theme-btn-soft {
-      background-color: var(--accent-soft);
-      color: var(--accent-text);
-      border: 1px solid var(--border-accent);
-    }
-
-    .theme-badge-accent {
-      background-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .theme-text-accent {
-      color: var(--accent);
-    }
-
-    .theme-input {
-      background-color: var(--bg-page);
-      border: 1px solid var(--border-soft);
-    }
-    .theme-input:focus {
-      outline: none;
-      background-color: #ffffff;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--ring-accent);
-    }
-
-    .status-tile {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      transition: transform 120ms ease, border-color 140ms ease, background-color 140ms ease;
-    }
-    .status-tile:hover {
-      border-color: var(--border-accent);
-      background-color: var(--bg-subtle);
-    }
-    .status-tile:active {
-      transform: scale(0.97);
-    }
-    .status-tile.is-active {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-      box-shadow: 0 0 0 2px var(--ring-accent);
-    }
-
     .btn-touch {
-      min-height: 44px;
+      min-height: 36px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.375rem;
+      gap: 0.3rem;
       transition: transform 120ms ease, background-color 140ms ease, border-color 140ms ease;
     }
     .btn-touch:active:not(:disabled) {
       transform: scale(0.97);
     }
-
-    /* Modals closed by default */
-    .app-modal {
-      display: none;
-    }
-    .app-modal.is-open {
-      display: flex;
-      animation: modalFade 150ms ease-out;
-    }
-    @keyframes modalFade {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    .modal-sheet {
-      animation: sheetUp 170ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    @keyframes sheetUp {
-      from { transform: translateY(14px); opacity: 0.94; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    /* Sticky-roll tab & quick filter bar */
-    .sticky-sentinel {
-      height: 1px;
-      margin-bottom: -1px;
-      width: 100%;
-    }
-    .tab-bar.sticky-roll {
+    .sticky-roll {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background-color: var(--sticky-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid transparent;
-      transition: background-color 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
-    }
-    .tab-bar.sticky-roll.is-stuck {
-      background-color: var(--sticky-stuck-bg);
-      border-bottom-color: var(--border-accent);
-      box-shadow: 0 8px 20px -14px rgba(15, 23, 42, 0.25);
+      z-index: 30;
+      background: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
     }
     .sticky-filter-row {
       display: none;
     }
-    .tab-bar.sticky-roll.is-stuck .sticky-filter-row {
+    .sticky-filter-row.is-visible {
       display: flex;
     }
-
-    /* TAO / KU outcome strips */
     .outcome-strip {
       position: relative;
-      border-radius: 0.75rem;
-      padding: 0.55rem 0.75rem 0.55rem 0.9rem;
+      border-radius: 0.5rem;
+      padding: 0.3rem 0.55rem 0.3rem 0.68rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      border: 1px solid #e2e8f0;
+      gap: 0.4rem;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
     }
     .outcome-strip::before {
       content: '';
       position: absolute;
       left: 0;
-      top: 0.35rem;
-      bottom: 0.35rem;
+      top: 0.22rem;
+      bottom: 0.22rem;
       width: 3px;
       border-radius: 9999px;
+      background-color: #4f46e5;
     }
-    .outcome-strip--pending {
-      background: #faf5ff;
-      border-color: #e9d5ff;
+    .outcome-strip.is-done {
+      background-color: #ecfdf5;
+      border-color: #a7f3d0;
     }
-    .outcome-strip--pending::before {
-      background: #9333ea;
+    .outcome-strip.is-done::before {
+      background-color: #059669;
     }
-    .outcome-strip--ku {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
+    .outcome-strip.is-pending {
+      background-color: #f5f3ff;
+      border-color: #ddd6fe;
     }
-    .outcome-strip--ku::before {
-      background: #10b981;
+    .outcome-strip.is-pending::before {
+      background-color: #7c3aed;
     }
-    .outcome-strip--tao-done {
-      background: #ecfdf5;
-      border-color: #6ee7b7;
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-    .outcome-strip--tao-done::before {
-      background: #059669;
-    }
-
-    /* Floating scroll-to-top button */
-    #scroll-top-btn {
-      opacity: 0;
-      transform: translateY(12px) scale(0.95);
-      pointer-events: none;
-      transition: opacity 190ms ease, transform 190ms ease, background-color 140ms ease;
-    }
-    #scroll-top-btn.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    input[type="date"] {
-      color-scheme: light;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body class="antialiased pb-36 sm:pb-28">
-
+<body class="antialiased pb-28 sm:pb-24">
   <!-- TOP HEADER -->
   <header class="bg-white border-b border-slate-200/90">
-    <div class="max-w-2xl mx-auto px-3.5 pt-3 pb-3.5 space-y-2.5">
-      <!-- Brand row -->
-      <div class="flex items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="theme-btn-primary h-10 w-10 shrink-0 rounded-xl font-extrabold text-sm flex items-center justify-center shadow-sm">
+    <div class="max-w-2xl mx-auto px-3 pt-2.5 pb-2.5 space-y-2">
+      <!-- Brand & GForm -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
             C
           </div>
           <div class="min-w-0">
-            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 leading-tight truncate">Asisten Kolektor Columbus</h1>
-            <p class="text-[11px] text-slate-500 font-medium leading-tight truncate">Kontrol Kuitansi &amp; Kunjungan Lapangan</p>
+            <h1 class="text-sm font-extrabold text-slate-900 leading-tight truncate">Asisten Kolektor Columbus</h1>
+            <p class="text-[10px] text-slate-500 font-medium leading-tight truncate">Kontrol Kuitansi &amp; Kunjungan Lapangan</p>
           </div>
         </div>
-        <a
-          href="https://docs.google.com/forms/d/e/1FAIpQLScPSNjVk7bacR4A7s2vpEdfW3-jubryXTUgpvNhL-LqpKckEA/viewform?pli=1"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-touch theme-btn-soft shrink-0 rounded-full font-bold text-xs px-3.5"
-        >
-          Buka GForm
-        </a>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            data-action="open-io-modal"
+            class="btn-touch min-h-[32px] px-2.5 rounded-lg text-[11px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200/80 border border-slate-200"
+          >
+            JSON
+          </button>
+          <a
+            href="https://docs.google.com/forms/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-touch min-h-[32px] px-2.5 rounded-lg text-[11px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200"
+          >
+            Buka GForm
+          </a>
+        </div>
       </div>
 
-      <!-- Single-track date switcher -->
-      <div class="theme-subtle flex items-center gap-1 rounded-xl p-1">
-        <button type="button" data-action="shift-date" data-delta="-1" aria-label="Hari sebelumnya" class="btn-touch min-h-[42px] w-10 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-lg shrink-0">&lsaquo;</button>
-        <div class="flex-1 flex items-center justify-between gap-2 px-2 min-w-0">
-          <div class="min-w-0">
-            <div class="text-[9px] uppercase tracking-wider text-slate-500 font-bold leading-none">Tanggal Aktif</div>
-            <div id="active-date-label" class="text-xs font-extrabold text-slate-900 whitespace-nowrap leading-tight mt-0.5 num-tabular">-</div>
-          </div>
-          <input id="active-date-input" type="date" aria-label="Pilih tanggal aktif" class="min-h-[36px] text-xs font-bold text-slate-800 bg-white rounded-lg px-2.5 border border-slate-200 shrink-0 num-tabular" />
-        </div>
-        <button type="button" data-action="shift-date" data-delta="1" aria-label="Hari berikutnya" class="btn-touch min-h-[42px] w-10 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-lg shrink-0">&rsaquo;</button>
-      </div>
-
-      <!-- KPIs, 8-status grid & TAO Belum Di KU bar -->
-      <div class="theme-subtle rounded-2xl p-2.5 space-y-2.5">
-        <div class="rounded-2xl bg-white border border-indigo-200/90 px-4 py-3 shadow-sm flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div class="text-[10px] uppercase tracking-wider text-indigo-700 font-bold leading-tight">Total Uang Masuk</div>
-            <div class="text-[11px] text-slate-500 font-medium leading-tight truncate">Tanggal Aktif</div>
-          </div>
-          <div id="stat-nominal" class="theme-text-accent text-2xl sm:text-3xl font-extrabold tracking-tight num-tabular leading-none text-right">Rp 0</div>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 px-1">
-          <span class="text-xs text-slate-700 font-semibold">Total Kuitansi</span>
-          <span id="stat-total" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white text-slate-900 border border-slate-200 num-tabular">0</span>
-        </div>
-
-        <div id="header-status-grid" class="grid grid-cols-4 gap-1.5 text-center"></div>
-
+      <!-- Single-track Date Switcher -->
+      <div class="bg-slate-100/90 border border-slate-200/80 rounded-xl p-1 flex items-center gap-1">
         <button
           type="button"
-          id="header-tao-belum-ku-btn"
-          data-action="quick-filter-status"
-          data-status="TAO_BELUM_KU"
-          class="btn-touch min-h-[44px] w-full rounded-xl px-3.5 bg-white border border-slate-200 hover:bg-slate-50 justify-between text-left"
+          data-action="shift-date"
+          data-delta="-1"
+          aria-label="Hari sebelumnya"
+          class="btn-touch min-h-[34px] w-8 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-sm shrink-0"
         >
-          <span class="inline-flex items-center gap-2 min-w-0">
-            <span id="header-tao-belum-ku-dot" class="h-2.5 w-2.5 rounded-full bg-purple-500 shrink-0"></span>
-            <span class="text-xs font-bold text-slate-900 truncate">TAO Belum Di KU</span>
-            <span class="text-[10px] font-medium text-slate-500 hidden sm:inline">(TAO belum di KU)</span>
+          &lsaquo;
+        </button>
+        <div class="flex-1 flex items-center justify-between gap-1.5 px-1.5 min-w-0">
+          <div class="min-w-0">
+            <div class="text-[9px] uppercase tracking-wider text-slate-500 font-bold leading-none">Tanggal Aktif</div>
+            <div id="active-date-label" class="text-[11px] font-extrabold text-slate-900 whitespace-nowrap leading-tight mt-0.5 num-tabular">-</div>
+          </div>
+          <input
+            id="active-date-input"
+            type="date"
+            aria-label="Pilih tanggal aktif"
+            class="min-h-[30px] text-[11px] font-bold text-slate-800 bg-white rounded-lg px-2 border border-slate-200 shrink-0 num-tabular"
+          />
+        </div>
+        <button
+          type="button"
+          data-action="shift-date"
+          data-delta="1"
+          aria-label="Hari berikutnya"
+          class="btn-touch min-h-[34px] w-8 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-sm shrink-0"
+        >
+          &rsaquo;
+        </button>
+      </div>
+
+      <!-- Summary Panel: Large Total Uang Masuk at VERY TOP -->
+      <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-2 space-y-2">
+        <!-- Prominent Total Uang Masuk KPI -->
+        <div class="rounded-xl bg-indigo-600 text-white px-3.5 py-2.5 shadow-sm flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <div class="text-[10px] uppercase tracking-wider text-indigo-100 font-bold leading-tight">Total Uang Masuk</div>
+            <div class="text-[10px] text-indigo-200 font-medium leading-tight truncate">Tanggal Aktif</div>
+          </div>
+          <div id="stat-nominal" class="text-2xl sm:text-3xl font-extrabold tracking-tight num-tabular leading-none text-right">
+            Rp 0
+          </div>
+        </div>
+
+        <!-- Total Kuitansi Row -->
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div class="text-[11px] font-semibold text-slate-600">
+            Total Kuitansi: <span id="stat-total" class="font-extrabold text-slate-900 num-tabular">0</span>
+          </div>
+          <button
+            type="button"
+            data-action="filter-status"
+            data-status=""
+            class="text-[10px] font-bold text-indigo-600 hover:text-indigo-700"
+          >
+            Tampilkan Semua
+          </button>
+        </div>
+
+        <!-- Flat 8-Status Grid -->
+        <div id="status-grid" class="grid grid-cols-4 gap-1.5"></div>
+
+        <!-- Harmonized TAO Belum Di KU Bar -->
+        <button
+          type="button"
+          data-action="filter-tao-pending"
+          class="w-full rounded-lg bg-white hover:bg-indigo-50/50 border border-slate-200 px-3 py-1.5 flex items-center justify-between gap-2 transition-colors"
+        >
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-800">
+            <span class="w-2 h-2 rounded-full bg-violet-600 shrink-0"></span>
+            <span>TAO Belum Di KU</span>
           </span>
-          <span id="header-tao-belum-ku-count" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-100 text-purple-900 num-tabular shrink-0">0</span>
+          <span id="stat-tao-pending" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200 num-tabular">
+            0
+          </span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- STICKY-ROLL SENTINEL -->
-  <div id="sticky-sentinel" class="sticky-sentinel" aria-hidden="true"></div>
-
   <!-- NAVIGATION TABS + STICKY-ROLL QUICK FILTER -->
-  <div id="tab-roll-bar" class="tab-bar sticky-roll">
-    <div class="max-w-2xl mx-auto px-3.5 py-2 space-y-1.5">
-      <nav class="grid grid-cols-2 gap-1.5 bg-white p-1 rounded-xl border border-slate-200" role="tablist">
-        <button type="button" role="tab" data-action="switch-tab" data-tab="harian" id="tab-harian" class="btn-touch theme-btn-primary rounded-lg text-xs font-bold px-3 whitespace-nowrap">
+  <div id="tab-roll-bar" class="sticky-roll">
+    <div class="max-w-2xl mx-auto px-3 py-1.5 space-y-1">
+      <nav class="grid grid-cols-2 gap-1 bg-white p-0.5 rounded-lg border border-slate-200" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          data-action="switch-tab"
+          data-tab="harian"
+          id="tab-harian"
+          class="btn-touch min-h-[34px] bg-indigo-600 text-white rounded-md text-[11px] font-bold px-2.5 whitespace-nowrap"
+        >
           Data Kunjungan
         </button>
-        <button type="button" role="tab" data-action="switch-tab" data-tab="master" id="tab-master" class="btn-touch rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-50 px-3 whitespace-nowrap">
+        <button
+          type="button"
+          role="tab"
+          data-action="switch-tab"
+          data-tab="master"
+          id="tab-master"
+          class="btn-touch min-h-[34px] rounded-md text-[11px] font-bold text-slate-700 hover:bg-slate-50 px-2.5 whitespace-nowrap"
+        >
           Data Konsumen (<span id="master-count-tab" class="num-tabular">0</span>)
         </button>
       </nav>
 
-      <div id="sticky-filter-row" class="sticky-filter-row items-center justify-between gap-2 pt-0.5">
+      <div id="sticky-filter-row" class="sticky-filter-row items-center justify-between gap-1.5">
         <button
           type="button"
           data-action="open-filter-sheet"
-          class="btn-touch flex-1 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-bold px-3 justify-between"
+          class="btn-touch min-h-[34px] flex-1 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-[11px] font-bold px-2.5 justify-between"
         >
           <span class="inline-flex items-center gap-1.5">
             <span>Filter Kunjungan</span>
-            <span id="sticky-filter-badge" class="theme-badge-accent hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold num-tabular">0</span>
+            <span id="sticky-filter-badge" class="hidden px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-indigo-600 text-white num-tabular">0</span>
           </span>
-          <span id="sticky-filter-summary" class="text-[11px] font-semibold text-slate-500 truncate max-w-[45%]">Semua</span>
+          <span id="sticky-filter-summary" class="text-[10px] font-semibold text-slate-500 truncate max-w-[45%]">Semua</span>
         </button>
         <button
           type="button"
           id="sticky-reset-filter-btn"
           data-action="reset-filters"
-          class="theme-btn-soft hidden btn-touch rounded-xl text-xs font-bold px-3.5 shrink-0"
+          class="hidden btn-touch min-h-[34px] rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold px-2.5 shrink-0"
         >
           Reset
         </button>
@@ -339,326 +256,62 @@
   </div>
 
   <!-- MAIN CONTENT -->
-  <main class="max-w-2xl mx-auto px-3.5 pt-2.5 space-y-3">
+  <main class="max-w-2xl mx-auto px-3 pt-2 space-y-2">
     <!-- PANEL 1: DATA KUNJUNGAN -->
-    <section id="panel-harian" class="space-y-2.5">
-      <div class="theme-card rounded-2xl p-3 space-y-2">
+    <section id="panel-harian" class="space-y-2">
+      <div class="bg-white border border-slate-200/90 rounded-xl p-2 space-y-1.5">
         <input
           id="daily-search"
           type="text"
           placeholder="Cari no kuitansi, no faktur, nama, barang, wilayah..."
-          class="theme-input w-full min-h-[44px] px-3.5 text-xs sm:text-sm rounded-xl"
+          class="w-full min-h-[36px] px-3 text-xs rounded-lg border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:border-indigo-500"
         />
-        <div class="flex flex-wrap sm:flex-nowrap gap-2">
-          <select id="daily-wilayah" class="theme-input flex-1 min-w-[130px] min-h-[44px] text-xs font-medium rounded-xl px-3">
+        <div class="flex flex-wrap sm:flex-nowrap gap-1.5">
+          <select id="daily-wilayah" class="flex-1 min-w-[120px] min-h-[36px] text-[11px] font-medium rounded-lg px-2.5 border border-slate-200 bg-white">
             <option value="">Semua Wilayah</option>
           </select>
-          <select id="daily-status" class="theme-input flex-1 min-w-[130px] min-h-[44px] text-xs font-medium rounded-xl px-3">
+          <select id="daily-status" class="flex-1 min-w-[120px] min-h-[36px] text-[11px] font-medium rounded-lg px-2.5 border border-slate-200 bg-white">
             <option value="">Semua Status</option>
           </select>
-          <button type="button" id="reset-filter-btn" data-action="reset-filters" class="theme-btn-soft hidden btn-touch px-3.5 rounded-xl text-xs font-bold shrink-0">
+          <button
+            type="button"
+            id="reset-filter-btn"
+            data-action="reset-filters"
+            class="hidden btn-touch min-h-[36px] px-2.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold shrink-0"
+          >
             Reset
           </button>
         </div>
-
-        <!-- JB date-pill filters -->
-        <div id="jb-date-pills-wrap" class="hidden pt-2 border-t border-amber-200/80 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-amber-900">Filter Tanggal Janji Bayar (JB)</span>
-            <button type="button" data-action="pick-jb-date" data-jb-date="" class="text-[11px] font-bold text-amber-700 hover:underline py-1">Tampilkan Semua JB</button>
-          </div>
-          <div id="jb-date-pills" class="flex flex-col gap-1.5"></div>
-        </div>
+        <!-- JB Date Pills -->
+        <div id="jb-date-pills" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5"></div>
       </div>
 
-      <div id="daily-count-info" class="text-xs font-semibold text-slate-600 px-0.5 num-tabular"></div>
-      <div id="daily-list" class="space-y-2.5"></div>
+      <div id="daily-count-info" class="text-[11px] font-semibold text-slate-600 px-0.5 num-tabular"></div>
+      <div id="daily-list" class="space-y-2"></div>
     </section>
 
     <!-- PANEL 2: DATA KONSUMEN -->
-    <section id="panel-master" class="hidden space-y-2.5">
-      <div class="theme-card rounded-2xl p-3 space-y-2.5">
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" data-action="open-master-new-schedule" class="btn-touch theme-btn-primary rounded-xl text-xs font-bold px-3 whitespace-nowrap">
-            Tambah Konsumen
-          </button>
-          <button type="button" data-action="open-pull-modal" class="btn-touch theme-btn-soft rounded-xl text-xs font-bold px-3 whitespace-nowrap">
-            Tarik Data Konsumen
-          </button>
-          <button type="button" data-action="export-json" class="btn-touch rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-bold px-3 whitespace-nowrap">
-            Export JSON
-          </button>
-          <button type="button" data-action="trigger-import-json" class="btn-touch rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold px-3 whitespace-nowrap">
-            Import JSON
+    <section id="panel-master" class="hidden space-y-2">
+      <div class="bg-white border border-slate-200/90 rounded-xl p-2 space-y-1.5">
+        <div class="flex items-center gap-1.5">
+          <input
+            id="master-search"
+            type="text"
+            placeholder="Cari konsumen di master..."
+            class="flex-1 min-h-[36px] px-3 text-xs rounded-lg border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:border-indigo-500"
+          />
+          <button
+            type="button"
+            data-action="open-consumer-modal"
+            class="btn-touch min-h-[36px] px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shrink-0"
+          >
+            + Tambah
           </button>
         </div>
-        <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" />
-        <input
-          id="master-search"
-          type="text"
-          placeholder="Cari master: no kuitansi, faktur, nama, barang, wilayah..."
-          class="theme-input w-full min-h-[44px] px-3.5 text-xs sm:text-sm rounded-xl"
-        />
       </div>
-      <div id="master-list" class="space-y-2.5"></div>
+      <div id="master-list" class="space-y-2"></div>
     </section>
   </main>
-
-  <!-- MODAL 1: UBAH STATUS (KU FOCUS MODE) -->
-  <div id="status-modal" class="app-modal fixed inset-0 z-50 items-end sm:items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-0 sm:p-4" data-modal-backdrop="status-modal">
-    <div class="modal-sheet w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <h3 class="text-sm font-extrabold text-slate-900">Ubah Status Kunjungan</h3>
-          <p id="status-modal-info" class="text-xs text-slate-500 truncate mt-0.5"></p>
-        </div>
-        <button type="button" data-action="close-modal" data-modal="status-modal" aria-label="Tutup" class="btn-touch w-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm shrink-0">✕</button>
-      </div>
-      <div class="p-4 space-y-3.5 overflow-y-auto">
-        <div id="status-tao-hint" class="hidden rounded-xl bg-purple-50 border border-purple-200 px-3.5 py-2.5 text-xs text-purple-900 font-medium leading-relaxed">
-          Kuitansi ini berstatus <strong>TAO belum di KU</strong>. Pilih hasil kunjungan baru (misal <strong>KU</strong> atau <strong>BAYAR</strong>) untuk mencatat <strong>✓ Sudah di KU</strong>, atau pilih <strong>BELUM DI KUNJUNGI</strong> untuk mereset bersih.
-        </div>
-
-        <div id="status-modal-grid" class="grid grid-cols-2 gap-2"></div>
-
-        <div id="ku-focus-header" class="theme-subtle hidden items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5">
-          <div class="min-w-0">
-            <div class="theme-text-accent text-[10px] font-bold uppercase tracking-wider">Mode Fokus Kunjung Ulang</div>
-            <div class="text-xs font-extrabold text-slate-900 truncate">Status terpilih: KU</div>
-          </div>
-          <button type="button" data-action="expand-status-grid" class="btn-touch rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-bold px-3 shrink-0">
-            Ganti Status
-          </button>
-        </div>
-
-        <div id="ku-submenu-wrap" class="theme-subtle hidden rounded-2xl p-3 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-slate-900">Hasil Kunjung Ulang (KU)</span>
-            <span id="ku-result-label" class="theme-btn-soft px-2.5 py-0.5 rounded-full text-[11px] font-bold">Pilih hasil</span>
-          </div>
-          <div id="ku-submenu-grid" class="grid grid-cols-2 gap-2"></div>
-        </div>
-
-        <div id="status-bayar-wrap" class="hidden space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <label for="status-nominal-input" class="text-xs font-bold text-slate-700">Nominal Dibayar (Rp)</label>
-            <span id="status-nominal-preview" class="theme-btn-soft px-2.5 py-0.5 rounded-full text-[11px] font-extrabold num-tabular">Rp 0</span>
-          </div>
-          <input id="status-nominal-input" type="text" inputmode="numeric" autocomplete="off" placeholder="235.000" class="theme-input w-full min-h-[44px] text-sm font-bold rounded-xl px-3.5 num-tabular" />
-          <div id="status-tagihan-hint" class="text-xs text-slate-500 num-tabular"></div>
-        </div>
-
-        <div id="status-jb-wrap" class="hidden space-y-1.5">
-          <label for="status-jb-date-input" class="text-xs font-bold text-slate-700">Tanggal Janji Bayar</label>
-          <input id="status-jb-date-input" type="date" class="w-full min-h-[44px] text-sm rounded-xl border border-amber-300 px-3.5 num-tabular focus:outline-none focus:ring-2 focus:ring-amber-500/25 focus:border-amber-500" />
-          <div id="status-jb-preview" class="text-xs font-semibold text-amber-800"></div>
-        </div>
-
-        <div class="space-y-1.5">
-          <label for="status-note-input" class="text-xs font-bold text-slate-700">Catatan Kunjungan</label>
-          <textarea id="status-note-input" rows="2" placeholder="Contoh: Titip pesan ke tetangga, janji sore..." class="theme-input w-full text-xs rounded-xl p-3"></textarea>
-          <div class="flex flex-wrap gap-1.5 pt-0.5">
-            <button type="button" data-action="insert-note-chip" data-note="Titip pesan ke keluarga." class="theme-btn-soft px-2.5 py-1 rounded-full text-[11px] font-semibold">Titip pesan</button>
-            <button type="button" data-action="insert-note-chip" data-note="Rumah kosong / tidak ada orang." class="theme-btn-soft px-2.5 py-1 rounded-full text-[11px] font-semibold">Rumah kosong</button>
-            <button type="button" data-action="insert-note-chip" data-note="Janji bayar sore hari." class="theme-btn-soft px-2.5 py-1 rounded-full text-[11px] font-semibold">Janji sore</button>
-            <button type="button" data-action="insert-note-chip" data-note="Bayar lunas angsuran." class="theme-btn-soft px-2.5 py-1 rounded-full text-[11px] font-semibold">Bayar lunas</button>
-          </div>
-        </div>
-      </div>
-      <div class="p-3.5 border-t border-slate-100 bg-slate-50 flex gap-2.5">
-        <button type="button" data-action="close-modal" data-modal="status-modal" class="btn-touch flex-1 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
-        <button type="button" data-action="save-status-modal" class="btn-touch theme-btn-primary flex-1 rounded-xl text-xs font-bold">Simpan Status</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 2: TAMBAH / EDIT DATA KONSUMEN -->
-  <div id="master-modal" class="app-modal fixed inset-0 z-50 items-end sm:items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-0 sm:p-4" data-modal-backdrop="master-modal">
-    <div class="modal-sheet w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
-        <h3 id="master-modal-title" class="text-sm font-extrabold text-slate-900">Tambah Data Konsumen</h3>
-        <button type="button" data-action="close-modal" data-modal="master-modal" aria-label="Tutup" class="btn-touch w-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm shrink-0">✕</button>
-      </div>
-      <form id="master-form" class="p-4 space-y-3 overflow-y-auto">
-        <input type="hidden" id="m-edit-key" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="m-no-kuitansi" class="text-xs font-semibold text-slate-700">No. Kuitansi (Opsional)</label>
-            <input id="m-no-kuitansi" type="text" placeholder="Kosongkan jika belum ada" class="theme-input mt-1 w-full min-h-[44px] text-xs font-mono uppercase rounded-xl px-3.5" />
-          </div>
-          <div>
-            <label for="m-no-faktur" class="text-xs font-semibold text-slate-700">No. Faktur</label>
-            <input id="m-no-faktur" type="text" placeholder="FSBGRT25002625" class="theme-input mt-1 w-full min-h-[44px] text-xs font-mono uppercase rounded-xl px-3.5" />
-          </div>
-        </div>
-        <div id="m-dup-warning" class="hidden rounded-xl bg-amber-50 border border-amber-300 px-3.5 py-2.5 text-xs text-amber-900 font-medium"></div>
-        <div>
-          <label for="m-nama" class="text-xs font-semibold text-slate-700">Nama Konsumen *</label>
-          <input id="m-nama" type="text" required placeholder="HARYANTI/UDIN" class="theme-input mt-1 w-full min-h-[44px] text-xs uppercase rounded-xl px-3.5" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="sm:col-span-2">
-            <label for="m-barang" class="text-xs font-semibold text-slate-700">Barang / Unit</label>
-            <input id="m-barang" type="text" placeholder="REFRIGERATOR SHARP SJ-N 162 D" class="theme-input mt-1 w-full min-h-[44px] text-xs rounded-xl px-3.5" />
-          </div>
-          <div>
-            <label for="m-tenor" class="text-xs font-semibold text-slate-700">Tenor</label>
-            <input id="m-tenor" type="text" placeholder="X15" class="theme-input mt-1 w-full min-h-[44px] text-xs uppercase rounded-xl px-3.5" />
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="m-angsuran-ke" class="text-xs font-semibold text-slate-700">Angsuran Ke-</label>
-            <input id="m-angsuran-ke" type="text" placeholder="Ke-5 atau 5" class="theme-input mt-1 w-full min-h-[44px] text-xs rounded-xl px-3.5 num-tabular" />
-          </div>
-          <div>
-            <label for="m-wilayah" class="text-xs font-semibold text-slate-700">Wilayah</label>
-            <input id="m-wilayah" type="text" placeholder="Indihiang" class="theme-input mt-1 w-full min-h-[44px] text-xs rounded-xl px-3.5" />
-          </div>
-        </div>
-        <div>
-          <div class="flex items-center justify-between gap-2">
-            <label for="m-nominal" class="text-xs font-semibold text-slate-700">Nominal Tagihan (Rp)</label>
-            <span id="m-nominal-preview" class="theme-btn-soft px-2.5 py-0.5 rounded-full text-[11px] font-extrabold num-tabular">Rp 0</span>
-          </div>
-          <input id="m-nominal" type="text" inputmode="numeric" autocomplete="off" placeholder="235.000" class="theme-input mt-1 w-full min-h-[44px] text-xs rounded-xl px-3.5 num-tabular" />
-        </div>
-        <label class="flex items-center gap-2.5 pt-1 text-xs text-slate-700 font-medium cursor-pointer min-h-[44px]">
-          <input id="m-schedule-check" type="checkbox" class="h-4 w-4 rounded" style="accent-color: var(--accent);" />
-          <span>Jadwalkan langsung ke tanggal aktif</span>
-        </label>
-        <div class="flex gap-2.5 pt-2">
-          <button type="button" data-action="close-modal" data-modal="master-modal" class="btn-touch flex-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
-          <button type="submit" class="btn-touch theme-btn-primary flex-1 rounded-xl text-xs font-bold">Simpan</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL 3: TARIK DATA KONSUMEN -->
-  <div id="pull-master-modal" class="app-modal fixed inset-0 z-50 items-end sm:items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-0 sm:p-4" data-modal-backdrop="pull-master-modal">
-    <div class="modal-sheet w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88vh] flex flex-col overflow-hidden">
-      <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <h3 class="text-sm font-extrabold text-slate-900">Tarik Data Konsumen</h3>
-          <p id="pull-modal-subtitle" class="text-xs text-slate-500 truncate mt-0.5"></p>
-        </div>
-        <button type="button" data-action="close-modal" data-modal="pull-master-modal" aria-label="Tutup" class="btn-touch w-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm shrink-0">✕</button>
-      </div>
-      <div class="p-3.5 border-b border-slate-100 space-y-2.5">
-        <input id="pull-master-search" type="text" placeholder="Cari nama, no kuitansi, faktur, barang, wilayah..." class="theme-input w-full min-h-[44px] text-xs rounded-xl px-3.5" />
-        <div class="flex items-center justify-between text-xs">
-          <button type="button" data-action="toggle-select-all-pull" class="theme-text-accent font-bold hover:underline py-1">Pilih Semua yg Belum Terjadwal</button>
-          <span id="pull-selected-count" class="font-semibold text-slate-500 num-tabular">0 dipilih</span>
-        </div>
-      </div>
-      <div id="pull-master-list" class="p-3.5 space-y-2 overflow-y-auto flex-1"></div>
-      <div class="p-3.5 border-t border-slate-100 bg-slate-50 flex gap-2.5">
-        <button type="button" data-action="close-modal" data-modal="pull-master-modal" class="btn-touch px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
-        <button type="button" data-action="commit-pull" class="btn-touch theme-btn-primary flex-1 rounded-xl text-xs font-bold">Masukkan ke Tanggal Aktif</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 4: KONFIRMASI KELUARKAN DARI JADWAL -->
-  <div id="remove-schedule-modal" class="app-modal fixed inset-0 z-50 items-end sm:items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-0 sm:p-4" data-modal-backdrop="remove-schedule-modal">
-    <div class="modal-sheet w-full max-w-sm bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
-      <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
-        <h3 class="text-sm font-extrabold text-slate-900">Keluarkan dari Jadwal?</h3>
-        <button type="button" data-action="close-modal" data-modal="remove-schedule-modal" aria-label="Tutup" class="btn-touch w-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm shrink-0">✕</button>
-      </div>
-      <div class="p-4 space-y-3">
-        <p id="remove-schedule-desc" class="text-xs text-slate-600 leading-relaxed"></p>
-        <div class="theme-subtle rounded-xl px-3.5 py-2.5 text-xs text-slate-700 leading-relaxed">
-          Data di <strong>Data Konsumen</strong> dan riwayat tanggal lain <strong>tidak dihapus</strong>.
-        </div>
-        <div class="flex gap-2.5 pt-1">
-          <button type="button" data-action="close-modal" data-modal="remove-schedule-modal" class="btn-touch flex-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
-          <button type="button" data-action="confirm-remove-schedule" class="btn-touch flex-1 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Ya, Keluarkan</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 5: FALLBACK EXPORT JSON -->
-  <div id="export-fallback-modal" class="app-modal fixed inset-0 z-50 items-end sm:items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-0 sm:p-4" data-modal-backdrop="export-fallback-modal">
-    <div class="modal-sheet w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88vh] flex flex-col overflow-hidden">
-      <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <h3 class="text-sm font-extrabold text-slate-900">Backup JSON (Salin / Bagikan)</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Unduhan otomatis mungkin diblokir browser. Salin teks JSON di bawah ini.</p>
-        </div>
-        <button type="button" data-action="close-modal" data-modal="export-fallback-modal" aria-label="Tutup" class="btn-touch w-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm shrink-0">✕</button>
-      </div>
-      <div class="p-4 space-y-2.5 overflow-y-auto flex-1">
-        <textarea id="export-json-textarea" rows="10" readonly class="theme-input w-full text-xs font-mono rounded-xl p-3 text-slate-800"></textarea>
-        <div id="export-copy-status" class="theme-text-accent text-xs font-semibold hidden"></div>
-      </div>
-      <div class="p-3.5 border-t border-slate-100 bg-slate-50 flex gap-2.5">
-        <button id="export-share-btn" type="button" data-action="share-json" class="btn-touch hidden px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold">Share</button>
-        <button type="button" data-action="copy-export-json" class="btn-touch theme-btn-primary flex-1 rounded-xl text-xs font-bold">Salin JSON</button>
-        <button type="button" data-action="close-modal" data-modal="export-fallback-modal" class="btn-touch px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Tutup</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 6: FILTER SHEET -->
-  <div id="filter-sheet-modal" class="app-modal fixed inset-0 z-50 items-end sm:items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-0 sm:p-4" data-modal-backdrop="filter-sheet-modal">
-    <div class="modal-sheet w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[86vh] flex flex-col overflow-hidden">
-      <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
-        <div>
-          <h3 class="text-sm font-extrabold text-slate-900">Filter Kunjungan</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Saring kuitansi tanpa perlu scroll balik ke atas.</p>
-        </div>
-        <button type="button" data-action="close-modal" data-modal="filter-sheet-modal" aria-label="Tutup" class="btn-touch w-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm shrink-0">✕</button>
-      </div>
-      <div class="p-4 space-y-3.5 overflow-y-auto flex-1">
-        <div class="space-y-1.5">
-          <label for="sheet-daily-search" class="text-xs font-bold text-slate-700">Pencarian</label>
-          <input id="sheet-daily-search" type="text" placeholder="No kuitansi, faktur, nama, barang, wilayah..." class="theme-input w-full min-h-[44px] px-3.5 text-xs sm:text-sm rounded-xl" />
-        </div>
-        <div class="space-y-1.5">
-          <label for="sheet-daily-wilayah" class="text-xs font-bold text-slate-700">Wilayah</label>
-          <select id="sheet-daily-wilayah" class="theme-input w-full min-h-[44px] text-xs font-medium rounded-xl px-3">
-            <option value="">Semua Wilayah</option>
-          </select>
-        </div>
-        <div class="space-y-1.5">
-          <div class="text-xs font-bold text-slate-700">Status Kunjungan</div>
-          <div id="sheet-status-grid" class="grid grid-cols-2 gap-2"></div>
-        </div>
-        <div id="sheet-jb-date-pills-wrap" class="hidden pt-2 border-t border-amber-200/80 space-y-1.5">
-          <div class="text-xs font-bold text-amber-900">Tanggal Janji Bayar (JB)</div>
-          <div id="sheet-jb-date-pills" class="flex flex-col gap-1.5"></div>
-        </div>
-      </div>
-      <div class="p-3.5 border-t border-slate-100 bg-slate-50 flex gap-2.5">
-        <button type="button" data-action="reset-filters" class="btn-touch px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold">Reset</button>
-        <button type="button" data-action="apply-filter-sheet" class="btn-touch theme-btn-primary flex-1 rounded-xl text-xs font-bold">Terapkan Filter</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 7: DETAIL KONSUMEN -->
-  <div id="detail-modal" class="app-modal fixed inset-0 z-50 items-end sm:items-center justify-center bg-slate-950/50 backdrop-blur-[2px] p-0 sm:p-4" data-modal-backdrop="detail-modal">
-    <div class="modal-sheet w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88vh] flex flex-col overflow-hidden">
-      <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <h3 class="text-sm font-extrabold text-slate-900">Detail Konsumen</h3>
-          <p id="detail-modal-subtitle" class="text-xs text-slate-500 truncate mt-0.5"></p>
-        </div>
-        <button type="button" data-action="close-modal" data-modal="detail-modal" aria-label="Tutup" class="btn-touch w-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm shrink-0">✕</button>
-      </div>
-      <div id="detail-modal-body" class="p-4 space-y-3 overflow-y-auto flex-1"></div>
-      <div id="detail-modal-footer" class="p-3.5 border-t border-slate-100 bg-slate-50 flex gap-2.5"></div>
-    </div>
-  </div>
-
-  <!-- TOAST + URUNGKAN (6 DETIK) -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[70] hidden rounded-2xl bg-slate-900/95 text-white text-xs font-semibold px-4 py-2.5 shadow-xl max-w-[92vw] flex items-center gap-3">
-    <span id="toast-text" class="truncate"></span>
-    <button id="toast-undo-btn" type="button" data-action="undo-remove-schedule" class="hidden shrink-0 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-3 py-1.5">Urungkan</button>
-  </div>
 
   <!-- FLOATING SCROLL TO TOP -->
   <button
@@ -666,474 +319,652 @@
     type="button"
     data-action="scroll-to-top"
     aria-label="Kembali ke atas"
-    class="btn-touch theme-btn-primary fixed bottom-5 right-4 z-40 rounded-full text-xs font-extrabold px-4 shadow-lg ring-2 ring-white"
+    class="btn-touch min-h-[36px] fixed bottom-4 right-3.5 z-40 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold px-3 shadow-lg ring-2 ring-white"
   >
-    <span aria-hidden="true">↑</span>
+    <span aria-hidden="true">&uarr;</span>
     <span>Ke Atas</span>
   </button>
+
+  <!-- TOAST / UNDO BAR -->
+  <div id="toast-container" class="fixed bottom-16 left-3 right-3 z-50 flex flex-col items-center gap-1.5 pointer-events-none"></div>
+
+  <!-- QUICK FILTER BOTTOM SHEET -->
+  <div id="filter-sheet-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/45 flex items-end justify-center p-2">
+    <div class="w-full max-w-lg bg-white rounded-2xl border border-slate-200 p-3.5 space-y-3 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-extrabold text-slate-900">Filter Cepat Kunjungan</h2>
+        <button type="button" data-action="close-filter-sheet" class="btn-touch min-h-[32px] px-2.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Tutup</button>
+      </div>
+      <div class="space-y-2">
+        <label class="block text-[11px] font-bold text-slate-600">Wilayah</label>
+        <select id="sheet-wilayah" class="w-full min-h-[38px] rounded-lg border border-slate-200 px-2.5 text-xs bg-white"></select>
+        <label class="block text-[11px] font-bold text-slate-600">Status</label>
+        <select id="sheet-status" class="w-full min-h-[38px] rounded-lg border border-slate-200 px-2.5 text-xs bg-white"></select>
+      </div>
+      <div class="flex items-center gap-2 pt-1">
+        <button type="button" data-action="reset-filters" class="btn-touch flex-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Reset</button>
+        <button type="button" data-action="apply-filter-sheet" class="btn-touch flex-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">Terapkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATUS MODAL (WITH KU FOCUS MODE) -->
+  <div id="status-modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-xl">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div id="status-modal-title" class="text-sm font-extrabold text-slate-900 truncate">Ubah Status</div>
+          <div id="status-modal-sub" class="text-[11px] text-slate-500 font-mono truncate num-tabular"></div>
+        </div>
+        <button type="button" data-action="close-status-modal" class="btn-touch min-h-[32px] px-2.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold shrink-0">Tutup</button>
+      </div>
+
+      <!-- 8-Status Grid (Compacts in KU Focus Mode) -->
+      <div id="modal-status-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
+
+      <!-- KU Focus Mode Panel -->
+      <div id="ku-focus-panel" class="hidden rounded-xl bg-indigo-50/70 border border-indigo-200 p-3 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-indigo-900">Mode Fokus KU — Pilih Hasil</span>
+          <button type="button" data-action="exit-ku-focus" class="text-[11px] font-bold text-indigo-600 hover:underline">Kembali ke 8 Status</button>
+        </div>
+        <div id="ku-outcome-chips" class="flex flex-wrap gap-1.5"></div>
+        <div id="ku-extra-fields" class="space-y-2 pt-1"></div>
+      </div>
+
+      <!-- Nominal Bayar (for BAYAR / KU->BAYAR) -->
+      <div id="bayar-amount-box" class="hidden space-y-1">
+        <label class="block text-[11px] font-bold text-slate-700">Nominal Pembayaran</label>
+        <input
+          id="status-nominal-input"
+          type="text"
+          inputmode="numeric"
+          class="w-full min-h-[38px] rounded-lg border border-slate-200 px-3 text-xs font-bold num-tabular"
+          placeholder="Rp 0"
+        />
+        <div id="status-nominal-preview" class="text-[10px] font-semibold text-indigo-700 num-tabular"></div>
+      </div>
+
+      <!-- Quick Note Chips -->
+      <div class="space-y-1">
+        <div class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Catatan Cepat</div>
+        <div class="flex flex-wrap gap-1">
+          <button type="button" data-action="quick-note" data-note="Janji bayar besok." class="px-2 py-1 rounded-full text-[10px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Janji bayar besok</button>
+          <button type="button" data-action="quick-note" data-note="Titip pesan ke keluarga." class="px-2 py-1 rounded-full text-[10px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Titip pesan</button>
+          <button type="button" data-action="quick-note" data-note="Rumah tutup saat kunjungan." class="px-2 py-1 rounded-full text-[10px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Rumah tutup</button>
+          <button type="button" data-action="quick-note" data-note="Konsumen minta reschedule." class="px-2 py-1 rounded-full text-[10px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700">Reschedule</button>
+        </div>
+      </div>
+
+      <textarea
+        id="status-note-input"
+        rows="2"
+        placeholder="Catatan kunjungan (opsional)..."
+        class="w-full rounded-lg border border-slate-200 p-2.5 text-xs focus:outline-none focus:border-indigo-500"
+      ></textarea>
+
+      <div class="flex items-center gap-2 pt-1">
+        <button type="button" data-action="reset-status-clean" class="btn-touch rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3">Reset Belum</button>
+        <button type="button" data-action="save-status" class="btn-touch flex-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Simpan Status</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONSUMER MODAL (ADD / EDIT) -->
+  <div id="consumer-modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h2 id="consumer-modal-title" class="text-sm font-extrabold text-slate-900">Tambah Konsumen</h2>
+        <button type="button" data-action="close-consumer-modal" class="btn-touch min-h-[32px] px-2.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Tutup</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div>
+          <label class="block text-[10px] font-bold text-slate-600 mb-0.5">No. Kuitansi (Opsional)</label>
+          <input id="c-kuitansi" type="text" placeholder="Kosongkan = AUTO-..." class="w-full min-h-[36px] rounded-lg border border-slate-200 px-2.5 text-xs font-mono" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-600 mb-0.5">No. Faktur</label>
+          <input id="c-faktur" type="text" placeholder="FSBGRT..." class="w-full min-h-[36px] rounded-lg border border-slate-200 px-2.5 text-xs font-mono" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Nama Konsumen *</label>
+          <input id="c-nama" type="text" placeholder="Nama lengkap konsumen" class="w-full min-h-[36px] rounded-lg border border-slate-200 px-2.5 text-xs" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Barang / Unit</label>
+          <input id="c-barang" type="text" placeholder="Contoh: LED TV 32 inch" class="w-full min-h-[36px] rounded-lg border border-slate-200 px-2.5 text-xs" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Tenor</label>
+          <input id="c-tenor" type="text" placeholder="Contoh: X12" class="w-full min-h-[36px] rounded-lg border border-slate-200 px-2.5 text-xs" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Angsuran Ke-</label>
+          <input id="c-angsuran" type="number" min="0" value="1" class="w-full min-h-[36px] rounded-lg border border-slate-200 px-2.5 text-xs num-tabular" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Wilayah</label>
+          <input id="c-wilayah" type="text" placeholder="Contoh: Bandung Timur" class="w-full min-h-[36px] rounded-lg border border-slate-200 px-2.5 text-xs" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Nominal Tagihan</label>
+          <input id="c-nominal" type="text" inputmode="numeric" placeholder="Rp 0" class="w-full min-h-[36px] rounded-lg border border-slate-200 px-2.5 text-xs font-bold num-tabular" />
+          <div id="c-nominal-preview" class="text-[10px] font-semibold text-indigo-700 mt-0.5 num-tabular"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 pt-1">
+        <button type="button" data-action="close-consumer-modal" class="btn-touch flex-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+        <button type="button" data-action="save-consumer" class="btn-touch flex-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Simpan Konsumen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPORT / IMPORT JSON MODAL -->
+  <div id="io-modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3">
+    <div class="w-full max-w-lg bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-extrabold text-slate-900">Export / Import JSON</h2>
+        <button type="button" data-action="close-io-modal" class="btn-touch min-h-[32px] px-2.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">Tutup</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" data-action="export-json" class="btn-touch flex-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Salin / Unduh JSON</button>
+        <button type="button" data-action="import-json" class="btn-touch flex-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">Import JSON</button>
+      </div>
+      <textarea
+        id="io-json-textarea"
+        rows="8"
+        placeholder="Tempel data JSON di sini untuk mengimpor..."
+        class="w-full rounded-lg border border-slate-200 p-2.5 text-[11px] font-mono focus:outline-none focus:border-indigo-500"
+      ></textarea>
+    </div>
+  </div>
 
   <script>
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'kolektor_columbus_slate_indigo_v1';
+      const STORAGE_KEYS = {
+        consumers: 'columbus_indigo_consumers_v1',
+        visits: 'columbus_indigo_visits_v1',
+        activeDate: 'columbus_indigo_active_date_v1',
+        activeTab: 'columbus_indigo_active_tab_v1'
+      };
+
       const STATUS_LIST = [
-        'BAYAR',
-        'JB',
-        'TAO',
-        'KU',
-        'BATAL',
-        'COMPLAIN',
-        'TARIK BARANG',
-        'BELUM DI KUNJUNGI'
-      ];
-      const KU_RESULT_OPTIONS = [
-        'BAYAR',
-        'JB',
-        'TAO',
-        'BATAL',
-        'COMPLAIN',
-        'TARIK BARANG'
+        { key: 'BAYAR', short: 'BAYAR', dot: 'bg-emerald-600' },
+        { key: 'JB', short: 'JB', dot: 'bg-amber-500' },
+        { key: 'TAO', short: 'TAO', dot: 'bg-purple-600' },
+        { key: 'KU', short: 'KU', dot: 'bg-teal-600' },
+        { key: 'BATAL', short: 'BATAL', dot: 'bg-rose-600' },
+        { key: 'COMPLAIN', short: 'COMPLAIN', dot: 'bg-fuchsia-600' },
+        { key: 'TARIK BARANG', short: 'TARIK BRG', dot: 'bg-red-600' },
+        { key: 'BELUM DI KUNJUNGI', short: 'BELUM', dot: 'bg-slate-400' }
       ];
 
-      let memoryStorage = null;
-      let state = { masters: [], visitsByDate: {} };
-      let activeDate = '2026-12-19';
-      let currentTab = 'harian';
-      let activeJbDateFilter = '';
-      let statusTargetKey = null;
-      let statusSelected = 'BELUM DI KUNJUNGI';
-      let kuFocusExpanded = false;
-      let kuOutcomeSelected = null;
-      let pullSelected = new Set();
-      let pendingRemoveSchedule = null;
-      let lastRemovedSchedule = null;
-      let lastExportPayload = null;
-      let statusModalWasBayar = false;
+      const KU_OUTCOMES = ['BAYAR', 'JB', 'BATAL', 'COMPLAIN', 'TARIK BARANG', 'BELUM DI KUNJUNGI'];
 
-      function addDaysISO(iso, delta) {
-        const d = new Date(iso + 'T00:00:00');
-        d.setDate(d.getDate() + delta);
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      }
+      const INITIAL_CONSUMERS = [
+        {
+          noKuitansi: 'KWTSFT26020528',
+          noFaktur: 'FSBGRT25002625',
+          nama: 'HARYANTI/UDIN',
+          barang: 'REFRIGERATOR SHARP SJ-N 162 D',
+          tenor: 'X15',
+          angsuranKe: 5,
+          wilayah: 'Cicaheum',
+          nominal: 235000
+        },
+        {
+          noKuitansi: 'KWTSFT26020555',
+          noFaktur: 'FSBGRT25002812',
+          nama: 'SITI ROHMAH',
+          barang: 'Springbed Guhdo 160x200',
+          tenor: 'X18',
+          angsuranKe: 2,
+          wilayah: 'Antapani',
+          nominal: 275000
+        },
+        {
+          noKuitansi: 'AUTO-26020599',
+          noFaktur: 'FSBGRT25002901',
+          nama: 'DITA',
+          barang: 'LED TV Polytron 32 Inch',
+          tenor: 'X12',
+          angsuranKe: 4,
+          wilayah: 'Ujungberung',
+          nominal: 185000
+        },
+        {
+          noKuitansi: 'KWTSFT26020610',
+          noFaktur: 'FSBGRT25003004',
+          nama: 'BUDI SANTOSO',
+          barang: 'Mesin Cuci LG 8 Kg',
+          tenor: 'X15',
+          angsuranKe: 7,
+          wilayah: 'Cicaheum',
+          nominal: 260000
+        },
+        {
+          noKuitansi: 'KWTSFT26020642',
+          noFaktur: 'FSBGRT25003119',
+          nama: 'NINA MARLINA',
+          barang: 'AC Daikin 1/2 PK',
+          tenor: 'X24',
+          angsuranKe: 3,
+          wilayah: 'Arcamanik',
+          nominal: 310000
+        }
+      ];
 
-      function nowTimeLabel() {
-        const d = new Date();
-        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-      }
-
-      function formatDateIndo(iso) {
-        if (!iso) return '-';
-        const d = new Date(iso + 'T00:00:00');
-        return isNaN(d.getTime()) ? iso : d.toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
-      }
-
-      function formatDateLongId(iso) {
-        if (!iso) return '-';
-        const d = new Date(iso + 'T00:00:00');
-        return isNaN(d.getTime()) ? iso : d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-      }
-
-      function formatDateCompactId(iso) {
-        if (!iso) return '';
-        const d = new Date(iso + 'T00:00:00');
-        return isNaN(d.getTime()) ? iso : d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
-      }
-
-      function buildSampleState() {
-        const baseDate = '2026-12-19';
-        const tomorrow = addDaysISO(baseDate, 1);
-        const threeDaysLater = addDaysISO(baseDate, 3);
-        return {
-          masters: [
-            {
-              noKuitansi: 'KWTSFT26020528',
-              noFaktur: 'FSBGRT25002625',
-              nama: 'HARYANTI/UDIN',
-              barang: 'REFRIGERATOR SHARP SJ-N 162 D',
-              tenor: 'X15',
-              angsuranKe: '5',
-              wilayah: 'Indihiang',
-              nominal: 235000
-            },
-            {
-              noKuitansi: 'KWTSFT26020555',
-              noFaktur: 'FSBGRT25002812',
-              nama: 'SITI ROHMAH',
-              barang: 'Springbed Guhdo 160x200',
-              tenor: 'X18',
-              angsuranKe: '2',
-              wilayah: 'Tawang',
-              nominal: 275000
-            },
-            {
-              noKuitansi: 'AUTO-SAMPLE-DITA',
-              noFaktur: '',
-              nama: 'DITA',
-              barang: 'Mesin Cuci Polytron 8KG',
-              tenor: 'X12',
-              angsuranKe: '3',
-              wilayah: 'Cipedes',
-              nominal: 185000
-            },
-            {
-              noKuitansi: 'AUTO-SAMPLE-TATI',
-              noFaktur: '',
-              nama: 'TATI',
-              barang: 'TV LED Samsung 32 Inch',
-              tenor: 'X15',
-              angsuranKe: '7',
-              wilayah: 'Cihideung',
-              nominal: 215000
-            },
-            {
-              noKuitansi: 'AUTO-SAMPLE-UDIN',
-              noFaktur: '',
-              nama: 'UDIN',
-              barang: 'Dispenser Galon Bawah Sanken',
-              tenor: 'X12',
-              angsuranKe: '4',
-              wilayah: 'Mangkubumi',
-              nominal: 165000
-            }
-          ],
-          visitsByDate: {
-            [baseDate]: [
-              {
-                noKuitansi: 'KWTSFT26020528',
-                initialStatus: 'TAO',
-                status: 'KU',
-                kuOutcome: 'JB',
-                jbDate: tomorrow,
-                nominalBayar: 0,
-                catatan: 'Sudah di-KU dari TAO, janji bayar besok.',
-                wasTao: true,
-                taoFollowedUp: true,
-                logs: [
-                  { time: '09:10', status: 'TAO', catatan: 'Kunjungan awal kosong.' },
-                  { time: '14:20', status: 'KU → JB', catatan: `Janji Bayar: ${formatDateLongId(tomorrow)}` }
-                ]
-              },
-              {
-                noKuitansi: 'KWTSFT26020555',
-                initialStatus: 'JB',
-                status: 'JB',
-                kuOutcome: null,
-                jbDate: threeDaysLater,
-                nominalBayar: 0,
-                catatan: 'Titip pesan ke suami.',
-                wasTao: false,
-                taoFollowedUp: false,
-                logs: [{ time: '11:05', status: 'JB', catatan: 'Titip pesan ke suami.' }]
-              },
-              {
-                noKuitansi: 'AUTO-SAMPLE-DITA',
-                initialStatus: 'BAYAR',
-                status: 'BAYAR',
-                kuOutcome: null,
-                jbDate: '',
-                nominalBayar: 185000,
-                catatan: 'Bayar lunas angsuran bulan ini.',
-                wasTao: false,
-                taoFollowedUp: false,
-                logs: [{ time: '10:05', status: 'BAYAR', catatan: 'Angsuran Ke-3 dibayar' }]
-              },
-              {
-                noKuitansi: 'AUTO-SAMPLE-TATI',
-                initialStatus: 'TAO',
-                status: 'TAO',
-                kuOutcome: null,
-                jbDate: '',
-                nominalBayar: 0,
-                catatan: 'Rumah kosong saat kunjungan pertama.',
-                wasTao: true,
-                taoFollowedUp: false,
-                logs: [{ time: '08:50', status: 'TAO', catatan: 'Rumah kosong.' }]
-              },
-              {
-                noKuitansi: 'AUTO-SAMPLE-UDIN',
-                initialStatus: 'BELUM DI KUNJUNGI',
-                status: 'BELUM DI KUNJUNGI',
-                kuOutcome: null,
-                jbDate: '',
-                nominalBayar: 0,
-                catatan: '',
-                wasTao: false,
-                taoFollowedUp: false,
-                logs: []
-              }
-            ]
-          }
-        };
-      }
-
-      function normalizeVisitRecord(v) {
-        const status = STATUS_LIST.includes(v.status) ? v.status : 'BELUM DI KUNJUNGI';
-        const initialStatus = STATUS_LIST.includes(v.initialStatus) ? v.initialStatus : status;
-        const rawKuOutcome = v.kuOutcome || v.kuResult || null;
-        const kuOutcome = KU_RESULT_OPTIONS.includes(rawKuOutcome) ? rawKuOutcome : null;
-        const logs = Array.isArray(v.logs) ? v.logs : [];
-        const wasTao = status === 'BELUM DI KUNJUNGI'
-          ? false
-          : Boolean(v.wasTao || status === 'TAO' || initialStatus === 'TAO' || logs.some(l => l && l.status === 'TAO'));
-        const taoFollowedUp = (status === 'TAO' || status === 'BELUM DI KUNJUNGI')
-          ? false
-          : Boolean(v.taoFollowedUp && wasTao);
-        return {
-          noKuitansi: String(v.noKuitansi || '').trim().toUpperCase(),
-          initialStatus,
-          status,
-          kuOutcome: status === 'BELUM DI KUNJUNGI' ? null : kuOutcome,
-          jbDate: status === 'BELUM DI KUNJUNGI' ? '' : String(v.jbDate || ''),
-          nominalBayar: status === 'BELUM DI KUNJUNGI' ? 0 : (Number(v.nominalBayar) || 0),
-          catatan: String(v.catatan || ''),
-          wasTao,
-          taoFollowedUp,
-          logs
-        };
-      }
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.masters) && parsed.visitsByDate && typeof parsed.visitsByDate === 'object') {
-              const cleanVisits = {};
-              Object.keys(parsed.visitsByDate).forEach(d => {
-                cleanVisits[d] = Array.isArray(parsed.visitsByDate[d]) ? parsed.visitsByDate[d].map(normalizeVisitRecord) : [];
-              });
-              state = { masters: parsed.masters, visitsByDate: cleanVisits };
-              return;
-            }
-          }
-        } catch (e) {
-          if (memoryStorage) {
-            state = memoryStorage;
-            return;
+      const INITIAL_VISITS = {
+        '2026-12-19': {
+          'KWTSFT26020528': {
+            status: 'KU',
+            wasTao: true,
+            taoFollowedUp: true,
+            kuOutcome: 'JB',
+            jbDate: '2026-12-20',
+            nominalBayar: 0,
+            catatan: 'Sudah di-KU dari TAO, janji bayar besok.'
+          },
+          'KWTSFT26020555': {
+            status: 'JB',
+            wasTao: false,
+            taoFollowedUp: false,
+            kuOutcome: '',
+            jbDate: '2026-12-20',
+            nominalBayar: 0,
+            catatan: 'Titip pesan ke suami.'
+          },
+          'AUTO-26020599': {
+            status: 'BAYAR',
+            wasTao: false,
+            taoFollowedUp: false,
+            kuOutcome: '',
+            jbDate: '',
+            nominalBayar: 185000,
+            catatan: 'Bayar lunas angsuran ke-4.'
+          },
+          'KWTSFT26020610': {
+            status: 'TAO',
+            wasTao: true,
+            taoFollowedUp: false,
+            kuOutcome: '',
+            jbDate: '',
+            nominalBayar: 0,
+            catatan: 'Belum sempat di-KU.'
+          },
+          'KWTSFT26020642': {
+            status: 'BELUM DI KUNJUNGI',
+            wasTao: false,
+            taoFollowedUp: false,
+            kuOutcome: '',
+            jbDate: '',
+            nominalBayar: 0,
+            catatan: ''
           }
         }
-        state = buildSampleState();
-        saveState();
+      };
+
+      // Safe storage with in-memory fallback
+      const memoryStorage = new Map();
+      function readStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (err) {
+          return memoryStorage.has(key) ? memoryStorage.get(key) : null;
+        }
+      }
+      function writeStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (err) {
+          memoryStorage.set(key, value);
+        }
       }
 
-      function saveState() {
-        memoryStorage = state;
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          // Fallback to memory storage when localStorage is blocked
-        }
+      function parseDigits(val) {
+        const cleaned = String(val || '').replace(/[^\d]/g, '');
+        return cleaned ? parseInt(cleaned, 10) : 0;
+      }
+
+      // Dot-separated Indonesian Rupiah formatter everywhere
+      function formatRupiah(amount) {
+        const num = Math.max(0, Math.round(Number(amount) || 0));
+        return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
       }
 
       function esc(str) {
-        return String(str || '').replace(/[&<>"']/g, c => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
-        }[c]));
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
-      function parseRupiahInput(raw) {
-        if (typeof raw === 'number') {
-          return Number.isFinite(raw) ? Math.max(0, Math.round(raw)) : 0;
-        }
-        const cleaned = String(raw || '').replace(/[^\d]/g, '');
-        if (!cleaned) return 0;
-        const parsed = parseInt(cleaned, 10);
-        return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
+      function formatDateLongId(iso) {
+        if (!iso) return '';
+        const parts = iso.split('-').map(Number);
+        if (parts.length !== 3) return iso;
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        return new Intl.DateTimeFormat('id-ID', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        }).format(d);
       }
 
-      function formatDotsId(num) {
-        const safe = parseRupiahInput(num);
+      function formatDateShortId(iso) {
+        if (!iso) return '';
+        const parts = iso.split('-').map(Number);
+        if (parts.length !== 3) return iso;
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        return new Intl.DateTimeFormat('id-ID', {
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short'
+        }).format(d);
+      }
+
+      function shiftIsoDate(iso, delta) {
+        const parts = (iso || '2026-12-19').split('-').map(Number);
+        const d = new Date(parts[0], parts[1] - 1, parts[2] + delta);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function loadInitialState() {
+        let consumers = INITIAL_CONSUMERS;
+        let visits = INITIAL_VISITS;
+        let activeDate = '2026-12-19';
+        let activeTab = 'harian';
+
         try {
-          return new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(safe);
-        } catch (e) {
-          return String(safe).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+          const rawC = readStorage(STORAGE_KEYS.consumers);
+          if (rawC) {
+            const parsed = JSON.parse(rawC);
+            if (Array.isArray(parsed) && parsed.length) consumers = parsed;
+          }
+          const rawV = readStorage(STORAGE_KEYS.visits);
+          if (rawV) {
+            const parsed = JSON.parse(rawV);
+            if (parsed && typeof parsed === 'object') visits = parsed;
+          }
+          const rawD = readStorage(STORAGE_KEYS.activeDate);
+          if (rawD && /^\d{4}-\d{2}-\d{2}$/.test(rawD)) activeDate = rawD;
+          const rawT = readStorage(STORAGE_KEYS.activeTab);
+          if (rawT === 'harian' || rawT === 'master') activeTab = rawT;
+        } catch (err) {
+          // Fallback to defaults
         }
+
+        return { consumers, visits, activeDate, activeTab };
       }
 
-      function formatRupiah(n) {
-        return 'Rp ' + formatDotsId(n);
+      const loaded = loadInitialState();
+      const state = {
+        consumers: loaded.consumers,
+        visits: loaded.visits,
+        activeDate: loaded.activeDate,
+        activeTab: loaded.activeTab,
+        search: '',
+        wilayah: '',
+        statusFilter: '',
+        taoPendingOnly: false,
+        jbDateFilter: '',
+        masterSearch: '',
+        editingConsumerKey: null,
+        modalKey: null,
+        draftStatus: 'BELUM DI KUNJUNGI',
+        kuFocusMode: false,
+        kuOutcome: '',
+        jbDate: '',
+        undoTimer: null,
+        pendingUndo: null
+      };
+
+      function persistState() {
+        writeStorage(STORAGE_KEYS.consumers, JSON.stringify(state.consumers));
+        writeStorage(STORAGE_KEYS.visits, JSON.stringify(state.visits));
+        writeStorage(STORAGE_KEYS.activeDate, state.activeDate);
+        writeStorage(STORAGE_KEYS.activeTab, state.activeTab);
       }
 
-      function formatRp(n) {
-        return formatRupiah(n);
-      }
-
-      function syncRupiahInputUI(inputId, previewId, explicitValue) {
-        const input = document.getElementById(inputId);
-        const preview = document.getElementById(previewId);
-        const amount = explicitValue !== undefined
-          ? parseRupiahInput(explicitValue)
-          : parseRupiahInput(input ? input.value : 0);
-        if (input) {
-          const formatted = amount > 0 || (explicitValue !== undefined && explicitValue !== '')
-            ? formatDotsId(amount)
-            : '';
-          if (input.value !== formatted) input.value = formatted;
+      function ensureDateVisits(dateStr) {
+        if (!state.visits[dateStr]) {
+          state.visits[dateStr] = {};
+          state.consumers.forEach((c) => {
+            state.visits[dateStr][c.noKuitansi] = {
+              status: 'BELUM DI KUNJUNGI',
+              wasTao: false,
+              taoFollowedUp: false,
+              kuOutcome: '',
+              jbDate: '',
+              nominalBayar: 0,
+              catatan: ''
+            };
+          });
         }
-        if (preview) preview.textContent = formatRupiah(amount);
-        return amount;
+        return state.visits[dateStr];
       }
 
-      function showToast(msg, undoPayload = null) {
-        const el = document.getElementById('toast');
-        const textEl = document.getElementById('toast-text');
-        const undoBtn = document.getElementById('toast-undo-btn');
-
-        textEl.textContent = msg;
-        lastRemovedSchedule = undoPayload;
-
-        if (undoPayload) undoBtn.classList.remove('hidden');
-        else undoBtn.classList.add('hidden');
-
-        el.classList.remove('hidden');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => {
-          el.classList.add('hidden');
-          undoBtn.classList.add('hidden');
-          lastRemovedSchedule = null;
-        }, undoPayload ? 6000 : 2500);
-      }
-
-      function openModal(id) {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('is-open');
-      }
-
-      function closeModal(id) {
-        const el = document.getElementById(id);
-        if (el) el.classList.remove('is-open');
-      }
-
-      function getMaster(noKuitansi) {
-        return state.masters.find(m => m.noKuitansi === noKuitansi) || null;
-      }
-
-      function isAutoKuitansi(key) {
-        return String(key || '').startsWith('AUTO-');
-      }
-
-      function displayKuitansiLabel(key) {
-        return isAutoKuitansi(key) ? 'Tanpa No. Kuitansi' : String(key || '-');
-      }
-
-      function generateAutoKuitansi() {
-        let candidate = '';
-        let suffix = 0;
-        do {
-          candidate = `AUTO-${Date.now().toString(36).toUpperCase()}${suffix ? '-' + suffix : ''}`;
-          suffix++;
-        } while (getMaster(candidate));
-        return candidate;
-      }
-
-      function getVisits(date = activeDate) {
-        if (!Array.isArray(state.visitsByDate[date])) state.visitsByDate[date] = [];
-        return state.visitsByDate[date];
-      }
-
-      function isVisitPaid(v) {
-        return v.status === 'BAYAR' || (v.status === 'KU' && v.kuOutcome === 'BAYAR');
-      }
-
-      function isVisitJB(v) {
-        return v.status === 'JB' || (v.status === 'KU' && v.kuOutcome === 'JB');
-      }
-
-      function getPaid(v, m) {
-        if (!isVisitPaid(v)) return 0;
-        return Number(v.nominalBayar) > 0 ? Number(v.nominalBayar) : (m ? Number(m.nominal) || 0 : 0);
-      }
-
-      function formatAngsuranKe(val) {
-        const clean = String(val || '').trim();
-        if (!clean) return '';
-        return /^ke[-\s]*/i.test(clean) ? clean.replace(/^ke[-\s]*/i, 'Ke-') : `Ke-${clean}`;
-      }
-
-      function parseAngsuranNumber(val) {
-        const match = String(val || '').match(/\d+/);
-        return match ? parseInt(match[0], 10) : 0;
-      }
-
-      function adjustAngsuranKe(master, delta) {
-        if (!master) return { prev: '', next: '', changed: false };
-        const prev = String(master.angsuranKe || '').trim();
-        const prevNum = parseAngsuranNumber(prev);
-        const minFloor = prevNum > 0 ? 1 : 0;
-        const nextNum = Math.max(minFloor, prevNum + delta);
-        if (nextNum === prevNum && prev !== '') return { prev, next: prev, changed: false };
-        const next = String(nextNum);
-        master.angsuranKe = next;
-        return { prev, next, changed: true };
-      }
-
-      function formatTenorLabel(val) {
-        const clean = String(val || '').trim();
-        if (!clean) return '';
-        return /^tenor\b/i.test(clean) ? clean : `Tenor ${clean}`;
-      }
-
-      function formatInstallmentMetaLine(m) {
-        const parts = [];
-        const angsuran = formatAngsuranKe(m.angsuranKe);
-        const tenor = formatTenorLabel(m.tenor);
-        if (angsuran) parts.push(`Angsuran ${angsuran}`);
-        if (tenor) parts.push(tenor);
-        return parts.join(' • ');
-      }
-
-      function isTaoNeedKU(v) {
-        return v.status === 'TAO' && !v.taoFollowedUp;
-      }
-
-      function hasTaoDone(v) {
-        return v.status !== 'TAO' && v.status !== 'BELUM DI KUNJUNGI' && Boolean(v.wasTao && v.taoFollowedUp);
-      }
-
-      function formatKuOutcomeSummary(v) {
-        const effectiveResult = v.status === 'KU' && v.kuOutcome ? v.kuOutcome : v.status;
-        if (effectiveResult === 'JB' && v.jbDate) {
-          return `JB (${formatDateCompactId(v.jbDate)})`;
+      function getVisit(dateStr, key) {
+        const dayMap = ensureDateVisits(dateStr);
+        if (!dayMap[key]) {
+          dayMap[key] = {
+            status: 'BELUM DI KUNJUNGI',
+            wasTao: false,
+            taoFollowedUp: false,
+            kuOutcome: '',
+            jbDate: '',
+            nominalBayar: 0,
+            catatan: ''
+          };
         }
-        return effectiveResult;
+        return dayMap[key];
       }
 
-      function getHistory(noKuitansi) {
-        return Object.keys(state.visitsByDate)
-          .sort((a, b) => b.localeCompare(a))
-          .map(d => {
-            const v = (state.visitsByDate[d] || []).find(x => x.noKuitansi === noKuitansi);
-            return v ? { date: d, ...v } : null;
-          })
-          .filter(Boolean);
+      function isTaoFollowedUp(v) {
+        return Boolean(v && v.wasTao && v.taoFollowedUp);
       }
 
-      function addToActiveDate(noKuitansi) {
-        const visits = getVisits(activeDate);
-        if (visits.some(v => v.noKuitansi === noKuitansi)) return false;
-        visits.unshift({
-          noKuitansi,
-          initialStatus: 'BELUM DI KUNJUNGI',
-          status: 'BELUM DI KUNJUNGI',
-          kuOutcome: null,
-          jbDate: '',
-          nominalBayar: 0,
-          catatan: '',
-          wasTao: false,
-          taoFollowedUp: false,
-          logs: []
+      function isTaoPending(v) {
+        return Boolean(v && (v.status === 'TAO' || (v.wasTao && !v.taoFollowedUp)));
+      }
+
+      function getPaidAmount(v, consumer) {
+        if (!v) return 0;
+        const isPaid = v.status === 'BAYAR' || (v.status === 'KU' && v.kuOutcome === 'BAYAR');
+        if (!isPaid) return 0;
+        const amt = Number(v.nominalBayar) || 0;
+        return amt > 0 ? amt : Number(consumer.nominal) || 0;
+      }
+
+      function showToast(message, undoLabel, onUndo) {
+        const container = document.getElementById('toast-container');
+        container.innerHTML = '';
+        if (state.undoTimer) {
+          clearTimeout(state.undoTimer);
+          state.undoTimer = null;
+        }
+
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto w-full max-w-md rounded-xl bg-slate-900 text-white px-3.5 py-2.5 shadow-xl flex items-center justify-between gap-2 text-xs font-semibold';
+        toast.innerHTML = `<span class="truncate">${esc(message)}</span>`;
+
+        if (undoLabel && typeof onUndo === 'function') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-2.5 py-1 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-[11px] font-extrabold shrink-0';
+          btn.textContent = undoLabel;
+          btn.addEventListener('click', () => {
+            if (state.undoTimer) clearTimeout(state.undoTimer);
+            state.undoTimer = null;
+            toast.remove();
+            onUndo();
+          });
+          toast.appendChild(btn);
+        }
+
+        container.appendChild(toast);
+        state.undoTimer = setTimeout(() => {
+          toast.remove();
+          state.undoTimer = null;
+          state.pendingUndo = null;
+        }, 6000);
+      }
+
+      function renderSummary() {
+        const dayMap = ensureDateVisits(state.activeDate);
+        const keys = Object.keys(dayMap);
+
+        const counts = {
+          'BAYAR': 0,
+          'JB': 0,
+          'TAO': 0,
+          'KU': 0,
+          'BATAL': 0,
+          'COMPLAIN': 0,
+          'TARIK BARANG': 0,
+          'BELUM DI KUNJUNGI': 0
+        };
+
+        let totalNominal = 0;
+        let taoPending = 0;
+
+        keys.forEach((k) => {
+          const v = dayMap[k];
+          const consumer = state.consumers.find((c) => c.noKuitansi === k);
+          if (!v || !consumer) return;
+
+          if (counts[v.status] !== undefined) counts[v.status] += 1;
+          // Preserve TAO grid count even after KU follow-up
+          if (v.wasTao && v.status !== 'TAO') counts['TAO'] += 1;
+          if (isTaoPending(v)) taoPending += 1;
+          totalNominal += getPaidAmount(v, consumer);
         });
-        return true;
+
+        document.getElementById('active-date-label').textContent = formatDateLongId(state.activeDate);
+        document.getElementById('active-date-input').value = state.activeDate;
+        document.getElementById('stat-nominal').textContent = formatRupiah(totalNominal);
+        document.getElementById('stat-total').textContent = String(keys.length);
+        document.getElementById('stat-tao-pending').textContent = String(taoPending);
+        document.getElementById('master-count-tab').textContent = String(state.consumers.length);
+
+        const grid = document.getElementById('status-grid');
+        grid.innerHTML = STATUS_LIST.map((st) => {
+          const active = state.statusFilter === st.key && !state.taoPendingOnly;
+          return `
+            <button
+              type="button"
+              data-action="filter-status"
+              data-status="${esc(st.key)}"
+              class="rounded-lg px-2 py-1.5 text-left border transition-colors ${
+                active
+                  ? 'bg-indigo-600 text-white border-indigo-700'
+                  : 'bg-white hover:bg-indigo-50/40 text-slate-900 border-slate-200'
+              }"
+            >
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-sm font-extrabold leading-none num-tabular">${counts[st.key]}</span>
+                <span class="w-1.5 h-1.5 rounded-full ${active ? 'bg-white' : st.dot}"></span>
+              </div>
+              <div class="text-[9px] font-bold tracking-tight mt-1 truncate ${active ? 'text-indigo-100' : 'text-slate-500'}">${esc(st.short)}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderFilterControls() {
+        const wilayahSet = new Set(state.consumers.map((c) => c.wilayah).filter(Boolean));
+        const wilayahOptions = ['<option value="">Semua Wilayah</option>'].concat(
+          Array.from(wilayahSet).sort().map((w) => `<option value="${esc(w)}">${esc(w)}</option>`)
+        ).join('');
+
+        const statusOptions = ['<option value="">Semua Status</option>'].concat(
+          STATUS_LIST.map((s) => `<option value="${esc(s.key)}">${esc(s.key)}</option>`)
+        ).join('');
+
+        ['daily-wilayah', 'sheet-wilayah'].forEach((id) => {
+          const el = document.getElementById(id);
+          el.innerHTML = wilayahOptions;
+          el.value = state.wilayah;
+        });
+
+        ['daily-status', 'sheet-status'].forEach((id) => {
+          const el = document.getElementById(id);
+          el.innerHTML = statusOptions;
+          el.value = state.statusFilter;
+        });
+
+        // JB Date Pills
+        const dayMap = ensureDateVisits(state.activeDate);
+        const jbDates = Array.from(
+          new Set(
+            Object.values(dayMap)
+              .map((v) => (v && v.status === 'JB' ? v.jbDate : ''))
+              .filter(Boolean)
+          )
+        ).sort();
+
+        const pillsEl = document.getElementById('jb-date-pills');
+        if (jbDates.length > 0 || state.statusFilter === 'JB') {
+          pillsEl.classList.remove('hidden');
+          const allActive = state.jbDateFilter === '';
+          pillsEl.innerHTML = [
+            `<button type="button" data-action="set-jb-date" data-date="" class="px-2.5 py-1 rounded-full text-[10px] font-bold border shrink-0 ${allActive ? 'bg-indigo-600 text-white border-indigo-700' : 'bg-white text-slate-700 border-slate-200'}">Semua JB</button>`
+          ].concat(
+            jbDates.map((d) => {
+              const active = state.jbDateFilter === d;
+              return `<button type="button" data-action="set-jb-date" data-date="${esc(d)}" class="px-2.5 py-1 rounded-full text-[10px] font-bold border shrink-0 num-tabular ${active ? 'bg-amber-500 text-white border-amber-600' : 'bg-amber-50 text-amber-800 border-amber-200'}">JB: ${esc(formatDateShortId(d))}</button>`;
+            })
+          ).join('');
+        } else {
+          pillsEl.classList.add('hidden');
+          pillsEl.innerHTML = '';
+        }
+
+        const activeFiltersCount =
+          (state.search.trim() ? 1 : 0) +
+          (state.wilayah ? 1 : 0) +
+          (state.statusFilter ? 1 : 0) +
+          (state.taoPendingOnly ? 1 : 0) +
+          (state.jbDateFilter ? 1 : 0);
+
+        const resetBtn = document.getElementById('reset-filter-btn');
+        const stickyReset = document.getElementById('sticky-reset-filter-btn');
+        const badge = document.getElementById('sticky-filter-badge');
+        const summary = document.getElementById('sticky-filter-summary');
+
+        if (activeFiltersCount > 0) {
+          resetBtn.classList.remove('hidden');
+          stickyReset.classList.remove('hidden');
+          badge.classList.remove('hidden');
+          badge.textContent = String(activeFiltersCount);
+        } else {
+          resetBtn.classList.add('hidden');
+          stickyReset.classList.add('hidden');
+          badge.classList.add('hidden');
+        }
+
+        const parts = [];
+        if (state.taoPendingOnly) parts.push('TAO Belum KU');
+        if (state.statusFilter) parts.push(state.statusFilter);
+        if (state.wilayah) parts.push(state.wilayah);
+        if (state.jbDateFilter) parts.push(formatDateShortId(state.jbDateFilter));
+        summary.textContent = parts.length ? parts.join(' • ') : 'Semua';
       }
 
       function statusBadge(v) {
-        const status = v.status;
-        if (hasTaoDone(v)) {
+        if (isTaoFollowedUp(v)) {
           return `
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-300 num-tabular">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-300 num-tabular">
               <span>TAO + KU</span>
-              <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <svg class="w-3 h-3 text-emerald-600 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
               </svg>
             </span>
@@ -1149,384 +980,152 @@
           'TARIK BARANG': 'bg-red-600 text-white border-red-700',
           'BELUM DI KUNJUNGI': 'bg-slate-100 text-slate-600 border-slate-200'
         };
-        return `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold border num-tabular ${map[status] || map['BELUM DI KUNJUNGI']}">${esc(status)}</span>`;
+        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border num-tabular ${map[v.status] || map['BELUM DI KUNJUNGI']}">${esc(v.status)}</span>`;
       }
 
-      function kuChipClasses(opt, isSelected) {
-        const palette = {
-          'BAYAR': isSelected ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100',
-          'JB': isSelected ? 'bg-amber-500 text-slate-950 border-amber-600' : 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100',
-          'TAO': isSelected ? 'bg-purple-600 text-white border-purple-700' : 'bg-purple-50 text-purple-900 border-purple-200 hover:bg-purple-100',
-          'BATAL': isSelected ? 'bg-rose-600 text-white border-rose-700' : 'bg-rose-50 text-rose-900 border-rose-200 hover:bg-rose-100',
-          'COMPLAIN': isSelected ? 'bg-fuchsia-600 text-white border-fuchsia-700' : 'bg-fuchsia-50 text-fuchsia-900 border-fuchsia-200 hover:bg-fuchsia-100',
-          'TARIK BARANG': isSelected ? 'bg-red-600 text-white border-red-700' : 'bg-red-50 text-red-900 border-red-200 hover:bg-red-100'
-        };
-        return palette[opt] || (isSelected ? 'theme-btn-primary border-transparent' : 'bg-white text-slate-800 border-slate-200');
-      }
-
-      function getJbDateStats() {
-        const visits = getVisits(activeDate).filter(v => isVisitJB(v));
-        const map = new Map();
-        visits.forEach(v => {
-          const key = v.jbDate || '__TANPA_TANGGAL__';
-          map.set(key, (map.get(key) || 0) + 1);
-        });
-        const dated = Array.from(map.entries())
-          .filter(([k]) => k !== '__TANPA_TANGGAL__')
-          .sort((a, b) => a[0].localeCompare(b[0]));
-        if (map.has('__TANPA_TANGGAL__')) {
-          dated.push(['__TANPA_TANGGAL__', map.get('__TANPA_TANGGAL__')]);
-        }
-        return { total: visits.length, dates: dated };
-      }
-
-      function renderJbDatePills(containerId, selectedDate) {
-        const wrap = document.getElementById(containerId);
-        if (!wrap) return;
-        const stats = getJbDateStats();
-
-        const allActive = selectedDate === '';
-        const allPill = `
-          <button type="button" data-action="pick-jb-date" data-jb-date=""
-            class="btn-touch w-full rounded-full border px-3.5 text-xs font-bold justify-between ${allActive ? 'bg-amber-400 text-slate-950 border-amber-500' : 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100'}">
-            <span>Semua Tanggal Janji Bayar</span>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/90 text-amber-950 num-tabular">${stats.total}</span>
-          </button>
-        `;
-
-        const datePills = stats.dates.map(([iso, count]) => {
-          const isSelected = selectedDate === iso;
-          const label = iso === '__TANPA_TANGGAL__' ? 'Belum Ditentukan' : formatDateLongId(iso);
+      function buildOutcomeStrip(v) {
+        if (isTaoFollowedUp(v)) {
+          const outcomeLabel = v.kuOutcome || v.status || 'KU';
+          const jbSuffix = v.jbDate ? ` (${formatDateShortId(v.jbDate)})` : '';
           return `
-            <button type="button" data-action="pick-jb-date" data-jb-date="${esc(iso)}"
-              class="btn-touch w-full rounded-full border px-3.5 text-xs font-bold justify-between ${isSelected ? 'bg-amber-400 text-slate-950 border-amber-500' : 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100'}">
-              <span class="truncate">${esc(label)}</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/90 text-amber-950 num-tabular shrink-0">${count}</span>
-            </button>
+            <div class="outcome-strip is-done">
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-900">
+                <span>&#10003;</span>
+                <span>Sudah di KU</span>
+              </span>
+              <span class="text-[10px] font-bold text-emerald-800 truncate num-tabular">&bull; ${esc(outcomeLabel)}${esc(jbSuffix)}</span>
+            </div>
           `;
-        }).join('');
-
-        wrap.innerHTML = allPill + datePills;
-      }
-
-      function syncJbFilterVisibility() {
-        const st = document.getElementById('daily-status').value;
-        const isJb = st === 'JB';
-        if (!isJb) activeJbDateFilter = '';
-
-        const mainWrap = document.getElementById('jb-date-pills-wrap');
-        const sheetWrap = document.getElementById('sheet-jb-date-pills-wrap');
-        if (mainWrap) mainWrap.classList.toggle('hidden', !isJb);
-        if (sheetWrap) sheetWrap.classList.toggle('hidden', !isJb);
-
-        if (isJb) {
-          renderJbDatePills('jb-date-pills', activeJbDateFilter);
-          renderJbDatePills('sheet-jb-date-pills', activeJbDateFilter);
         }
-      }
-
-      function renderHeaderStats() {
-        const visits = getVisits(activeDate);
-        const activeFilter = document.getElementById('daily-status').value;
-        const counts = {};
-        STATUS_LIST.forEach(s => { counts[s] = 0; });
-        let taoBelumKuCount = 0;
-        let uangMasuk = 0;
-
-        visits.forEach(v => {
-          const s = STATUS_LIST.includes(v.status) ? v.status : 'BELUM DI KUNJUNGI';
-          counts[s]++;
-          // Preserve total TAO count in 8-status grid even after KU follow-up
-          if (s !== 'TAO' && v.wasTao === true) counts['TAO']++;
-          if (isTaoNeedKU(v)) taoBelumKuCount++;
-          if (isVisitPaid(v)) uangMasuk += getPaid(v, getMaster(v.noKuitansi));
-        });
-
-        document.getElementById('stat-total').textContent = visits.length;
-        document.getElementById('stat-nominal').textContent = formatRp(uangMasuk);
-
-        const shortLabels = { 'TARIK BARANG': 'TARIK BRG', 'BELUM DI KUNJUNGI': 'BELUM' };
-        const dotColors = {
-          'BAYAR': 'bg-emerald-500',
-          'JB': 'bg-amber-500',
-          'TAO': 'bg-purple-500',
-          'KU': 'bg-teal-500',
-          'BATAL': 'bg-rose-500',
-          'COMPLAIN': 'bg-fuchsia-500',
-          'TARIK BARANG': 'bg-red-600',
-          'BELUM DI KUNJUNGI': 'bg-slate-400'
-        };
-        document.getElementById('header-status-grid').innerHTML = STATUS_LIST.map(s => {
-          const isActive = activeFilter === s;
-          const count = counts[s];
+        if (isTaoPending(v)) {
           return `
-            <button type="button" data-action="quick-filter-status" data-status="${esc(s)}"
-              class="status-tile min-h-[48px] rounded-xl px-1.5 py-1.5 flex flex-col items-center justify-center ${isActive ? 'is-active' : ''}">
-              <div class="text-sm font-extrabold leading-none num-tabular ${count > 0 ? 'text-slate-900' : 'text-slate-400'}">${count}</div>
-              <div class="inline-flex items-center gap-1 mt-1 max-w-full">
-                <span class="h-1.5 w-1.5 rounded-full shrink-0 ${dotColors[s] || 'bg-slate-400'}"></span>
-                <span class="text-[9px] text-slate-600 font-bold truncate">${esc(shortLabels[s] || s)}</span>
-              </div>
-            </button>
+            <div class="outcome-strip is-pending">
+              <span class="text-[10px] font-bold text-violet-900">TAO belum di KU</span>
+              <span class="text-[10px] font-medium text-violet-700">Update di Ubah Status</span>
+            </div>
           `;
-        }).join('');
-
-        const taoBtn = document.getElementById('header-tao-belum-ku-btn');
-        const taoCountEl = document.getElementById('header-tao-belum-ku-count');
-        const taoDotEl = document.getElementById('header-tao-belum-ku-dot');
-        if (taoBtn && taoCountEl && taoDotEl) {
-          const isTaoBelumActive = activeFilter === 'TAO_BELUM_KU';
-          const hasPending = taoBelumKuCount > 0;
-          taoCountEl.textContent = String(taoBelumKuCount);
-          taoBtn.className = `btn-touch min-h-[44px] w-full rounded-xl px-3.5 border justify-between text-left ${
-            isTaoBelumActive
-              ? 'bg-purple-50 border-purple-500 ring-2 ring-purple-500/20'
-              : (hasPending
-                ? 'bg-white border-purple-200 hover:bg-purple-50/50'
-                : 'bg-white border-slate-200 hover:bg-slate-50')
-          }`;
-          taoCountEl.className = `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold num-tabular shrink-0 ${
-            hasPending ? 'bg-purple-100 text-purple-900' : 'bg-slate-100 text-slate-600'
-          }`;
-          taoDotEl.className = `h-2.5 w-2.5 rounded-full shrink-0 ${
-            hasPending ? 'bg-purple-500' : 'bg-slate-300'
-          }`;
         }
-      }
-
-      function syncFilters() {
-        const wilSel = document.getElementById('daily-wilayah');
-        const sheetWilSel = document.getElementById('sheet-daily-wilayah');
-        const prevWil = wilSel.value;
-        const wilayahSet = new Set();
-        getVisits(activeDate).forEach(v => {
-          const m = getMaster(v.noKuitansi);
-          if (m && m.wilayah) wilayahSet.add(m.wilayah.trim());
-        });
-        const list = Array.from(wilayahSet).sort((a, b) => a.localeCompare(b, 'id'));
-        const wilOptions = '<option value="">Semua Wilayah</option>' + list.map(w => `<option value="${esc(w)}">${esc(w)}</option>`).join('');
-        wilSel.innerHTML = wilOptions;
-        if (sheetWilSel) sheetWilSel.innerHTML = wilOptions;
-        if (list.includes(prevWil)) {
-          wilSel.value = prevWil;
-          if (sheetWilSel) sheetWilSel.value = prevWil;
+        if (v.status === 'JB' && v.jbDate) {
+          return `
+            <div class="outcome-strip">
+              <span class="text-[10px] font-bold text-slate-700">Janji Bayar</span>
+              <span class="text-[10px] font-bold text-amber-800 num-tabular">${esc(formatDateLongId(v.jbDate))}</span>
+            </div>
+          `;
         }
-
-        const stSel = document.getElementById('daily-status');
-        const prevSt = stSel.value;
-        stSel.innerHTML =
-          '<option value="">Semua Status</option>' +
-          '<option value="TAO_BELUM_KU">TAO Belum Di KU</option>' +
-          STATUS_LIST.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-        if (prevSt === 'TAO_BELUM_KU' || STATUS_LIST.includes(prevSt)) stSel.value = prevSt;
-
-        syncJbFilterVisibility();
-        syncStickyFilterUI();
-      }
-
-      function syncStickyFilterUI() {
-        const q = document.getElementById('daily-search').value.trim();
-        const wil = document.getElementById('daily-wilayah').value;
-        const st = document.getElementById('daily-status').value;
-        const jbExtra = st === 'JB' && activeJbDateFilter ? 1 : 0;
-        const activeCount = (q ? 1 : 0) + (wil ? 1 : 0) + (st ? 1 : 0) + jbExtra;
-
-        const badge = document.getElementById('sticky-filter-badge');
-        const summary = document.getElementById('sticky-filter-summary');
-        const stickyReset = document.getElementById('sticky-reset-filter-btn');
-        const controls = document.getElementById('sticky-filter-row');
-
-        if (controls) controls.classList.toggle('hidden', currentTab !== 'harian');
-        if (badge) {
-          badge.textContent = String(activeCount);
-          badge.classList.toggle('hidden', activeCount === 0);
-        }
-        if (stickyReset) stickyReset.classList.toggle('hidden', activeCount === 0);
-        if (summary) {
-          const parts = [];
-          if (st) {
-            if (st === 'TAO_BELUM_KU') parts.push('TAO Belum Di KU');
-            else parts.push(st === 'JB' && activeJbDateFilter ? `JB (${activeJbDateFilter === '__TANPA_TANGGAL__' ? 'Tanpa Tgl' : formatDateIndo(activeJbDateFilter)})` : st);
-          }
-          if (wil) parts.push(wil);
-          if (q) parts.push(`"${q}"`);
-          summary.textContent = parts.length ? parts.join(' • ') : 'Semua';
-        }
-      }
-
-      function openFilterSheet() {
-        const q = document.getElementById('daily-search').value;
-        const wil = document.getElementById('daily-wilayah').value;
-        const st = document.getElementById('daily-status').value;
-
-        document.getElementById('sheet-daily-search').value = q;
-        document.getElementById('sheet-daily-wilayah').value = wil;
-
-        const grid = document.getElementById('sheet-status-grid');
-        const allBtn = `
-          <button type="button" data-action="pick-sheet-status" data-status=""
-            class="btn-touch col-span-2 px-3 rounded-xl border text-xs font-bold ${st === '' ? 'theme-btn-primary border-transparent' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
-            Semua Status
-          </button>
-        `;
-        const taoBelumBtn = `
-          <button type="button" data-action="pick-sheet-status" data-status="TAO_BELUM_KU"
-            class="btn-touch col-span-2 px-3 rounded-xl border text-xs font-bold ${st === 'TAO_BELUM_KU' ? 'bg-purple-700 text-white border-purple-800' : 'bg-purple-50 text-purple-900 border-purple-200 hover:bg-purple-100'}">
-            TAO Belum Di KU (TAO belum di KU)
-          </button>
-        `;
-        const statusBtns = STATUS_LIST.map(s => `
-          <button type="button" data-action="pick-sheet-status" data-status="${esc(s)}"
-            class="btn-touch px-2.5 rounded-xl border text-xs font-bold ${st === s ? 'theme-btn-primary border-transparent' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
-            ${esc(s)}
-          </button>
-        `).join('');
-        grid.innerHTML = allBtn + taoBelumBtn + statusBtns;
-        grid.dataset.selectedStatus = st;
-
-        const sheetJbWrap = document.getElementById('sheet-jb-date-pills-wrap');
-        if (sheetJbWrap) {
-          sheetJbWrap.classList.toggle('hidden', st !== 'JB');
-          if (st === 'JB') renderJbDatePills('sheet-jb-date-pills', activeJbDateFilter);
-        }
-
-        openModal('filter-sheet-modal');
+        return '';
       }
 
       function renderDailyList() {
-        const visits = getVisits(activeDate);
-        const q = document.getElementById('daily-search').value.trim().toLowerCase();
-        const wil = document.getElementById('daily-wilayah').value;
-        const st = document.getElementById('daily-status').value;
+        const dayMap = ensureDateVisits(state.activeDate);
+        const scheduledKeys = Object.keys(dayMap);
+        const q = state.search.trim().toLowerCase();
 
-        syncJbFilterVisibility();
-
-        const hasFilter = Boolean(q || wil || st || (st === 'JB' && activeJbDateFilter));
-        document.getElementById('reset-filter-btn').classList.toggle('hidden', !hasFilter);
-        syncStickyFilterUI();
-
-        const nameCount = {};
-        state.masters.forEach(m => {
-          const k = (m.nama || '').trim().toUpperCase();
-          nameCount[k] = (nameCount[k] || 0) + 1;
+        const nameCounts = {};
+        state.consumers.forEach((c) => {
+          const nk = (c.nama || '').trim().toLowerCase();
+          if (nk) nameCounts[nk] = (nameCounts[nk] || 0) + 1;
         });
 
-        const filtered = visits.filter(v => {
-          const m = getMaster(v.noKuitansi);
-          if (!m) return false;
-          if (wil && m.wilayah !== wil) return false;
-          if (st) {
-            if (st === 'TAO_BELUM_KU') {
-              if (!isTaoNeedKU(v)) return false;
-            } else if (st === 'TAO') {
-              if (v.status !== 'TAO' && !v.wasTao) return false;
-            } else if (st === 'BAYAR') {
-              if (!isVisitPaid(v)) return false;
-            } else if (st === 'JB') {
-              if (!isVisitJB(v)) return false;
-            } else if (v.status !== st) {
-              return false;
+        const filtered = scheduledKeys
+          .map((key) => ({
+            key,
+            consumer: state.consumers.find((c) => c.noKuitansi === key),
+            visit: dayMap[key]
+          }))
+          .filter((item) => {
+            if (!item.consumer || !item.visit) return false;
+            const c = item.consumer;
+            const v = item.visit;
+
+            if (state.wilayah && c.wilayah !== state.wilayah) return false;
+            if (state.taoPendingOnly && !isTaoPending(v)) return false;
+            if (state.statusFilter) {
+              const matchesStatus = v.status === state.statusFilter || (state.statusFilter === 'TAO' && v.wasTao);
+              if (!matchesStatus) return false;
             }
-          }
-          if (st === 'JB' && activeJbDateFilter) {
-            const vKey = v.jbDate || '__TANPA_TANGGAL__';
-            if (vKey !== activeJbDateFilter) return false;
-          }
-          if (q) {
-            const hay = [m.noKuitansi, m.noFaktur, m.nama, m.barang, m.wilayah, v.status, v.kuOutcome, v.catatan].join(' ').toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
+            if (state.jbDateFilter && v.jbDate !== state.jbDateFilter) return false;
+            if (q) {
+              const hay = `${c.noKuitansi} ${c.noFaktur} ${c.nama} ${c.barang} ${c.wilayah}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
 
-        document.getElementById('daily-count-info').textContent = `Menampilkan ${filtered.length} dari ${visits.length} kuitansi`;
+        document.getElementById('daily-count-info').textContent =
+          `Menampilkan ${filtered.length} dari ${scheduledKeys.length} kuitansi`;
 
-        const wrap = document.getElementById('daily-list');
-        if (filtered.length === 0) {
-          wrap.innerHTML = `
-            <div class="theme-card rounded-2xl border-dashed p-6 text-center space-y-3">
-              <div class="text-xs font-semibold text-slate-600">Belum ada jadwal kunjungan yang cocok pada tanggal ini.</div>
-              <button type="button" data-action="open-pull-modal" class="btn-touch theme-btn-primary px-4 rounded-xl text-xs font-bold">
-                Tarik Data Konsumen
-              </button>
+        const listEl = document.getElementById('daily-list');
+        if (!filtered.length) {
+          listEl.innerHTML = `
+            <div class="rounded-xl bg-white border border-slate-200 p-6 text-center space-y-1.5">
+              <div class="text-xs font-bold text-slate-700">Tidak ada kuitansi yang cocok</div>
+              <div class="text-[11px] text-slate-500">Coba ubah filter atau tambah konsumen di tab Data Konsumen.</div>
             </div>
           `;
           return;
         }
 
-        wrap.innerHTML = filtered.map(v => {
-          const m = getMaster(v.noKuitansi);
-          const sameName = nameCount[(m.nama || '').trim().toUpperCase()] || 1;
-          const needKU = isTaoNeedKU(v);
-          const taoDone = hasTaoDone(v);
-          const outcomeSummary = formatKuOutcomeSummary(v);
-          const installmentLine = formatInstallmentMetaLine(m);
-          const paid = isVisitPaid(v);
-
-          let outcomeStripHtml = '';
-          if (taoDone) {
-            outcomeStripHtml = `
-              <div class="outcome-strip outcome-strip--tao-done">
-                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-950 truncate num-tabular">
-                  <span class="text-emerald-700 font-extrabold" aria-hidden="true">✓</span>
-                  <span>Sudah di KU</span>
-                  <span class="text-emerald-700/60">•</span>
-                  <span class="text-emerald-800">${esc(outcomeSummary)}</span>
-                </span>
-              </div>
-            `;
-          } else if (v.status === 'KU' && v.kuOutcome) {
-            outcomeStripHtml = `
-              <div class="outcome-strip outcome-strip--ku">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900 shrink-0">Hasil KU</span>
-                <span class="text-xs font-extrabold text-emerald-800 text-right truncate num-tabular">${esc(outcomeSummary)}</span>
-              </div>
-            `;
-          } else if (needKU) {
-            outcomeStripHtml = `
-              <div class="outcome-strip outcome-strip--pending">
-                <span class="text-xs font-extrabold text-purple-900 truncate">TAO belum di KU</span>
-                <span class="text-[11px] font-semibold text-purple-700 shrink-0">Ubah Status</span>
-              </div>
-            `;
-          }
+        listEl.innerHTML = filtered.map(({ key, consumer: m, visit: v }) => {
+          const sameName = nameCounts[(m.nama || '').trim().toLowerCase()] || 1;
+          const paidAmt = getPaidAmount(v, m);
+          const isPaid = paidAmt > 0;
+          const stripHtml = buildOutcomeStrip(v);
+          const installmentLine = [
+            m.angsuranKe ? `Angsuran Ke-${m.angsuranKe}` : '',
+            m.tenor ? `Tenor ${m.tenor}` : '',
+            m.wilayah || ''
+          ].filter(Boolean).join(' • ');
 
           return `
-            <article class="theme-card rounded-2xl p-3.5 space-y-2.5">
-              <div data-action="open-detail" data-key="${esc(m.noKuitansi)}" class="cursor-pointer space-y-2">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <h3 class="text-sm font-extrabold text-slate-900 truncate">${esc(m.nama)}</h3>
-                      ${sameName > 1 ? `<span class="theme-btn-soft px-2 py-0.5 rounded-full text-[10px] font-bold num-tabular">1 Nama • ${sameName} Barang</span>` : ''}
-                    </div>
-                    <div class="text-[11px] font-mono text-slate-500 truncate num-tabular">
-                      <span class="theme-text-accent font-bold">${esc(displayKuitansiLabel(m.noKuitansi))}</span>
-                      ${m.noFaktur ? ` • ${esc(m.noFaktur)}` : ''}
-                    </div>
+            <article class="bg-white border border-slate-200/90 rounded-xl p-3 sm:p-4 space-y-2 shadow-2xs">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <h3 class="text-xs sm:text-[13px] font-extrabold text-slate-900 truncate">${esc(m.nama)}</h3>
+                    ${sameName > 1 ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 num-tabular">1 Nama • ${sameName} Barang</span>` : ''}
                   </div>
-                  <div class="shrink-0">${statusBadge(v)}</div>
-                </div>
-
-                ${outcomeStripHtml}
-
-                <div class="theme-subtle rounded-xl px-3 py-2.5 flex items-center justify-between gap-3">
-                  <div class="min-w-0">
-                    <div class="text-xs font-bold text-slate-900 truncate">${esc(m.barang || '-')}</div>
-                    ${installmentLine ? `<div class="text-xs font-medium text-slate-600 mt-0.5 num-tabular">${esc(installmentLine)}</div>` : ''}
-                  </div>
-                  <div class="text-right shrink-0 num-tabular">
-                    <div class="text-xs font-extrabold text-slate-900">${formatRp(m.nominal)}</div>
-                    ${paid ? `<div class="text-[11px] font-bold text-emerald-700 mt-0.5">Bayar: ${formatRp(getPaid(v, m))}</div>` : ''}
+                  <div class="text-[10px] font-mono text-slate-500 truncate num-tabular">
+                    <span class="text-indigo-700 font-bold">${esc(m.noKuitansi)}</span>
+                    ${m.noFaktur ? ` • ${esc(m.noFaktur)}` : ''}
                   </div>
                 </div>
-
-                ${v.catatan ? `<p class="text-xs text-slate-700 bg-amber-50/80 border border-amber-200/80 rounded-xl px-3 py-2">📝 ${esc(v.catatan)}</p>` : ''}
+                <div class="shrink-0">${statusBadge(v)}</div>
               </div>
 
-              <div class="flex items-center gap-2 pt-1 border-t border-slate-100">
-                <button type="button" data-action="open-status" data-key="${esc(m.noKuitansi)}" class="btn-touch theme-btn-primary flex-1 rounded-xl text-xs font-bold px-3">Ubah Status</button>
-                <button type="button" data-action="ask-remove-schedule" data-key="${esc(m.noKuitansi)}" aria-label="Keluarkan dari jadwal" class="btn-touch w-11 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-sm font-extrabold shrink-0">✕</button>
+              ${stripHtml}
+
+              <div class="rounded-lg bg-slate-50/90 border border-slate-200/70 px-2.5 py-1.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-semibold text-slate-800 truncate">${esc(m.barang || '-')}</div>
+                  ${installmentLine ? `<div class="text-[10px] text-slate-500 truncate num-tabular">${esc(installmentLine)}</div>` : ''}
+                </div>
+                <div class="text-right shrink-0 num-tabular">
+                  <div class="text-[11px] font-extrabold text-slate-900">${formatRupiah(m.nominal)}</div>
+                  ${isPaid ? `<div class="text-[9px] font-bold text-emerald-700">Bayar: ${formatRupiah(paidAmt)}</div>` : ''}
+                </div>
+              </div>
+
+              ${v.catatan ? `<p class="text-[10px] text-slate-600 bg-amber-50/60 border-l-2 border-amber-300 rounded-r px-2 py-1 truncate">📝 ${esc(v.catatan)}</p>` : ''}
+
+              <div class="flex items-center gap-1.5 pt-1 border-t border-slate-100">
+                <button
+                  type="button"
+                  data-action="open-status"
+                  data-key="${esc(key)}"
+                  class="btn-touch min-h-[34px] flex-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5"
+                >
+                  Ubah Status
+                </button>
+                <button
+                  type="button"
+                  data-action="remove-schedule"
+                  data-key="${esc(key)}"
+                  aria-label="Hapus dari jadwal tanggal ini"
+                  class="btn-touch min-h-[34px] w-9 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold shrink-0"
+                >
+                  &times;
+                </button>
               </div>
             </article>
           `;
@@ -1534,796 +1133,557 @@
       }
 
       function renderMasterList() {
-        const q = document.getElementById('master-search').value.trim().toLowerCase();
-        const activeKeys = new Set(getVisits(activeDate).map(v => v.noKuitansi));
-        const nameCount = {};
-        state.masters.forEach(m => {
-          const k = (m.nama || '').trim().toUpperCase();
-          nameCount[k] = (nameCount[k] || 0) + 1;
+        const q = state.masterSearch.trim().toLowerCase();
+        const items = state.consumers.filter((c) => {
+          if (!q) return true;
+          return `${c.noKuitansi} ${c.noFaktur} ${c.nama} ${c.barang} ${c.wilayah}`.toLowerCase().includes(q);
         });
-        const rows = state.masters.filter(m => !q || [m.noKuitansi, m.noFaktur, m.nama, m.barang, m.wilayah].join(' ').toLowerCase().includes(q));
-        const wrap = document.getElementById('master-list');
-        if (rows.length === 0) {
-          wrap.innerHTML = '<div class="theme-card rounded-2xl border-dashed p-6 text-center text-xs text-slate-500">Belum ada data konsumen.</div>';
+
+        const listEl = document.getElementById('master-list');
+        if (!items.length) {
+          listEl.innerHTML = `<div class="rounded-xl bg-white border border-slate-200 p-6 text-center text-xs text-slate-500">Belum ada data konsumen.</div>`;
           return;
         }
-        wrap.innerHTML = rows.map(m => {
-          const sched = activeKeys.has(m.noKuitansi);
-          const sameName = nameCount[(m.nama || '').trim().toUpperCase()] || 1;
-          const installmentLine = formatInstallmentMetaLine(m);
+
+        listEl.innerHTML = items.map((c) => {
+          const dayMap = ensureDateVisits(state.activeDate);
+          const inToday = Boolean(dayMap[c.noKuitansi]);
           return `
-            <article class="theme-card rounded-2xl p-3.5 space-y-2.5">
-              <div data-action="open-detail" data-key="${esc(m.noKuitansi)}" class="cursor-pointer space-y-1.5">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <h3 class="text-sm font-extrabold text-slate-900 truncate">${esc(m.nama)}</h3>
-                      ${sameName > 1 ? `<span class="theme-btn-soft px-2 py-0.5 rounded-full text-[10px] font-bold num-tabular">1 Nama • ${sameName} Barang</span>` : ''}
-                    </div>
-                    <div class="text-[11px] font-mono text-slate-500 num-tabular"><span class="theme-text-accent font-bold">${esc(displayKuitansiLabel(m.noKuitansi))}</span>${m.noFaktur ? ` • ${esc(m.noFaktur)}` : ''}</div>
-                  </div>
-                  <div class="text-xs font-extrabold text-slate-900 num-tabular shrink-0">${formatRp(m.nominal)}</div>
+            <article class="bg-white border border-slate-200/90 rounded-xl p-3 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h3 class="text-xs font-extrabold text-slate-900 truncate">${esc(c.nama)}</h3>
+                  <div class="text-[10px] font-mono text-indigo-700 font-bold truncate num-tabular">${esc(c.noKuitansi)}</div>
                 </div>
-                <div class="text-xs font-semibold text-slate-800">${esc(m.barang || '-')}</div>
-                ${installmentLine ? `<div class="text-xs text-slate-600 num-tabular">${esc(installmentLine)}</div>` : ''}
-                <div class="text-[11px] text-slate-500">Wilayah: ${esc(m.wilayah || '-')}</div>
+                <div class="text-right shrink-0 num-tabular">
+                  <div class="text-xs font-extrabold text-slate-900">${formatRupiah(c.nominal)}</div>
+                  <div class="text-[10px] text-slate-500">Angsuran Ke-${c.angsuranKe || 0}</div>
+                </div>
               </div>
-              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                <button type="button" ${sched ? 'disabled' : `data-action="schedule-master" data-key="${esc(m.noKuitansi)}"`}
-                  class="btn-touch px-3.5 rounded-xl text-xs font-bold ${sched ? 'theme-btn-soft' : 'theme-btn-primary'}">
-                  ${sched ? '✓ Terjadwal' : '+ Jadwalkan'}
+              <div class="text-[11px] text-slate-600 truncate">${esc(c.barang || '-')} • ${esc(c.wilayah || '-')}</div>
+              <div class="flex items-center gap-1.5 pt-1 border-t border-slate-100">
+                <button
+                  type="button"
+                  data-action="add-to-today"
+                  data-key="${esc(c.noKuitansi)}"
+                  ${inToday ? 'disabled' : ''}
+                  class="btn-touch min-h-[32px] flex-1 rounded-lg text-[11px] font-bold ${inToday ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100'}"
+                >
+                  ${inToday ? 'Sudah di Jadwal' : '+ Jadwalkan'}
                 </button>
-                <div class="flex gap-2">
-                  <button type="button" data-action="edit-master" data-key="${esc(m.noKuitansi)}" class="btn-touch px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold">Edit</button>
-                  <button type="button" data-action="delete-master" data-key="${esc(m.noKuitansi)}" class="btn-touch px-3 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Hapus</button>
-                </div>
+                <button
+                  type="button"
+                  data-action="edit-consumer"
+                  data-key="${esc(c.noKuitansi)}"
+                  class="btn-touch min-h-[32px] px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold"
+                >
+                  Edit
+                </button>
               </div>
             </article>
           `;
         }).join('');
       }
 
-      function renderAll() {
-        document.getElementById('active-date-label').textContent = formatDateIndo(activeDate);
-        document.getElementById('master-count-tab').textContent = String(state.masters.length);
-        syncFilters();
-        renderHeaderStats();
-        renderDailyList();
-        if (currentTab === 'master') renderMasterList();
-      }
-
-      function openStatusModal(noKuitansi) {
-        const v = getVisits(activeDate).find(x => x.noKuitansi === noKuitansi);
-        const m = getMaster(noKuitansi);
-        if (!v || !m) return;
-        statusTargetKey = noKuitansi;
-        statusSelected = STATUS_LIST.includes(v.status) ? v.status : 'BELUM DI KUNJUNGI';
-        kuFocusExpanded = false;
-        kuOutcomeSelected = statusSelected === 'KU' && KU_RESULT_OPTIONS.includes(v.kuOutcome) ? v.kuOutcome : null;
-        statusModalWasBayar = isVisitPaid(v);
-        const jbInfo = isVisitJB(v) && v.jbDate ? ` • Janji Bayar: ${formatDateLongId(v.jbDate)}` : '';
-        document.getElementById('status-modal-info').textContent = `${m.nama} • ${displayKuitansiLabel(m.noKuitansi)}${jbInfo}`;
-        document.getElementById('status-tao-hint').classList.toggle('hidden', !isTaoNeedKU(v));
-        const initialBayar = v.nominalBayar > 0 ? v.nominalBayar : (m.nominal || 0);
-        syncRupiahInputUI('status-nominal-input', 'status-nominal-preview', initialBayar);
-        document.getElementById('status-jb-date-input').value = v.jbDate || addDaysISO(activeDate, 1);
-        document.getElementById('status-note-input').value = v.catatan || '';
-        renderStatusModalButtons();
-        openModal('status-modal');
-      }
-
-      function renderStatusModalButtons() {
-        const grid = document.getElementById('status-modal-grid');
-        const focusHeader = document.getElementById('ku-focus-header');
-        const isKuFocus = statusSelected === 'KU' && !kuFocusExpanded;
-
-        if (isKuFocus) {
-          grid.className = 'flex gap-1.5 overflow-x-auto pb-1';
-          focusHeader.classList.remove('hidden');
-          focusHeader.classList.add('flex');
-          const shortLabels = { 'TARIK BARANG': 'TARIK BRG', 'BELUM DI KUNJUNGI': 'BELUM' };
-          grid.innerHTML = STATUS_LIST.map(s => {
-            const active = s === statusSelected;
-            return `<button type="button" data-action="pick-status" data-status="${esc(s)}"
-              class="btn-touch min-h-[36px] shrink-0 px-2.5 rounded-lg border text-[11px] font-bold ${active ? 'theme-btn-primary border-transparent' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">${esc(shortLabels[s] || s)}</button>`;
-          }).join('');
-        } else {
-          grid.className = 'grid grid-cols-2 gap-2';
-          focusHeader.classList.add('hidden');
-          focusHeader.classList.remove('flex');
-          grid.innerHTML = STATUS_LIST.map(s => {
-            const active = s === statusSelected;
-            return `<button type="button" data-action="pick-status" data-status="${esc(s)}"
-              class="btn-touch px-2.5 rounded-xl border text-xs font-bold ${active ? 'theme-btn-primary border-transparent' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">${esc(s)}</button>`;
-          }).join('');
-        }
-
-        const kuWrap = document.getElementById('ku-submenu-wrap');
-        const kuGrid = document.getElementById('ku-submenu-grid');
-        const kuLabel = document.getElementById('ku-result-label');
-        const isKu = statusSelected === 'KU';
-        kuWrap.classList.toggle('hidden', !isKu);
-        if (isKu) {
-          kuLabel.textContent = kuOutcomeSelected ? `Hasil: ${kuOutcomeSelected}` : 'Pilih hasil';
-          kuGrid.innerHTML = KU_RESULT_OPTIONS.map(opt => {
-            const active = kuOutcomeSelected === opt;
-            return `<button type="button" data-action="pick-ku-outcome" data-outcome="${esc(opt)}"
-              class="btn-touch px-2.5 rounded-xl border text-xs font-bold ${kuChipClasses(opt, active)}">${active ? '✓ ' : ''}${esc(opt)}</button>`;
-          }).join('');
-        }
-
-        const needsBayar = statusSelected === 'BAYAR' || (statusSelected === 'KU' && kuOutcomeSelected === 'BAYAR');
-        const needsJB = statusSelected === 'JB' || (statusSelected === 'KU' && kuOutcomeSelected === 'JB');
-        document.getElementById('status-bayar-wrap').classList.toggle('hidden', !needsBayar);
-        document.getElementById('status-jb-wrap').classList.toggle('hidden', !needsJB);
-
-        const m = statusTargetKey ? getMaster(statusTargetKey) : null;
-        const hintEl = document.getElementById('status-tagihan-hint');
-        if (hintEl && m) {
-          const curAngsuran = formatAngsuranKe(m.angsuranKe);
-          const tagihanText = `Tagihan: ${formatRp(m.nominal)}`;
-          if (needsBayar) {
-            const nextAngsuran = statusModalWasBayar ? curAngsuran : formatAngsuranKe(parseAngsuranNumber(m.angsuranKe) + 1);
-            hintEl.textContent = `${tagihanText}${nextAngsuran ? ` • Angsuran otomatis menjadi ${nextAngsuran}` : ''}`;
-          } else {
-            hintEl.textContent = tagihanText;
-          }
-        }
-
-        const jbInput = document.getElementById('status-jb-date-input');
-        const jbPreview = document.getElementById('status-jb-preview');
-        if (needsJB && jbPreview) {
-          jbPreview.textContent = jbInput.value ? `Terjadwal: ${formatDateLongId(jbInput.value)}` : 'Pilih tanggal janji bayar.';
-        }
-      }
-
-      function openMasterModal(editKey = null, defaultSchedule = false) {
-        document.getElementById('master-form').reset();
-        document.getElementById('m-dup-warning').classList.add('hidden');
-        if (editKey) {
-          const m = getMaster(editKey);
-          if (!m) return;
-          document.getElementById('master-modal-title').textContent = 'Edit Data Konsumen';
-          document.getElementById('m-edit-key').value = m.noKuitansi;
-          document.getElementById('m-no-kuitansi').value = isAutoKuitansi(m.noKuitansi) ? '' : m.noKuitansi;
-          document.getElementById('m-no-faktur').value = m.noFaktur || '';
-          document.getElementById('m-nama').value = m.nama || '';
-          document.getElementById('m-barang').value = m.barang || '';
-          document.getElementById('m-tenor').value = m.tenor || '';
-          document.getElementById('m-angsuran-ke').value = m.angsuranKe || '';
-          document.getElementById('m-wilayah').value = m.wilayah || '';
-          syncRupiahInputUI('m-nominal', 'm-nominal-preview', m.nominal || 0);
-          document.getElementById('m-schedule-check').checked = false;
-        } else {
-          document.getElementById('master-modal-title').textContent = 'Tambah Data Konsumen';
-          document.getElementById('m-edit-key').value = '';
-          syncRupiahInputUI('m-nominal', 'm-nominal-preview', 0);
-          document.getElementById('m-schedule-check').checked = Boolean(defaultSchedule);
-        }
-        openModal('master-modal');
-      }
-
-      function checkMasterDuplicateWarning() {
-        const editKey = document.getElementById('m-edit-key').value.trim().toUpperCase();
-        const kuitansi = document.getElementById('m-no-kuitansi').value.trim().toUpperCase();
-        const nama = document.getElementById('m-nama').value.trim().toUpperCase();
-        const warn = document.getElementById('m-dup-warning');
-        const msgs = [];
-        if (kuitansi) {
-          const dupK = state.masters.find(m => m.noKuitansi === kuitansi && m.noKuitansi !== editKey);
-          if (dupK) msgs.push(`No. Kuitansi ${kuitansi} sudah dipakai oleh ${dupK.nama}.`);
-        }
-        if (nama && nama.length >= 3) {
-          const sameNames = state.masters.filter(m => (m.nama || '').trim().toUpperCase() === nama && m.noKuitansi !== editKey);
-          if (sameNames.length > 0) msgs.push(`Nama ${nama} sudah memiliki ${sameNames.length} data lain (akan ditandai 1 Nama • ${sameNames.length + 1} Barang).`);
-        }
-        if (msgs.length) {
-          warn.textContent = msgs.join(' ');
-          warn.classList.remove('hidden');
-        } else {
-          warn.classList.add('hidden');
-        }
-      }
-
-      function openPullModal() {
-        pullSelected = new Set();
-        document.getElementById('pull-master-search').value = '';
-        document.getElementById('pull-modal-subtitle').textContent = `Target: ${formatDateIndo(activeDate)}`;
-        renderPullList();
-        openModal('pull-master-modal');
-      }
-
-      function renderPullList() {
-        const q = document.getElementById('pull-master-search').value.trim().toLowerCase();
-        const activeKeys = new Set(getVisits(activeDate).map(v => v.noKuitansi));
-        const rows = state.masters.filter(m => !q || [m.noKuitansi, m.noFaktur, m.nama, m.barang, m.wilayah].join(' ').toLowerCase().includes(q));
-        const wrap = document.getElementById('pull-master-list');
-        if (rows.length === 0) {
-          wrap.innerHTML = '<div class="text-center text-xs text-slate-500 py-6">Tidak ada data konsumen yang cocok.</div>';
-        } else {
-          wrap.innerHTML = rows.map(m => {
-            const already = activeKeys.has(m.noKuitansi);
-            const checked = pullSelected.has(m.noKuitansi);
-            const installmentLine = formatInstallmentMetaLine(m);
-            return `
-              <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer min-h-[44px] ${already ? 'bg-slate-50 border-slate-200 opacity-75' : (checked ? 'bg-indigo-50/70 border-indigo-300' : 'bg-white border-slate-200 hover:bg-slate-50')}">
-                <input type="checkbox" data-action="toggle-pull-item" data-key="${esc(m.noKuitansi)}" ${checked ? 'checked' : ''} class="mt-1 h-4 w-4 rounded" style="accent-color: var(--accent);" />
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-extrabold text-slate-900 truncate">${esc(m.nama)}</span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${already ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${already ? 'Sudah di jadwal' : 'Belum terjadwal'}</span>
-                  </div>
-                  <div class="text-[11px] font-mono text-slate-500 truncate num-tabular">${esc(displayKuitansiLabel(m.noKuitansi))}${m.noFaktur ? ` • ${esc(m.noFaktur)}` : ''}</div>
-                  <div class="text-xs text-slate-700 truncate mt-0.5">${esc(m.barang || '-')} • <strong class="num-tabular">${formatRp(m.nominal)}</strong></div>
-                  <div class="text-[10px] text-slate-500 num-tabular">${esc(m.wilayah || '-')}${installmentLine ? ` • ${esc(installmentLine)}` : ''}</div>
-                </div>
-              </label>
-            `;
-          }).join('');
-        }
-        document.getElementById('pull-selected-count').textContent = `${pullSelected.size} dipilih`;
-      }
-
-      function openDetailModal(noKuitansi) {
-        const m = getMaster(noKuitansi);
-        if (!m) return;
-        const v = getVisits(activeDate).find(x => x.noKuitansi === noKuitansi);
-        const history = getHistory(noKuitansi);
-        const installmentLine = formatInstallmentMetaLine(m);
-        document.getElementById('detail-modal-subtitle').textContent = `${displayKuitansiLabel(m.noKuitansi)}${m.noFaktur ? ` • ${m.noFaktur}` : ''}`;
-
-        let currentStatusBlock = '';
-        if (v) {
-          const outcomeText = v.status === 'KU' && v.kuOutcome ? ` • Hasil: ${formatKuOutcomeSummary(v)}` : '';
-          const taoText = hasTaoDone(v)
-            ? `✓ Sudah di KU • ${formatKuOutcomeSummary(v)}`
-            : (isTaoNeedKU(v) ? 'TAO belum di KU' : '');
-          currentStatusBlock = `
-            <div class="theme-subtle rounded-2xl p-3 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Status (${esc(formatDateIndo(activeDate))})</span>
-                ${statusBadge(v)}
-              </div>
-              <div class="text-xs font-bold text-slate-900 num-tabular">${esc(v.status)}${esc(outcomeText)}</div>
-              ${taoText ? `<div class="text-xs font-extrabold ${hasTaoDone(v) ? 'text-emerald-700' : 'text-purple-700'} num-tabular">${esc(taoText)}</div>` : ''}
-              ${v.catatan ? `<p class="text-xs text-slate-700 pt-1">📝 ${esc(v.catatan)}</p>` : ''}
-            </div>
-          `;
-        }
-
-        const historyHtml = history.length === 0
-          ? '<div class="text-xs text-slate-500">Belum ada riwayat kunjungan.</div>'
-          : history.map(h => {
-              const hOutcome = h.status === 'KU' && h.kuOutcome ? ` → ${formatKuOutcomeSummary(h)}` : '';
-              const hTao = hasTaoDone(h) ? ' [✓ Sudah di KU]' : (isTaoNeedKU(h) ? ' [TAO belum di KU]' : '');
-              return `
-                <div class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs space-y-0.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-bold text-slate-900 num-tabular">${esc(formatDateIndo(h.date))}</span>
-                    <span class="font-bold text-indigo-700 num-tabular">${esc(h.status + hOutcome)}</span>
-                  </div>
-                  ${hTao ? `<div class="text-[11px] font-bold text-emerald-700 num-tabular">${esc(hTao)}</div>` : ''}
-                  ${h.catatan ? `<div class="text-slate-600">${esc(h.catatan)}</div>` : ''}
-                </div>
-              `;
-            }).join('');
-
-        document.getElementById('detail-modal-body').innerHTML = `
-          <div class="theme-card rounded-2xl p-3.5 space-y-1">
-            <div class="text-sm font-extrabold text-slate-900">${esc(m.nama)}</div>
-            <div class="text-xs font-semibold text-slate-800">${esc(m.barang || '-')}</div>
-            ${installmentLine ? `<div class="text-xs text-slate-600 num-tabular">${esc(installmentLine)}</div>` : ''}
-            <div class="flex items-center justify-between pt-1 text-xs">
-              <span class="text-slate-500">Wilayah: ${esc(m.wilayah || '-')}</span>
-              <span class="font-extrabold text-slate-900 num-tabular">${formatRp(m.nominal)}</span>
-            </div>
-          </div>
-          ${currentStatusBlock}
-          <div class="space-y-1.5">
-            <div class="text-xs font-bold text-slate-700">Riwayat Kunjungan (${history.length})</div>
-            <div class="space-y-1.5">${historyHtml}</div>
-          </div>
-        `;
-
-        const footer = document.getElementById('detail-modal-footer');
-        footer.innerHTML = v
-          ? `
-            <button type="button" data-action="close-modal" data-modal="detail-modal" class="btn-touch px-4 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold">Tutup</button>
-            <button type="button" data-action="detail-to-status" data-key="${esc(m.noKuitansi)}" class="btn-touch theme-btn-primary flex-1 rounded-xl text-xs font-bold">Ubah Status</button>
-          `
-          : `
-            <button type="button" data-action="close-modal" data-modal="detail-modal" class="btn-touch px-4 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold">Tutup</button>
-            <button type="button" data-action="schedule-master" data-key="${esc(m.noKuitansi)}" class="btn-touch theme-btn-primary flex-1 rounded-xl text-xs font-bold">+ Jadwalkan</button>
-          `;
-
-        openModal('detail-modal');
-      }
-
       function switchTab(tab) {
-        currentTab = tab;
+        state.activeTab = tab;
         const isHarian = tab === 'harian';
         document.getElementById('panel-harian').classList.toggle('hidden', !isHarian);
         document.getElementById('panel-master').classList.toggle('hidden', isHarian);
-        document.getElementById('tab-harian').className = `btn-touch rounded-lg text-xs font-bold px-3 whitespace-nowrap ${isHarian ? 'theme-btn-primary' : 'text-slate-700 hover:bg-slate-50'}`;
-        document.getElementById('tab-master').className = `btn-touch rounded-lg text-xs font-bold px-3 whitespace-nowrap ${!isHarian ? 'theme-btn-primary' : 'text-slate-700 hover:bg-slate-50'}`;
-        syncStickyFilterUI();
-        if (!isHarian) renderMasterList();
+
+        const tabH = document.getElementById('tab-harian');
+        const tabM = document.getElementById('tab-master');
+        tabH.className = `btn-touch min-h-[34px] rounded-md text-[11px] font-bold px-2.5 whitespace-nowrap ${isHarian ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-50'}`;
+        tabM.className = `btn-touch min-h-[34px] rounded-md text-[11px] font-bold px-2.5 whitespace-nowrap ${!isHarian ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-50'}`;
+
+        persistState();
+        updateStickyFilterVisibility();
       }
 
-      function triggerExportJson() {
-        const payload = JSON.stringify({
-          app: 'kolektor-columbus-slate-indigo',
-          version: 1,
-          exportedAt: new Date().toISOString(),
-          masters: state.masters,
-          visitsByDate: state.visitsByDate
-        }, null, 2);
-        lastExportPayload = payload;
-        const filename = `kolektor-columbus-${activeDate}.json`;
-
-        try {
-          const blob = new Blob([payload], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          showToast('File JSON diunduh.');
-        } catch (e) {
-          // Fallback to modal below
+      function updateStickyFilterVisibility() {
+        const tabBar = document.getElementById('tab-roll-bar');
+        const row = document.getElementById('sticky-filter-row');
+        if (state.activeTab !== 'harian') {
+          row.classList.remove('is-visible');
+          return;
         }
-
-        const ta = document.getElementById('export-json-textarea');
-        const statusEl = document.getElementById('export-copy-status');
-        const shareBtn = document.getElementById('export-share-btn');
-        ta.value = payload;
-        statusEl.classList.add('hidden');
-        if (navigator.share) shareBtn.classList.remove('hidden');
-        else shareBtn.classList.add('hidden');
-        openModal('export-fallback-modal');
+        const rect = tabBar.getBoundingClientRect();
+        row.classList.toggle('is-visible', rect.top <= 1);
       }
 
-      function copyExportJson() {
-        const ta = document.getElementById('export-json-textarea');
-        const statusEl = document.getElementById('export-copy-status');
-        const text = ta.value || lastExportPayload || '';
-        if (!text) return;
-        let copied = false;
-        try {
-          ta.focus();
-          ta.select();
-          copied = document.execCommand('copy');
-        } catch (e) {
-          copied = false;
-        }
-        statusEl.textContent = copied ? 'JSON berhasil disalin ke clipboard.' : 'Pilih teks di atas lalu salin manual.';
-        statusEl.classList.remove('hidden');
+      // Status Modal & KU Focus Mode
+      function openStatusModal(key) {
+        const consumer = state.consumers.find((c) => c.noKuitansi === key);
+        if (!consumer) return;
+        const v = getVisit(state.activeDate, key);
+
+        state.modalKey = key;
+        state.draftStatus = v.status || 'BELUM DI KUNJUNGI';
+        state.kuFocusMode = state.draftStatus === 'KU';
+        state.kuOutcome = v.kuOutcome || '';
+        state.jbDate = v.jbDate || shiftIsoDate(state.activeDate, 1);
+
+        document.getElementById('status-modal-title').textContent = consumer.nama;
+        document.getElementById('status-modal-sub').textContent = `${consumer.noKuitansi} • ${formatRupiah(consumer.nominal)}`;
+        document.getElementById('status-note-input').value = v.catatan || '';
+
+        const nominalInput = document.getElementById('status-nominal-input');
+        const initAmt = v.nominalBayar || consumer.nominal || 0;
+        nominalInput.value = formatRupiah(initAmt);
+        document.getElementById('status-nominal-preview').textContent = `Preview: ${formatRupiah(initAmt)}`;
+
+        renderStatusModalControls();
+        document.getElementById('status-modal-backdrop').classList.remove('hidden');
       }
 
-      function importJsonText(rawText) {
-        let parsed;
-        try {
-          parsed = JSON.parse(rawText);
-        } catch (e) {
-          return { ok: false, message: 'Format JSON tidak valid.' };
-        }
-        if (!parsed || !Array.isArray(parsed.masters) || !parsed.visitsByDate || typeof parsed.visitsByDate !== 'object') {
-          return { ok: false, message: 'Struktur JSON harus memiliki masters dan visitsByDate.' };
+      function renderStatusModalControls() {
+        const grid = document.getElementById('modal-status-grid');
+        if (state.kuFocusMode) {
+          grid.className = 'flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1';
+          grid.innerHTML = STATUS_LIST.map((s) => {
+            const active = s.key === 'KU';
+            return `<button type="button" data-action="pick-modal-status" data-status="${esc(s.key)}" class="px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold shrink-0 border ${active ? 'bg-indigo-600 text-white border-indigo-700' : 'bg-slate-100 text-slate-700 border-slate-200'}">${esc(s.short)}</button>`;
+          }).join('');
+        } else {
+          grid.className = 'grid grid-cols-2 sm:grid-cols-4 gap-1.5';
+          grid.innerHTML = STATUS_LIST.map((s) => {
+            const active = state.draftStatus === s.key;
+            return `<button type="button" data-action="pick-modal-status" data-status="${esc(s.key)}" class="btn-touch rounded-lg text-[11px] font-bold border ${active ? 'bg-indigo-600 text-white border-indigo-700' : 'bg-white text-slate-800 border-slate-200 hover:bg-slate-50'}">${esc(s.short)}</button>`;
+          }).join('');
         }
 
-        const cleanMasters = parsed.masters.map(m => ({
-          noKuitansi: String(m.noKuitansi).trim().toUpperCase(),
-          noFaktur: String(m.noFaktur || '').trim().toUpperCase(),
-          nama: String(m.nama).trim().toUpperCase(),
-          barang: String(m.barang || '').trim(),
-          tenor: String(m.tenor || '').trim().toUpperCase(),
-          angsuranKe: String(m.angsuranKe || m.angsuran_ke || '').trim(),
-          wilayah: String(m.wilayah || '').trim(),
-          nominal: parseRupiahInput(m.nominal)
-        }));
+        const kuPanel = document.getElementById('ku-focus-panel');
+        kuPanel.classList.toggle('hidden', !state.kuFocusMode);
 
-        const cleanVisits = {};
-        Object.keys(parsed.visitsByDate).forEach(dateKey => {
-          const arr = parsed.visitsByDate[dateKey];
-          if (Array.isArray(arr)) {
-            cleanVisits[dateKey] = arr
-              .filter(v => v && typeof v.noKuitansi === 'string' && v.noKuitansi.trim())
-              .map(normalizeVisitRecord);
+        if (state.kuFocusMode) {
+          document.getElementById('ku-outcome-chips').innerHTML = KU_OUTCOMES.map((out) => {
+            const active = state.kuOutcome === out;
+            return `<button type="button" data-action="pick-ku-outcome" data-outcome="${esc(out)}" class="px-2.5 py-1.5 rounded-full text-[11px] font-bold border ${active ? 'bg-indigo-600 text-white border-indigo-700' : 'bg-white text-slate-700 border-slate-200'}">${esc(out)}</button>`;
+          }).join('');
+
+          const extra = document.getElementById('ku-extra-fields');
+          if (state.kuOutcome === 'JB') {
+            extra.innerHTML = `
+              <label class="block text-[10px] font-bold text-slate-700">Tanggal Janji Bayar (JB)</label>
+              <input id="ku-jb-date-input" type="date" value="${esc(state.jbDate || shiftIsoDate(state.activeDate, 1))}" class="w-full min-h-[36px] rounded-lg border border-slate-200 bg-white px-2.5 text-xs num-tabular" />
+            `;
+          } else {
+            extra.innerHTML = '';
           }
-        });
+        }
 
-        const totalTagihan = cleanMasters.reduce((sum, m) => sum + parseRupiahInput(m.nominal), 0);
-        state = { masters: cleanMasters, visitsByDate: cleanVisits };
-        saveState();
-        return { ok: true, message: `Berhasil import ${cleanMasters.length} konsumen (${formatRupiah(totalTagihan)}).` };
+        const showBayarBox =
+          state.draftStatus === 'BAYAR' || (state.kuFocusMode && state.kuOutcome === 'BAYAR');
+        document.getElementById('bayar-amount-box').classList.toggle('hidden', !showBayarBox);
+
+        // Show inline JB date input if direct JB selected
+        let directJbBox = document.getElementById('direct-jb-box');
+        if (!directJbBox) {
+          directJbBox = document.createElement('div');
+          directJbBox.id = 'direct-jb-box';
+          directJbBox.className = 'space-y-1';
+          document.getElementById('bayar-amount-box').after(directJbBox);
+        }
+        if (!state.kuFocusMode && state.draftStatus === 'JB') {
+          directJbBox.classList.remove('hidden');
+          directJbBox.innerHTML = `
+            <label class="block text-[10px] font-bold text-slate-700">Tanggal Janji Bayar (JB)</label>
+            <input id="direct-jb-date-input" type="date" value="${esc(state.jbDate || shiftIsoDate(state.activeDate, 1))}" class="w-full min-h-[36px] rounded-lg border border-slate-200 bg-white px-2.5 text-xs num-tabular" />
+          `;
+        } else {
+          directJbBox.classList.add('hidden');
+          directJbBox.innerHTML = '';
+        }
       }
 
-      function bindEvents() {
-        document.addEventListener('click', (e) => {
-          const backdrop = e.target.closest('[data-modal-backdrop]');
-          if (backdrop && e.target === backdrop) {
-            closeModal(backdrop.dataset.modalBackdrop);
+      function adjustInstallmentOnStatusChange(consumer, prevVisit, nextStatus, nextKuOutcome) {
+        const wasPaid = prevVisit.status === 'BAYAR' || (prevVisit.status === 'KU' && prevVisit.kuOutcome === 'BAYAR');
+        const willBePaid = nextStatus === 'BAYAR' || (nextStatus === 'KU' && nextKuOutcome === 'BAYAR');
+        const currentAng = Number(consumer.angsuranKe) || 0;
+
+        if (!wasPaid && willBePaid) {
+          consumer.angsuranKe = currentAng + 1;
+        } else if (wasPaid && !willBePaid) {
+          consumer.angsuranKe = Math.max(0, currentAng - 1);
+        }
+      }
+
+      function saveStatus(cleanReset) {
+        const key = state.modalKey;
+        const consumer = state.consumers.find((c) => c.noKuitansi === key);
+        if (!consumer) return;
+
+        const v = getVisit(state.activeDate, key);
+        const prevSnapshot = { ...v, angsuranKe: consumer.angsuranKe };
+        const note = document.getElementById('status-note-input').value.trim();
+
+        if (cleanReset) {
+          adjustInstallmentOnStatusChange(consumer, v, 'BELUM DI KUNJUNGI', '');
+          v.status = 'BELUM DI KUNJUNGI';
+          v.wasTao = false;
+          v.taoFollowedUp = false;
+          v.kuOutcome = '';
+          v.jbDate = '';
+          v.nominalBayar = 0;
+          v.catatan = note;
+        } else {
+          const nextStatus = state.draftStatus;
+          const nextKuOutcome = nextStatus === 'KU' ? (state.kuOutcome || '') : '';
+          let jbDate = '';
+          if (nextStatus === 'JB') {
+            const el = document.getElementById('direct-jb-date-input');
+            jbDate = (el && el.value) || state.jbDate || shiftIsoDate(state.activeDate, 1);
+          } else if (nextStatus === 'KU' && nextKuOutcome === 'JB') {
+            const el = document.getElementById('ku-jb-date-input');
+            jbDate = (el && el.value) || state.jbDate || shiftIsoDate(state.activeDate, 1);
+          }
+
+          adjustInstallmentOnStatusChange(consumer, v, nextStatus, nextKuOutcome);
+
+          if (nextStatus === 'TAO') {
+            v.wasTao = true;
+            v.taoFollowedUp = false;
+            v.kuOutcome = '';
+          } else if (nextStatus === 'KU' && v.wasTao) {
+            v.taoFollowedUp = Boolean(nextKuOutcome);
+            v.kuOutcome = nextKuOutcome;
+          } else if (nextStatus === 'KU') {
+            v.kuOutcome = nextKuOutcome;
+          }
+
+          const isPaid = nextStatus === 'BAYAR' || (nextStatus === 'KU' && nextKuOutcome === 'BAYAR');
+          const rawNominal = parseDigits(document.getElementById('status-nominal-input').value);
+          v.nominalBayar = isPaid ? (rawNominal || consumer.nominal || 0) : 0;
+          v.status = nextStatus;
+          v.jbDate = jbDate;
+          v.catatan = note;
+        }
+
+        persistState();
+        document.getElementById('status-modal-backdrop').classList.add('hidden');
+        renderAll();
+
+        const paidMsg = v.nominalBayar > 0 ? ` • ${formatRupiah(v.nominalBayar)}` : '';
+        showToast(`Status ${consumer.nama}: ${v.status}${paidMsg}`, 'Urungkan', () => {
+          consumer.angsuranKe = prevSnapshot.angsuranKe;
+          state.visits[state.activeDate][key] = {
+            status: prevSnapshot.status,
+            wasTao: prevSnapshot.wasTao,
+            taoFollowedUp: prevSnapshot.taoFollowedUp,
+            kuOutcome: prevSnapshot.kuOutcome,
+            jbDate: prevSnapshot.jbDate,
+            nominalBayar: prevSnapshot.nominalBayar,
+            catatan: prevSnapshot.catatan
+          };
+          persistState();
+          renderAll();
+        });
+      }
+
+      // Consumer Modal
+      function openConsumerModal(key) {
+        state.editingConsumerKey = key || null;
+        const c = key ? state.consumers.find((x) => x.noKuitansi === key) : null;
+
+        document.getElementById('consumer-modal-title').textContent = c ? 'Edit Konsumen' : 'Tambah Konsumen';
+        document.getElementById('c-kuitansi').value = c ? c.noKuitansi : '';
+        document.getElementById('c-kuitansi').disabled = Boolean(c);
+        document.getElementById('c-faktur').value = c ? c.noFaktur : '';
+        document.getElementById('c-nama').value = c ? c.nama : '';
+        document.getElementById('c-barang').value = c ? c.barang : '';
+        document.getElementById('c-tenor').value = c ? c.tenor : '';
+        document.getElementById('c-angsuran').value = c ? (c.angsuranKe || 0) : 1;
+        document.getElementById('c-wilayah').value = c ? c.wilayah : '';
+        const nom = c ? (c.nominal || 0) : 0;
+        document.getElementById('c-nominal').value = nom ? formatRupiah(nom) : '';
+        document.getElementById('c-nominal-preview').textContent = `Preview: ${formatRupiah(nom)}`;
+
+        document.getElementById('consumer-modal-backdrop').classList.remove('hidden');
+      }
+
+      function saveConsumer() {
+        const nama = document.getElementById('c-nama').value.trim();
+        if (!nama) {
+          showToast('Nama konsumen wajib diisi.');
+          return;
+        }
+        const nominal = parseDigits(document.getElementById('c-nominal').value);
+        const angsuranKe = Math.max(0, parseInt(document.getElementById('c-angsuran').value, 10) || 0);
+        const noFaktur = document.getElementById('c-faktur').value.trim();
+        const barang = document.getElementById('c-barang').value.trim();
+        const tenor = document.getElementById('c-tenor').value.trim();
+        const wilayah = document.getElementById('c-wilayah').value.trim();
+
+        if (state.editingConsumerKey) {
+          const c = state.consumers.find((x) => x.noKuitansi === state.editingConsumerKey);
+          if (!c) return;
+          c.nama = nama;
+          c.noFaktur = noFaktur;
+          c.barang = barang;
+          c.tenor = tenor;
+          c.angsuranKe = angsuranKe;
+          c.wilayah = wilayah;
+          c.nominal = nominal;
+          showToast(`Konsumen ${nama} diperbarui (${formatRupiah(nominal)}).`);
+        } else {
+          let noKuitansi = document.getElementById('c-kuitansi').value.trim();
+          if (!noKuitansi) {
+            noKuitansi = `AUTO-${Date.now().toString().slice(-6)}`;
+          }
+          if (state.consumers.some((x) => x.noKuitansi === noKuitansi)) {
+            showToast('No. Kuitansi sudah ada di master.');
             return;
           }
-
-          const btn = e.target.closest('[data-action]');
-          if (!btn) return;
-          const action = btn.dataset.action;
-
-          if (action === 'shift-date') {
-            activeDate = addDaysISO(activeDate, Number(btn.dataset.delta || 0));
-            document.getElementById('active-date-input').value = activeDate;
-            activeJbDateFilter = '';
-            renderAll();
-          } else if (action === 'switch-tab') {
-            switchTab(btn.dataset.tab);
-          } else if (action === 'quick-filter-status') {
-            const st = btn.dataset.status || '';
-            const sel = document.getElementById('daily-status');
-            sel.value = sel.value === st ? '' : st;
-            if (sel.value !== 'JB') activeJbDateFilter = '';
-            switchTab('harian');
-            renderHeaderStats();
-            renderDailyList();
-          } else if (action === 'pick-jb-date') {
-            activeJbDateFilter = btn.dataset.jbDate || '';
-            document.getElementById('daily-status').value = 'JB';
-            renderJbDatePills('jb-date-pills', activeJbDateFilter);
-            renderJbDatePills('sheet-jb-date-pills', activeJbDateFilter);
-            renderDailyList();
-          } else if (action === 'reset-filters') {
-            document.getElementById('daily-search').value = '';
-            document.getElementById('daily-wilayah').value = '';
-            document.getElementById('daily-status').value = '';
-            activeJbDateFilter = '';
-            closeModal('filter-sheet-modal');
-            renderHeaderStats();
-            renderDailyList();
-          } else if (action === 'open-filter-sheet') {
-            openFilterSheet();
-          } else if (action === 'pick-sheet-status') {
-            const picked = btn.dataset.status || '';
-            const grid = document.getElementById('sheet-status-grid');
-            grid.dataset.selectedStatus = picked;
-            const st = picked;
-            const allBtn = `
-              <button type="button" data-action="pick-sheet-status" data-status=""
-                class="btn-touch col-span-2 px-3 rounded-xl border text-xs font-bold ${st === '' ? 'theme-btn-primary border-transparent' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
-                Semua Status
-              </button>
-            `;
-            const taoBelumBtn = `
-              <button type="button" data-action="pick-sheet-status" data-status="TAO_BELUM_KU"
-                class="btn-touch col-span-2 px-3 rounded-xl border text-xs font-bold ${st === 'TAO_BELUM_KU' ? 'bg-purple-700 text-white border-purple-800' : 'bg-purple-50 text-purple-900 border-purple-200 hover:bg-purple-100'}">
-                TAO Belum Di KU (TAO belum di KU)
-              </button>
-            `;
-            const statusBtns = STATUS_LIST.map(s => `
-              <button type="button" data-action="pick-sheet-status" data-status="${esc(s)}"
-                class="btn-touch px-2.5 rounded-xl border text-xs font-bold ${st === s ? 'theme-btn-primary border-transparent' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
-                ${esc(s)}
-              </button>
-            `).join('');
-            grid.innerHTML = allBtn + taoBelumBtn + statusBtns;
-            const sheetJbWrap = document.getElementById('sheet-jb-date-pills-wrap');
-            if (sheetJbWrap) {
-              sheetJbWrap.classList.toggle('hidden', st !== 'JB');
-              if (st === 'JB') renderJbDatePills('sheet-jb-date-pills', activeJbDateFilter);
-            }
-          } else if (action === 'apply-filter-sheet') {
-            const grid = document.getElementById('sheet-status-grid');
-            const pickedStatus = grid ? (grid.dataset.selectedStatus || '') : '';
-            document.getElementById('daily-search').value = document.getElementById('sheet-daily-search').value;
-            document.getElementById('daily-wilayah').value = document.getElementById('sheet-daily-wilayah').value;
-            document.getElementById('daily-status').value = pickedStatus;
-            if (pickedStatus !== 'JB') activeJbDateFilter = '';
-            closeModal('filter-sheet-modal');
-            renderHeaderStats();
-            renderDailyList();
-          } else if (action === 'open-status') {
-            openStatusModal(btn.dataset.key);
-          } else if (action === 'open-detail') {
-            openDetailModal(btn.dataset.key);
-          } else if (action === 'detail-to-status') {
-            closeModal('detail-modal');
-            openStatusModal(btn.dataset.key);
-          } else if (action === 'pick-status') {
-            statusSelected = btn.dataset.status;
-            kuFocusExpanded = false;
-            if (statusSelected !== 'KU') kuOutcomeSelected = null;
-            renderStatusModalButtons();
-          } else if (action === 'expand-status-grid') {
-            kuFocusExpanded = true;
-            renderStatusModalButtons();
-          } else if (action === 'pick-ku-outcome') {
-            kuOutcomeSelected = btn.dataset.outcome;
-            renderStatusModalButtons();
-          } else if (action === 'insert-note-chip') {
-            const ta = document.getElementById('status-note-input');
-            const chip = btn.dataset.note || '';
-            ta.value = ta.value ? `${ta.value} ${chip}` : chip;
-          } else if (action === 'save-status-modal') {
-            if (!statusTargetKey) return;
-            const v = getVisits(activeDate).find(x => x.noKuitansi === statusTargetKey);
-            const m = getMaster(statusTargetKey);
-            if (!v) return;
-            const prevStatus = v.status;
-            const prevWasPaid = isVisitPaid(v);
-            const catatan = document.getElementById('status-note-input').value.trim();
-            const nominalVal = parseRupiahInput(document.getElementById('status-nominal-input').value);
-            const jbDateVal = document.getElementById('status-jb-date-input').value || '';
-
-            if (statusSelected === 'KU' && !kuOutcomeSelected) {
-              showToast('Pilih hasil Kunjung Ulang (KU) terlebih dahulu.');
-              return;
-            }
-
-            if (statusSelected === 'BELUM DI KUNJUNGI') {
-              v.status = 'BELUM DI KUNJUNGI';
-              v.kuOutcome = null;
-              v.jbDate = '';
-              v.nominalBayar = 0;
-              v.wasTao = false;
-              v.taoFollowedUp = false;
-              v.catatan = catatan;
-              v.logs.push({ time: nowTimeLabel(), status: 'BELUM DI KUNJUNGI', catatan: catatan || 'Reset bersih ke BELUM DI KUNJUNGI.' });
-            } else {
-              const wasTaoBefore = Boolean(v.wasTao || prevStatus === 'TAO');
-              v.wasTao = wasTaoBefore || statusSelected === 'TAO';
-
-              if (statusSelected === 'KU') {
-                v.status = 'KU';
-                v.kuOutcome = kuOutcomeSelected;
-                v.taoFollowedUp = wasTaoBefore ? true : false;
-                v.nominalBayar = kuOutcomeSelected === 'BAYAR' ? nominalVal : 0;
-                v.jbDate = kuOutcomeSelected === 'JB' ? jbDateVal : '';
-                v.catatan = catatan;
-                const logNote = kuOutcomeSelected === 'JB' && jbDateVal
-                  ? `Janji Bayar: ${formatDateLongId(jbDateVal)}${catatan ? ' • ' + catatan : ''}`
-                  : (catatan || `KU → ${kuOutcomeSelected}`);
-                v.logs.push({ time: nowTimeLabel(), status: `KU → ${kuOutcomeSelected}`, catatan: logNote });
-              } else {
-                v.status = statusSelected;
-                v.kuOutcome = null;
-                v.taoFollowedUp = wasTaoBefore && statusSelected !== 'TAO' ? true : false;
-                v.nominalBayar = statusSelected === 'BAYAR' ? nominalVal : 0;
-                v.jbDate = statusSelected === 'JB' ? jbDateVal : '';
-                v.catatan = catatan;
-                const logNote = statusSelected === 'JB' && jbDateVal
-                  ? `Janji Bayar: ${formatDateLongId(jbDateVal)}${catatan ? ' • ' + catatan : ''}`
-                  : catatan;
-                v.logs.push({ time: nowTimeLabel(), status: statusSelected, catatan: logNote });
-              }
-            }
-
-            const nowPaid = isVisitPaid(v);
-            let angsuranMsg = '';
-            if (!prevWasPaid && nowPaid) {
-              const adj = adjustAngsuranKe(m, 1);
-              if (adj.changed) angsuranMsg = ` • Angsuran naik ke ${formatAngsuranKe(adj.next)}`;
-            } else if (prevWasPaid && !nowPaid) {
-              const adj = adjustAngsuranKe(m, -1);
-              if (adj.changed) angsuranMsg = ` • Angsuran kembali ke ${formatAngsuranKe(adj.next)}`;
-            }
-
-            saveState();
-            closeModal('status-modal');
-            renderAll();
-            showToast(`Status disimpan${angsuranMsg}.`);
-          } else if (action === 'open-master-new-schedule') {
-            openMasterModal(null, true);
-          } else if (action === 'edit-master') {
-            openMasterModal(btn.dataset.key, false);
-          } else if (action === 'delete-master') {
-            const key = btn.dataset.key;
-            state.masters = state.masters.filter(m => m.noKuitansi !== key);
-            Object.keys(state.visitsByDate).forEach(d => {
-              state.visitsByDate[d] = (state.visitsByDate[d] || []).filter(v => v.noKuitansi !== key);
-            });
-            saveState();
-            renderAll();
-            showToast('Data konsumen dihapus.');
-          } else if (action === 'schedule-master') {
-            const key = btn.dataset.key;
-            if (addToActiveDate(key)) {
-              saveState();
-              renderAll();
-              showToast('Dimasukkan ke jadwal tanggal aktif.');
-            }
-          } else if (action === 'open-pull-modal') {
-            openPullModal();
-          } else if (action === 'toggle-pull-item') {
-            const key = btn.dataset.key;
-            if (btn.checked) pullSelected.add(key);
-            else pullSelected.delete(key);
-            document.getElementById('pull-selected-count').textContent = `${pullSelected.size} dipilih`;
-          } else if (action === 'toggle-select-all-pull') {
-            const activeKeys = new Set(getVisits(activeDate).map(v => v.noKuitansi));
-            const unscheduled = state.masters.filter(m => !activeKeys.has(m.noKuitansi));
-            const allSelected = unscheduled.length > 0 && unscheduled.every(m => pullSelected.has(m.noKuitansi));
-            if (allSelected) unscheduled.forEach(m => pullSelected.delete(m.noKuitansi));
-            else unscheduled.forEach(m => pullSelected.add(m.noKuitansi));
-            renderPullList();
-          } else if (action === 'commit-pull') {
-            let added = 0;
-            pullSelected.forEach(key => {
-              if (addToActiveDate(key)) added++;
-            });
-            saveState();
-            closeModal('pull-master-modal');
-            renderAll();
-            showToast(added > 0 ? `${added} konsumen dimasukkan ke jadwal.` : 'Tidak ada konsumen baru ditambahkan.');
-          } else if (action === 'ask-remove-schedule') {
-            const key = btn.dataset.key;
-            const m = getMaster(key);
-            pendingRemoveSchedule = { date: activeDate, key };
-            document.getElementById('remove-schedule-desc').textContent =
-              `Keluarkan ${m ? m.nama : displayKuitansiLabel(key)} dari jadwal tanggal ${formatDateIndo(activeDate)}?`;
-            openModal('remove-schedule-modal');
-          } else if (action === 'confirm-remove-schedule') {
-            if (!pendingRemoveSchedule) return;
-            const { date, key } = pendingRemoveSchedule;
-            const list = getVisits(date);
-            const idx = list.findIndex(v => v.noKuitansi === key);
-            if (idx !== -1) {
-              const [removed] = list.splice(idx, 1);
-              const m = getMaster(key);
-              saveState();
-              closeModal('remove-schedule-modal');
-              pendingRemoveSchedule = null;
-              renderAll();
-              showToast(`${m ? m.nama : displayKuitansiLabel(key)} dikeluarkan.`, { date, index: idx, record: removed });
-            }
-          } else if (action === 'undo-remove-schedule') {
-            if (!lastRemovedSchedule) return;
-            const { date, index, record } = lastRemovedSchedule;
-            const list = getVisits(date);
-            if (!list.some(v => v.noKuitansi === record.noKuitansi)) {
-              list.splice(Math.min(index, list.length), 0, record);
-              saveState();
-              renderAll();
-            }
-            lastRemovedSchedule = null;
-            document.getElementById('toast').classList.add('hidden');
-            showToast('Jadwal dikembalikan.');
-          } else if (action === 'export-json') {
-            triggerExportJson();
-          } else if (action === 'copy-export-json') {
-            copyExportJson();
-          } else if (action === 'share-json') {
-            if (navigator.share && lastExportPayload) {
-              navigator.share({ title: `kolektor-columbus-${activeDate}.json`, text: lastExportPayload }).catch(() => {});
-            }
-          } else if (action === 'trigger-import-json') {
-            document.getElementById('import-json-input').click();
-          } else if (action === 'close-modal') {
-            closeModal(btn.dataset.modal);
-          } else if (action === 'scroll-to-top') {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        });
-
-        document.addEventListener('input', (e) => {
-          const el = e.target;
-          if (el.id === 'daily-search') {
-            renderDailyList();
-          } else if (el.id === 'master-search') {
-            renderMasterList();
-          } else if (el.id === 'pull-master-search') {
-            renderPullList();
-          } else if (el.id === 'm-nominal') {
-            syncRupiahInputUI('m-nominal', 'm-nominal-preview');
-          } else if (el.id === 'status-nominal-input') {
-            syncRupiahInputUI('status-nominal-input', 'status-nominal-preview');
-          } else if (el.id === 'm-no-kuitansi' || el.id === 'm-nama') {
-            checkMasterDuplicateWarning();
-          }
-        });
-
-        document.addEventListener('change', (e) => {
-          const el = e.target;
-          if (el.id === 'active-date-input') {
-            if (el.value) {
-              activeDate = el.value;
-              activeJbDateFilter = '';
-              renderAll();
-            }
-          } else if (el.id === 'daily-wilayah') {
-            renderDailyList();
-          } else if (el.id === 'daily-status') {
-            if (el.value !== 'JB') activeJbDateFilter = '';
-            renderHeaderStats();
-            renderDailyList();
-          } else if (el.id === 'status-jb-date-input') {
-            renderStatusModalButtons();
-          } else if (el.id === 'import-json-input' && el.files && el.files[0]) {
-            const reader = new FileReader();
-            reader.onload = () => {
-              const res = importJsonText(String(reader.result || ''));
-              renderAll();
-              showToast(res.message);
-            };
-            reader.readAsText(el.files[0]);
-            el.value = '';
-          }
-        });
-
-        document.getElementById('master-form').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const editKey = document.getElementById('m-edit-key').value.trim().toUpperCase();
-          const rawKuitansi = document.getElementById('m-no-kuitansi').value.trim().toUpperCase();
-          const nama = document.getElementById('m-nama').value.trim().toUpperCase();
-          if (!nama) return;
-
-          const key = rawKuitansi || (editKey && isAutoKuitansi(editKey) ? editKey : generateAutoKuitansi());
-          const record = {
-            noKuitansi: key,
-            noFaktur: document.getElementById('m-no-faktur').value.trim().toUpperCase(),
+          const newConsumer = {
+            noKuitansi,
+            noFaktur,
             nama,
-            barang: document.getElementById('m-barang').value.trim(),
-            tenor: document.getElementById('m-tenor').value.trim().toUpperCase(),
-            angsuranKe: document.getElementById('m-angsuran-ke').value.trim(),
-            wilayah: document.getElementById('m-wilayah').value.trim(),
-            nominal: parseRupiahInput(document.getElementById('m-nominal').value)
+            barang,
+            tenor,
+            angsuranKe,
+            wilayah,
+            nominal
           };
-
-          if (editKey) {
-            const idx = state.masters.findIndex(m => m.noKuitansi === editKey);
-            if (idx !== -1) state.masters[idx] = record;
-            if (editKey !== key) {
-              Object.keys(state.visitsByDate).forEach(d => {
-                (state.visitsByDate[d] || []).forEach(v => {
-                  if (v.noKuitansi === editKey) v.noKuitansi = key;
-                });
-              });
-            }
-          } else {
-            const existingIdx = state.masters.findIndex(m => m.noKuitansi === key);
-            if (existingIdx !== -1) state.masters[existingIdx] = record;
-            else state.masters.unshift(record);
-          }
-
-          if (document.getElementById('m-schedule-check').checked) {
-            addToActiveDate(key);
-          }
-
-          saveState();
-          closeModal('master-modal');
-          renderAll();
-          showToast(editKey ? 'Data konsumen diperbarui.' : 'Data konsumen disimpan.');
-        });
-
-        const sentinel = document.getElementById('sticky-sentinel');
-        const rollBar = document.getElementById('tab-roll-bar');
-        if (sentinel && rollBar && 'IntersectionObserver' in window) {
-          const observer = new IntersectionObserver(
-            (entries) => {
-              const stuck = !entries[0].isIntersecting;
-              rollBar.classList.toggle('is-stuck', stuck);
-            },
-            { threshold: [0] }
-          );
-          observer.observe(sentinel);
+          state.consumers.unshift(newConsumer);
+          const dayMap = ensureDateVisits(state.activeDate);
+          dayMap[noKuitansi] = {
+            status: 'BELUM DI KUNJUNGI',
+            wasTao: false,
+            taoFollowedUp: false,
+            kuOutcome: '',
+            jbDate: '',
+            nominalBayar: 0,
+            catatan: ''
+          };
+          showToast(`Ditambahkan: ${nama} (${formatRupiah(nominal)}).`);
         }
 
-        const scrollTopBtn = document.getElementById('scroll-top-btn');
-        function syncScrollTopBtn() {
-          if (!scrollTopBtn) return;
-          scrollTopBtn.classList.toggle('is-visible', window.scrollY > 280);
-        }
-        window.addEventListener('scroll', syncScrollTopBtn, { passive: true });
-        syncScrollTopBtn();
+        persistState();
+        document.getElementById('consumer-modal-backdrop').classList.add('hidden');
+        renderAll();
       }
 
-      document.addEventListener('DOMContentLoaded', () => {
-        loadState();
-        document.getElementById('active-date-input').value = activeDate;
-        bindEvents();
-        renderAll();
+      // Event Delegation
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.dataset.action;
+
+        if (action === 'shift-date') {
+          const delta = Number(target.dataset.delta || 0);
+          state.activeDate = shiftIsoDate(state.activeDate, delta);
+          state.jbDateFilter = '';
+          persistState();
+          renderAll();
+        } else if (action === 'switch-tab') {
+          switchTab(target.dataset.tab);
+        } else if (action === 'filter-status') {
+          const st = target.dataset.status || '';
+          state.taoPendingOnly = false;
+          state.statusFilter = state.statusFilter === st ? '' : st;
+          if (state.statusFilter !== 'JB') state.jbDateFilter = '';
+          renderFilterControls();
+          renderDailyList();
+        } else if (action === 'filter-tao-pending') {
+          state.statusFilter = '';
+          state.jbDateFilter = '';
+          state.taoPendingOnly = !state.taoPendingOnly;
+          renderFilterControls();
+          renderDailyList();
+        } else if (action === 'set-jb-date') {
+          state.jbDateFilter = target.dataset.date || '';
+          renderFilterControls();
+          renderDailyList();
+        } else if (action === 'reset-filters') {
+          state.search = '';
+          state.wilayah = '';
+          state.statusFilter = '';
+          state.taoPendingOnly = false;
+          state.jbDateFilter = '';
+          document.getElementById('daily-search').value = '';
+          document.getElementById('filter-sheet-backdrop').classList.add('hidden');
+          renderFilterControls();
+          renderDailyList();
+        } else if (action === 'open-filter-sheet') {
+          document.getElementById('filter-sheet-backdrop').classList.remove('hidden');
+        } else if (action === 'close-filter-sheet') {
+          document.getElementById('filter-sheet-backdrop').classList.add('hidden');
+        } else if (action === 'apply-filter-sheet') {
+          state.wilayah = document.getElementById('sheet-wilayah').value;
+          state.statusFilter = document.getElementById('sheet-status').value;
+          state.taoPendingOnly = false;
+          document.getElementById('filter-sheet-backdrop').classList.add('hidden');
+          renderFilterControls();
+          renderDailyList();
+        } else if (action === 'open-status') {
+          openStatusModal(target.dataset.key);
+        } else if (action === 'close-status-modal') {
+          document.getElementById('status-modal-backdrop').classList.add('hidden');
+        } else if (action === 'pick-modal-status') {
+          const picked = target.dataset.status;
+          state.draftStatus = picked;
+          state.kuFocusMode = picked === 'KU';
+          if (picked === 'KU' && !state.kuOutcome) state.kuOutcome = 'JB';
+          renderStatusModalControls();
+        } else if (action === 'exit-ku-focus') {
+          state.kuFocusMode = false;
+          state.draftStatus = 'BELUM DI KUNJUNGI';
+          renderStatusModalControls();
+        } else if (action === 'pick-ku-outcome') {
+          state.kuOutcome = target.dataset.outcome || '';
+          renderStatusModalControls();
+        } else if (action === 'quick-note') {
+          const noteEl = document.getElementById('status-note-input');
+          noteEl.value = target.dataset.note || '';
+        } else if (action === 'save-status') {
+          saveStatus(false);
+        } else if (action === 'reset-status-clean') {
+          saveStatus(true);
+        } else if (action === 'remove-schedule') {
+          const key = target.dataset.key;
+          const dayMap = ensureDateVisits(state.activeDate);
+          const consumer = state.consumers.find((c) => c.noKuitansi === key);
+          const backup = dayMap[key] ? { ...dayMap[key] } : null;
+          delete dayMap[key];
+          persistState();
+          renderAll();
+          showToast(
+            `${consumer ? consumer.nama : key} dihapus dari jadwal ${formatDateShortId(state.activeDate)}.`,
+            'Urungkan',
+            () => {
+              if (backup) {
+                state.visits[state.activeDate][key] = backup;
+                persistState();
+                renderAll();
+              }
+            }
+          );
+        } else if (action === 'open-consumer-modal') {
+          openConsumerModal(null);
+        } else if (action === 'edit-consumer') {
+          openConsumerModal(target.dataset.key);
+        } else if (action === 'close-consumer-modal') {
+          document.getElementById('consumer-modal-backdrop').classList.add('hidden');
+        } else if (action === 'save-consumer') {
+          saveConsumer();
+        } else if (action === 'add-to-today') {
+          const key = target.dataset.key;
+          const dayMap = ensureDateVisits(state.activeDate);
+          if (!dayMap[key]) {
+            dayMap[key] = {
+              status: 'BELUM DI KUNJUNGI',
+              wasTao: false,
+              taoFollowedUp: false,
+              kuOutcome: '',
+              jbDate: '',
+              nominalBayar: 0,
+              catatan: ''
+            };
+            persistState();
+            renderAll();
+            showToast('Dijadwalkan ke tanggal aktif.');
+          }
+        } else if (action === 'open-io-modal') {
+          document.getElementById('io-modal-backdrop').classList.remove('hidden');
+        } else if (action === 'close-io-modal') {
+          document.getElementById('io-modal-backdrop').classList.add('hidden');
+        } else if (action === 'export-json') {
+          const payload = JSON.stringify(
+            { consumers: state.consumers, visits: state.visits, activeDate: state.activeDate },
+            null,
+            2
+          );
+          document.getElementById('io-json-textarea').value = payload;
+          try {
+            const temp = document.createElement('textarea');
+            temp.value = payload;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            temp.remove();
+            showToast('JSON disalin ke clipboard.');
+          } catch (err) {
+            showToast('JSON siap di kotak teks.');
+          }
+        } else if (action === 'import-json') {
+          try {
+            const raw = document.getElementById('io-json-textarea').value.trim();
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.consumers)) state.consumers = parsed.consumers;
+            if (parsed.visits && typeof parsed.visits === 'object') state.visits = parsed.visits;
+            if (parsed.activeDate) state.activeDate = parsed.activeDate;
+            persistState();
+            renderAll();
+            const totalNom = state.consumers.reduce((acc, c) => acc + (Number(c.nominal) || 0), 0);
+            document.getElementById('io-modal-backdrop').classList.add('hidden');
+            showToast(`Import sukses: ${state.consumers.length} konsumen • ${formatRupiah(totalNom)}.`);
+          } catch (err) {
+            showToast('Format JSON tidak valid.');
+          }
+        } else if (action === 'scroll-to-top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       });
+
+      // Live inputs & dot-separated Rupiah formatting
+      document.getElementById('active-date-input').addEventListener('change', (e) => {
+        if (e.target.value) {
+          state.activeDate = e.target.value;
+          state.jbDateFilter = '';
+          persistState();
+          renderAll();
+        }
+      });
+
+      document.getElementById('daily-search').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderFilterControls();
+        renderDailyList();
+      });
+
+      document.getElementById('daily-wilayah').addEventListener('change', (e) => {
+        state.wilayah = e.target.value;
+        renderFilterControls();
+        renderDailyList();
+      });
+
+      document.getElementById('daily-status').addEventListener('change', (e) => {
+        state.statusFilter = e.target.value;
+        state.taoPendingOnly = false;
+        if (state.statusFilter !== 'JB') state.jbDateFilter = '';
+        renderFilterControls();
+        renderDailyList();
+      });
+
+      document.getElementById('master-search').addEventListener('input', (e) => {
+        state.masterSearch = e.target.value;
+        renderMasterList();
+      });
+
+      document.getElementById('status-nominal-input').addEventListener('input', (e) => {
+        const amt = parseDigits(e.target.value);
+        e.target.value = formatRupiah(amt);
+        document.getElementById('status-nominal-preview').textContent = `Preview: ${formatRupiah(amt)}`;
+      });
+
+      document.getElementById('c-nominal').addEventListener('input', (e) => {
+        const amt = parseDigits(e.target.value);
+        e.target.value = amt ? formatRupiah(amt) : '';
+        document.getElementById('c-nominal-preview').textContent = `Preview: ${formatRupiah(amt)}`;
+      });
+
+      window.addEventListener('scroll', updateStickyFilterVisibility, { passive: true });
+
+      function renderAll() {
+        renderSummary();
+        renderFilterControls();
+        renderDailyList();
+        renderMasterList();
+        updateStickyFilterVisibility();
+      }
+
+      switchTab(state.activeTab);
+      renderAll();
     })();
   </script>
 </body>
