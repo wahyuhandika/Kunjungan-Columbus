@@ -32,7 +32,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Semua modal tertutup secara default agar tidak memblokir interaksi */
+    /* Semua modal tertutup secara default */
     .app-modal {
       display: none;
     }
@@ -86,7 +86,6 @@
       box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.24);
     }
 
-    /* Aksi filter ringkas hanya muncul saat sticky-roll menempel di atas */
     .sticky-filter-controls {
       display: none;
     }
@@ -94,7 +93,7 @@
       display: flex;
     }
 
-    /* Tombol mengambang Ke Atas di kanan bawah */
+    /* Tombol mengambang Ke Atas di pojok kanan bawah */
     #scroll-top-btn {
       opacity: 0;
       transform: translateY(12px) scale(0.95);
@@ -134,7 +133,7 @@
         </a>
       </div>
 
-      <!-- Pemilih Tanggal Aktif (Tanpa ellipsis pada label tanggal) -->
+      <!-- Pemilih Tanggal Aktif (Tanpa elipsis pada label tanggal) -->
       <div class="flex items-center gap-1.5 bg-white/15 rounded-xl p-1 border border-white/20 backdrop-blur-sm">
         <button type="button" data-action="shift-date" data-delta="-1" aria-label="Hari sebelumnya" class="btn-touch min-h-[34px] w-8 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-base shrink-0">‹</button>
         <div class="flex-1 flex items-center justify-between gap-1.5 px-1 min-w-0">
@@ -160,6 +159,21 @@
           </div>
         </div>
         <div id="header-status-grid" class="grid grid-cols-4 gap-1 text-center"></div>
+        <!-- Strip Filter Cepat Khusus TAO Belum Di KU (Perlu KU) -->
+        <button
+          type="button"
+          id="header-tao-belum-ku-btn"
+          data-action="quick-filter-status"
+          data-status="TAO_BELUM_KU"
+          class="w-full mt-1 rounded-lg px-2.5 py-1.5 bg-white/15 border border-white/25 hover:bg-white/25 active:scale-[0.99] transition flex items-center justify-between gap-2 text-left"
+        >
+          <span class="inline-flex items-center gap-1.5 min-w-0">
+            <span id="header-tao-belum-ku-dot" class="h-2 w-2 rounded-full bg-white/40 shrink-0"></span>
+            <span class="text-[11px] font-bold text-white truncate">TAO Belum Di KU</span>
+            <span class="text-[10px] font-medium text-blue-100/85 hidden sm:inline">(Perlu KU)</span>
+          </span>
+          <span id="header-tao-belum-ku-count" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/20 text-white num-tabular shrink-0">0</span>
+        </button>
       </div>
     </div>
   </header>
@@ -299,7 +313,7 @@
           </button>
         </div>
 
-        <!-- Chip Hasil Saat KU Dipilih -->
+        <!-- 6 Chip Hasil Saat KU Dipilih -->
         <div id="ku-submenu-wrap" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-slate-900">Hasil Kunjung Ulang (KU)</span>
@@ -550,7 +564,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'kolektor_columbus_v17';
+      const STORAGE_KEY = 'kolektor_columbus_v19';
       const STATUS_LIST = [
         'BAYAR',
         'JB',
@@ -714,15 +728,18 @@
               },
               {
                 noKuitansi: 'KWTSFT26020541',
-                initialStatus: 'BELUM DI KUNJUNGI',
-                status: 'BELUM DI KUNJUNGI',
-                kuResult: '',
-                jbDate: '',
+                initialStatus: 'TAO',
+                status: 'KU',
+                kuResult: 'JB',
+                jbDate: nextWeek,
                 nominalBayar: 0,
-                catatan: '',
-                wasTao: false,
-                taoFollowedUp: false,
-                logs: []
+                catatan: 'Sudah di-KU, janji bayar minggu depan.',
+                wasTao: true,
+                taoFollowedUp: true,
+                logs: [
+                  { time: '08:50', status: 'TAO', catatan: 'Rumah tutup.' },
+                  { time: '11:30', status: 'KU → JB', catatan: 'Hasil KU: JB' }
+                ]
               },
               {
                 noKuitansi: 'KWTSFT26020542',
@@ -971,11 +988,11 @@
       }
 
       function isTaoNeedKU(v) {
-        return v.status === 'TAO';
+        return v.status === 'TAO' && !v.taoFollowedUp;
       }
 
       function hasTaoDone(v) {
-        return v.status !== 'TAO' && v.status !== 'BELUM DI KUNJUNGI' && Boolean(v.taoFollowedUp);
+        return v.status !== 'TAO' && v.status !== 'BELUM DI KUNJUNGI' && Boolean(v.wasTao && v.taoFollowedUp);
       }
 
       function getHistory(noKuitansi) {
@@ -1023,7 +1040,7 @@
       function kuChipClasses(opt, isSelected) {
         const palette = {
           'BAYAR': isSelected ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm' : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100',
-          'JB': isSelected ? 'bg-amber-500 text-slate-950 border-amber-600 shadow-sm' : 'bg-amber-50 text-amber-950 border-amber-200 hover:bg-amber-100',
+          'JB': isSelected ? 'bg-amber-500 text-slate-950 border-amber-600 shadow-sm' : 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100',
           'TAO': isSelected ? 'bg-purple-600 text-white border-purple-700 shadow-sm' : 'bg-purple-50 text-purple-900 border-purple-200 hover:bg-purple-100',
           'BATAL': isSelected ? 'bg-rose-600 text-white border-rose-700 shadow-sm' : 'bg-rose-50 text-rose-900 border-rose-200 hover:bg-rose-100',
           'COMPLAIN': isSelected ? 'bg-fuchsia-600 text-white border-fuchsia-700 shadow-sm' : 'bg-fuchsia-50 text-fuchsia-900 border-fuchsia-200 hover:bg-fuchsia-100',
@@ -1098,6 +1115,7 @@
         const activeFilter = document.getElementById('daily-status').value;
         const counts = {};
         STATUS_LIST.forEach(s => { counts[s] = 0; });
+        let taoBelumKuCount = 0;
         let uangMasuk = 0;
 
         visits.forEach(v => {
@@ -1105,6 +1123,9 @@
           counts[s]++;
           if (s !== 'TAO' && v.wasTao) {
             counts['TAO']++;
+          }
+          if (isTaoNeedKU(v)) {
+            taoBelumKuCount++;
           }
           if (isVisitPaid(v)) uangMasuk += getPaid(v, getMaster(v.noKuitansi));
         });
@@ -1123,6 +1144,28 @@
             </button>
           `;
         }).join('');
+
+        const taoBtn = document.getElementById('header-tao-belum-ku-btn');
+        const taoCountEl = document.getElementById('header-tao-belum-ku-count');
+        const taoDotEl = document.getElementById('header-tao-belum-ku-dot');
+        if (taoBtn && taoCountEl && taoDotEl) {
+          const isTaoBelumActive = activeFilter === 'TAO_BELUM_KU';
+          const hasPending = taoBelumKuCount > 0;
+          taoCountEl.textContent = String(taoBelumKuCount);
+          taoBtn.className = `w-full mt-1 rounded-lg px-2.5 py-1.5 border active:scale-[0.99] transition flex items-center justify-between gap-2 text-left ${
+            isTaoBelumActive
+              ? 'ring-2 ring-amber-300 bg-purple-500/45 border-amber-300/80'
+              : (hasPending
+                ? 'bg-purple-500/30 border-purple-200/45 hover:bg-purple-500/40'
+                : 'bg-white/15 border-white/25 hover:bg-white/25')
+          }`;
+          taoCountEl.className = `px-2 py-0.5 rounded-full text-[11px] font-extrabold num-tabular shrink-0 ${
+            hasPending ? 'bg-amber-300 text-slate-950' : 'bg-white/20 text-white'
+          }`;
+          taoDotEl.className = `h-2 w-2 rounded-full shrink-0 ${
+            hasPending ? 'bg-amber-300' : 'bg-white/40'
+          }`;
+        }
       }
 
       function syncFilters() {
@@ -1145,8 +1188,11 @@
 
         const stSel = document.getElementById('daily-status');
         const prevSt = stSel.value;
-        stSel.innerHTML = '<option value="">Semua Status</option>' + STATUS_LIST.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-        if (STATUS_LIST.includes(prevSt)) stSel.value = prevSt;
+        stSel.innerHTML =
+          '<option value="">Semua Status</option>' +
+          '<option value="TAO_BELUM_KU">TAO Belum Di KU</option>' +
+          STATUS_LIST.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+        if (prevSt === 'TAO_BELUM_KU' || STATUS_LIST.includes(prevSt)) stSel.value = prevSt;
 
         syncJbFilterVisibility();
         syncStickyFilterUI();
@@ -1176,7 +1222,13 @@
         }
         if (summary) {
           const parts = [];
-          if (st) parts.push(st === 'JB' && activeJbDateFilter ? `JB (${activeJbDateFilter === '__TANPA_TANGGAL__' ? 'Tanpa Tgl' : formatDateIndo(activeJbDateFilter)})` : st);
+          if (st) {
+            if (st === 'TAO_BELUM_KU') {
+              parts.push('TAO Belum Di KU');
+            } else {
+              parts.push(st === 'JB' && activeJbDateFilter ? `JB (${activeJbDateFilter === '__TANPA_TANGGAL__' ? 'Tanpa Tgl' : formatDateIndo(activeJbDateFilter)})` : st);
+            }
+          }
           if (wil) parts.push(wil);
           if (q) parts.push(`"${q}"`);
           summary.textContent = parts.length ? parts.join(' • ') : 'Semua';
@@ -1198,13 +1250,19 @@
             Semua Status
           </button>
         `;
+        const taoBelumBtn = `
+          <button type="button" data-action="pick-sheet-status" data-status="TAO_BELUM_KU"
+            class="btn-touch col-span-2 px-3 rounded-xl border text-xs font-bold ${st === 'TAO_BELUM_KU' ? 'bg-purple-700 text-white border-purple-800 shadow-sm' : 'bg-purple-50 text-purple-900 border-purple-200 hover:bg-purple-100'}">
+            TAO Belum Di KU (Perlu KU)
+          </button>
+        `;
         const statusBtns = STATUS_LIST.map(s => `
           <button type="button" data-action="pick-sheet-status" data-status="${esc(s)}"
             class="btn-touch px-2.5 rounded-xl border text-xs font-bold ${st === s ? 'bg-[#1d4ed8] text-white border-[#1d4ed8] shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
             ${esc(s)}
           </button>
         `).join('');
-        grid.innerHTML = allBtn + statusBtns;
+        grid.innerHTML = allBtn + taoBelumBtn + statusBtns;
         grid.dataset.selectedStatus = st;
 
         const sheetJbWrap = document.getElementById('sheet-jb-date-pills-wrap');
@@ -1239,7 +1297,9 @@
           if (!m) return false;
           if (wil && m.wilayah !== wil) return false;
           if (st) {
-            if (st === 'TAO') {
+            if (st === 'TAO_BELUM_KU') {
+              if (!isTaoNeedKU(v)) return false;
+            } else if (st === 'TAO') {
               if (v.status !== 'TAO' && !v.wasTao) return false;
             } else if (st === 'BAYAR') {
               if (!isVisitPaid(v)) return false;
@@ -1265,7 +1325,7 @@
         const wrap = document.getElementById('daily-list');
         if (filtered.length === 0) {
           wrap.innerHTML = `
-            <div class="card-surface rounded-2xl border-dashed p-6 text-center space-y-2.5">
+            <div class="card-surface rounded-2xl border-dashed p-6 text-center space-y-3">
               <div class="text-xs font-semibold text-slate-600">Belum ada jadwal kunjungan yang cocok pada tanggal ini.</div>
               <button type="button" data-action="open-pull-modal" class="btn-touch px-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-bold shadow-sm">
                 Tarik Data Konsumen
@@ -1320,7 +1380,7 @@
                 ${taoDone ? `
                   <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 flex items-center justify-between gap-2 text-xs">
                     <span class="font-bold text-emerald-900">TAO Sudah Di KU</span>
-                    <span class="font-extrabold text-emerald-700 num-tabular">Hasil: ${esc(resultLabel)}</span>
+                    <span class="font-extrabold text-emerald-800 num-tabular">Hasil: ${esc(resultLabel)}</span>
                   </div>
                 ` : ''}
 
@@ -1822,8 +1882,13 @@
           if (grid) {
             grid.dataset.selectedStatus = picked;
             grid.querySelectorAll('[data-action="pick-sheet-status"]').forEach(el => {
-              const isSel = (el.dataset.status || '') === picked;
-              el.className = `btn-touch ${el.dataset.status === '' ? 'col-span-2 px-3' : 'px-2.5'} rounded-xl border text-xs font-bold ${isSel ? 'bg-[#1d4ed8] text-white border-[#1d4ed8] shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`;
+              const sVal = el.dataset.status || '';
+              const isSel = sVal === picked;
+              if (sVal === 'TAO_BELUM_KU') {
+                el.className = `btn-touch col-span-2 px-3 rounded-xl border text-xs font-bold ${isSel ? 'bg-purple-700 text-white border-purple-800 shadow-sm' : 'bg-purple-50 text-purple-900 border-purple-200 hover:bg-purple-100'}`;
+              } else {
+                el.className = `btn-touch ${sVal === '' ? 'col-span-2 px-3' : 'px-2.5'} rounded-xl border text-xs font-bold ${isSel ? 'bg-[#1d4ed8] text-white border-[#1d4ed8] shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}`;
+              }
             });
           }
           const sheetJbWrap = document.getElementById('sheet-jb-date-pills-wrap');
@@ -2175,7 +2240,7 @@
         observer.observe(tabRollSentinel);
       }
 
-      // Tampilkan tombol Ke Atas setelah scroll melewati ~320px
+      // Tampilkan tombol Ke Atas setelah scroll melewati 320px
       const scrollTopBtn = document.getElementById('scroll-top-btn');
       if (scrollTopBtn) {
         let scrollTicking = false;
