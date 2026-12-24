@@ -188,7 +188,7 @@
         </div>
       </div>
 
-      <!-- Filter Tanggal JB (Horizontally Scrollable Chip Bar — ONLY shown when active filter === 'JB') -->
+      <!-- Filter Tanggal JB (Hanya tampil saat filter status JB aktif) -->
       <div id="jb-date-filter-wrap" class="hidden space-y-1">
         <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-900/70 px-0.5">Filter Tanggal JB</div>
         <div id="jb-date-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
@@ -425,7 +425,7 @@
     </div>
   </div>
 
-  <!-- MODAL TABEL PREVIEW KUNJUNGAN (SEMUA STATUS) -->
+  <!-- MODAL TABEL PREVIEW KUNJUNGAN (#visit-time-modal) -->
   <div id="visit-time-modal" class="app-modal fixed inset-0 z-50 items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4" data-modal-backdrop="visit-time-modal">
     <div class="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-3">
@@ -537,6 +537,10 @@
         const raw = String(v?.visitTime || v?.taoTime || '').trim();
         return /^\d{2}:\d{2}$/.test(raw) ? raw : '';
       }
+      function getTaoInitialTime(v) {
+        const raw = String(v?.taoInitialTime || v?.taoTime || v?.visitTime || '').trim();
+        return /^\d{2}:\d{2}$/.test(raw) ? raw : '';
+      }
 
       function buildSeedState() {
         const seedDate = '2026-12-24';
@@ -552,11 +556,11 @@
           ],
           visitsByDate: {
             [seedDate]: [
-              { noKuitansi: 'KWTSFT26020528', status: 'TAO', kuResult: '', jbDate: '', visitTime: '09:15', nominalBayar: 0, catatan: '', wasTao: true, taoFollowedUp: false, logs: [{ time: '09:15', text: 'Carry-over TAO awal' }] },
-              { noKuitansi: 'KWTSFT26020541', status: 'KU', kuResult: 'BAYAR', jbDate: '', visitTime: '10:00', nominalBayar: 185000, catatan: 'Bayar lunas angsuran ke-4', wasTao: true, taoFollowedUp: true, logs: [{ time: '10:00', text: 'KU -> BAYAR Rp 185.000' }] },
-              { noKuitansi: 'KWTSFT26020555', status: 'JB', kuResult: '', jbDate: '2026-12-25', visitTime: '10:20', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '10:20', text: 'JB s/d Jum, 25 Des 2026' }] },
-              { noKuitansi: 'KWTSFT26020562', status: 'JB', kuResult: '', jbDate: '2026-12-25', visitTime: '11:15', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '11:15', text: 'JB s/d Jum, 25 Des 2026' }] },
-              { noKuitansi: 'KWTSFT26020569', status: 'JB', kuResult: '', jbDate: '2026-12-26', visitTime: '', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '11:20', text: 'JB s/d Sab, 26 Des 2026' }] }
+              { noKuitansi: 'KWTSFT26020528', status: 'TAO', kuResult: '', jbDate: '', visitTime: '09:15', taoInitialTime: '09:15', nominalBayar: 0, catatan: '', wasTao: true, taoFollowedUp: false, logs: [{ time: '09:15', text: 'Carry-over TAO awal' }] },
+              { noKuitansi: 'KWTSFT26020541', status: 'KU', kuResult: 'BAYAR', jbDate: '', visitTime: '10:00', taoInitialTime: '09:30', nominalBayar: 185000, catatan: 'Bayar lunas angsuran ke-4', wasTao: true, taoFollowedUp: true, logs: [{ time: '10:00', text: 'KU -> BAYAR Rp 185.000' }] },
+              { noKuitansi: 'KWTSFT26020555', status: 'JB', kuResult: '', jbDate: '2026-12-25', visitTime: '10:20', taoInitialTime: '', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '10:20', text: 'JB s/d Jum, 25 Des 2026' }] },
+              { noKuitansi: 'KWTSFT26020562', status: 'JB', kuResult: '', jbDate: '2026-12-25', visitTime: '11:15', taoInitialTime: '', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '11:15', text: 'JB s/d Jum, 25 Des 2026' }] },
+              { noKuitansi: 'KWTSFT26020569', status: 'JB', kuResult: '', jbDate: '2026-12-26', visitTime: '', taoInitialTime: '', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '11:20', text: 'JB s/d Sab, 26 Des 2026' }] }
             ]
           }
         };
@@ -568,12 +572,14 @@
         const wasTao = status === 'TAO' ? true : (status === 'KU' ? Boolean(v.wasTao) : false);
         const taoFollowedUp = status === 'KU' ? Boolean(wasTao && v.taoFollowedUp) : false;
         const visitTime = getVisitTime(v);
+        const taoInitialTime = wasTao ? (getTaoInitialTime(v) || visitTime) : '';
         return {
           noKuitansi: String(v.noKuitansi || '').trim().toUpperCase(),
           status,
           kuResult,
           jbDate: String(v.jbDate || ''),
           visitTime,
+          taoInitialTime,
           nominalBayar: Number(v.nominalBayar) || 0,
           catatan: String(v.catatan || ''),
           wasTao,
@@ -649,7 +655,7 @@
 
       function matchesTableChip(v, chip) {
         if (chip === 'Semua') return true;
-        if (chip === 'TAO') return v.status === 'TAO';
+        if (chip === 'TAO') return hasTaoCarry(v);
         if (chip === 'BAYAR') return isPaid(v);
         if (chip === 'JB') return isJB(v);
         if (chip === 'KU') return v.status === 'KU';
@@ -695,6 +701,7 @@
           const m = getMaster(v.noKuitansi);
           const nama = m ? m.nama : kuitansiLabel(v.noKuitansi);
           const vt = getVisitTime(v);
+          const taoInit = hasTaoCarry(v) ? getTaoInitialTime(v) : '';
           const currMinutes = parseTimeToMinutes(vt);
 
           let gapBadge = '';
@@ -715,15 +722,23 @@
 
           const statusText = `${v.status}${v.status === 'KU' && v.kuResult ? ` → ${v.kuResult}` : ''}`;
           const extraStatus = needsTaoKU(v)
-            ? '<span class="mt-0.5 inline-block px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-bold">TAO perlu KU</span>'
-            : (isJB(v)
-                ? `<span class="mt-0.5 inline-block px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-900 border border-indigo-200 text-[9px] font-bold num-tabular">${esc(v.jbDate ? formatDateShortIndo(v.jbDate) : 'Tanpa Tgl')}</span>`
-                : '');
+            ? '<span class="mt-0.5 inline-block px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-bold">TAO perlu KU</span>'
+            : (hasTaoCarry(v) && v.status === 'KU'
+                ? '<span class="mt-0.5 inline-block px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-900 border border-emerald-200 text-[9px] font-bold">TAO → KU</span>'
+                : (isJB(v)
+                    ? `<span class="mt-0.5 inline-block px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-900 border border-indigo-200 text-[9px] font-bold num-tabular">${esc(v.jbDate ? formatDateShortIndo(v.jbDate) : 'Tanpa Tgl')}</span>`
+                    : ''));
+          const taoInitNote = (taoInit && taoInit !== vt)
+            ? `<div class="text-[9px] text-amber-800 font-semibold num-tabular">Awal TAO: ${esc(taoInit)}</div>`
+            : '';
 
           return `
             <tr class="border-t border-slate-100 hover:bg-slate-50/80">
               <td class="px-2 py-2 text-[11px] font-semibold text-slate-500 num-tabular">${idx + 1}</td>
-              <td class="px-2 py-2 text-[11px] font-extrabold ${vt ? 'text-amber-900' : 'text-slate-400'} num-tabular whitespace-nowrap">${vt ? esc(vt) : '-'}</td>
+              <td class="px-2 py-2 text-[11px] font-extrabold ${vt ? 'text-amber-900' : 'text-slate-400'} num-tabular whitespace-nowrap">
+                <div>${vt ? esc(vt) : '-'}</div>
+                ${taoInitNote}
+              </td>
               <td class="px-2 py-2 text-[11px] text-slate-900">
                 <div class="font-bold truncate max-w-[135px]">${esc(nama)}</div>
                 <div class="text-[9px] text-slate-500 truncate max-w-[135px] num-tabular">${esc(kuitansiLabel(v.noKuitansi))}</div>
@@ -1256,7 +1271,9 @@
         document.getElementById('status-tagihan-hint').textContent = `Tagihan master: ${formatRp(m.nominal)} • Angsuran Ke-${m.angsuranKe || '0'}`;
         document.getElementById('status-jb-date-input').value = v.jbDate || addDaysISO(activeDate, 1);
         updateJbDayPreview();
-        document.getElementById('status-visit-time').value = getVisitTime(v);
+        const prevTime = getVisitTime(v);
+        const taoInit = getTaoInitialTime(v);
+        document.getElementById('status-visit-time').value = prevTime || taoInit || '';
         document.getElementById('status-note-input').value = '';
         renderStatusButtons();
         openModal('status-modal');
@@ -1420,19 +1437,31 @@
             v.catatan = document.getElementById('status-note-input').value.trim();
             v.nominalBayar = eff === 'BAYAR' ? parseDigits(document.getElementById('status-nominal-input').value) : 0;
             v.jbDate = eff === 'JB' ? document.getElementById('status-jb-date-input').value : '';
-            v.visitTime = (document.getElementById('status-visit-time').value || '').trim();
+            const enteredTime = (document.getElementById('status-visit-time').value || '').trim();
+            const prevTime = getVisitTime(v);
+            const prevTaoInit = getTaoInitialTime(v);
             if (statusSelected === 'TAO') {
               v.wasTao = true;
               v.taoFollowedUp = false;
               v.kuResult = '';
+              v.taoInitialTime = enteredTime || prevTaoInit || prevTime || '';
+              v.visitTime = enteredTime || prevTime || v.taoInitialTime || '';
             } else if (statusSelected === 'KU') {
               v.wasTao = wasTaoBefore;
               v.taoFollowedUp = wasTaoBefore;
+              if (wasTaoBefore) {
+                v.taoInitialTime = prevTaoInit || prevTime || enteredTime || '';
+              } else {
+                v.taoInitialTime = '';
+              }
+              v.visitTime = enteredTime || prevTime || v.taoInitialTime || '';
             } else {
-              // Opsi 2: ubah langsung dari TAO ke selain KU -> bersihkan carry-over
+              // Ubah langsung dari TAO ke selain KU -> bersihkan carry-over
               v.wasTao = false;
               v.taoFollowedUp = false;
               v.kuResult = '';
+              v.taoInitialTime = '';
+              v.visitTime = enteredTime || prevTime || '';
             }
             const nextPaid = isPaid(v);
             if (!wasPaid && nextPaid) bumpInstallment(m, 1);
