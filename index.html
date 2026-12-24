@@ -84,7 +84,7 @@
         </div>
       </div>
 
-      <!-- Navigator Tanggal Kunjungan -->
+      <!-- Pemilih Tanggal Kunjungan (<, input date, >) -->
       <div class="flex items-center gap-1.5 bg-slate-950/20 rounded-xl p-1 border border-white/15">
         <button type="button" data-action="shift-date" data-delta="-1" aria-label="Hari sebelumnya" class="btn-tap min-h-[36px] w-9 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-base shrink-0">‹</button>
         <div class="flex-1 flex items-center justify-between gap-2 px-1.5 min-w-0">
@@ -106,7 +106,7 @@
           </div>
         </div>
 
-        <!-- 4x2 Grid: BAYAR, JB, TAO, KU, BATAL, COMPLAIN, TARIK BRG, BELUM -->
+        <!-- 4x2 Grid PERSIS: BAYAR, JB, TAO, KU, BATAL, COMPLAIN, TARIK BRG, BELUM -->
         <div id="header-4x2-grid" class="grid grid-cols-4 gap-1 text-center"></div>
 
         <!-- Bar Terpisah Full-Width: Total Uang Masuk -->
@@ -124,17 +124,17 @@
           <span id="header-uang-masuk-val" class="text-sm font-extrabold text-[#86efac] num-tabular shrink-0">Rp 0</span>
         </button>
 
-        <!-- Bar Kuning: TAO Sudah Di KU -->
+        <!-- Bar Terpisah: TAO Belum Di KU -->
         <button
           type="button"
           id="header-tao-ku-btn"
           data-action="quick-filter-status"
-          data-status="TAO_SUDAH_KU"
+          data-status="TAO_BELUM_KU"
           class="w-full rounded-xl px-3 py-1.5 bg-white/15 border border-amber-300/80 hover:bg-white/25 transition flex items-center justify-between gap-2 text-left"
         >
           <span class="inline-flex items-center gap-2 min-w-0">
-            <span id="header-tao-ku-dot" class="h-2 w-2 rounded-full bg-emerald-300 shrink-0"></span>
-            <span class="text-xs font-bold text-white truncate">TAO Sudah Di KU</span>
+            <span id="header-tao-ku-dot" class="h-2 w-2 rounded-full bg-amber-300 shrink-0"></span>
+            <span class="text-xs font-bold text-white truncate">TAO Belum Di KU</span>
           </span>
           <span id="header-tao-ku-count" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-white/20 text-white num-tabular shrink-0">0</span>
         </button>
@@ -142,12 +142,12 @@
     </div>
   </header>
 
-  <!-- NAVIGASI HANYA 2 TAB: KUNJUNGAN & KONSUMEN (N) -->
+  <!-- NAVIGASI 2 TAB SAJA: KUNJUNGAN & KONSUMEN (N) -->
   <div class="sticky top-0 z-40 bg-[#eef3f8]/92 backdrop-blur-md border-b border-slate-200/70">
     <div class="max-w-2xl mx-auto px-3.5 py-2">
       <nav class="grid grid-cols-2 gap-1 bg-white p-1 rounded-2xl shadow-sm ring-1 ring-slate-200/90" role="tablist">
         <button type="button" role="tab" data-action="switch-tab" data-tab="harian" id="tab-harian" class="btn-tap min-h-[38px] rounded-xl text-xs font-bold bg-[#0f2957] text-white shadow-sm px-2 whitespace-nowrap">Kunjungan</button>
-        <button type="button" role="tab" data-action="switch-tab" data-tab="master" id="tab-master" class="btn-tap min-h-[38px] rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 px-2 whitespace-nowrap">Konsumen (<span id="master-count-tab" class="num-tabular">0</span>)</button>
+        <button type="button" role="tab" data-action="switch-tab" data-tab="master" id="tab-master" class="btn-tap min-h-[38px] rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 px-2 whitespace-nowrap">Konsumen ( <span id="master-count-tab" class="num-tabular">0</span> )</button>
       </nav>
     </div>
   </div>
@@ -172,7 +172,7 @@
         </div>
       </div>
 
-      <!-- Baris Atas Daftar: Info Jumlah & Tombol Jadwal Jam + Tarik Konsumen -->
+      <!-- Bar Ringkasan & Tombol Jadwal Jam + Tarik Konsumen -->
       <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
         <div class="flex items-center gap-1.5 min-w-0">
           <div id="daily-count-info" class="text-xs font-semibold text-slate-500 num-tabular truncate"></div>
@@ -180,7 +180,7 @@
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" data-action="open-visit-time-modal" class="btn-tap min-h-[34px] rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold px-2.5 shadow-sm shrink-0 num-tabular">
-            Jadwal Jam (<span id="visit-time-btn-count">0</span>)
+            Jadwal Jam ( <span id="visit-time-btn-count">0</span> )
           </button>
           <button type="button" data-action="open-pull-modal" class="btn-tap min-h-[34px] rounded-xl bg-white hover:bg-blue-50 text-[#0f2957] border border-blue-200 text-[11px] font-bold px-3 shadow-sm shrink-0">
             + Tarik Konsumen
@@ -188,7 +188,7 @@
         </div>
       </div>
 
-      <!-- Filter Tanggal JB (Hanya tampil saat filter status JB aktif) -->
+      <!-- Filter Tanggal JB (HANYA tampil saat filter status JB aktif) -->
       <div id="jb-date-filter-wrap" class="hidden space-y-1">
         <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-900/70 px-0.5">Filter Tanggal JB</div>
         <div id="jb-date-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
@@ -202,8 +202,8 @@
       <div class="card-clean rounded-2xl p-3 space-y-2.5">
         <div class="grid grid-cols-2 gap-2">
           <button type="button" data-action="open-master-new-schedule" class="btn-tap col-span-2 rounded-xl bg-[#0f2957] hover:bg-[#163a70] text-white text-xs font-bold px-3 shadow-sm">+ Tambah Konsumen</button>
-          <button type="button" data-action="export-json" class="btn-tap rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold px-3">Backup JSON</button>
-          <button type="button" data-action="trigger-import-json" class="btn-tap rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold px-3">Import JSON</button>
+          <button type="button" data-action="export-json" class="btn-tap rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold px-3">Ekspor JSON</button>
+          <button type="button" data-action="trigger-import-json" class="btn-tap rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold px-3">Impor JSON</button>
         </div>
         <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" />
         <input id="master-search" type="text" placeholder="Cari master konsumen: nama, kuitansi, faktur, wilayah..." class="w-full min-h-[44px] px-3.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50/90" />
@@ -356,8 +356,8 @@
         <button type="button" data-action="close-modal" data-modal="status-modal" class="btn-tap w-11 rounded-full bg-slate-100 text-slate-700 font-bold text-sm">✕</button>
       </div>
       <div class="p-4 space-y-3 overflow-y-auto flex-1">
-        <div id="status-tao-banner" class="hidden rounded-xl bg-purple-50 border border-purple-200 px-3 py-2 text-xs text-purple-900 font-semibold">
-          TAO Sudah Di KU: pilih <strong>KU</strong> lalu pilih hasil kunjungan ulang.
+        <div id="status-tao-banner" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-900 font-semibold">
+          TAO: pilih <strong>KU</strong> lalu pilih hasil kunjungan ulang agar jam awal &amp; total TAO tetap terjaga.
         </div>
         <div id="status-modal-grid" class="grid grid-cols-2 gap-2"></div>
         <div id="ku-submenu-wrap" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-2">
@@ -374,11 +374,11 @@
           <input id="status-jb-date-input" type="date" class="w-full min-h-[44px] text-sm rounded-xl border border-slate-300 px-3.5 num-tabular" />
           <div id="status-jb-day-preview" class="text-[11px] font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-lg px-2.5 py-1.5"></div>
         </div>
-        <!-- UNIVERSAL JAM KUNJUNGAN (TAMPIL UNTUK SEMUA STATUS) -->
+        <!-- INPUT JAM KUNJUNGAN UNIVERSAL (SEMUA STATUS) -->
         <div class="space-y-1.5">
           <label for="status-visit-time" class="text-xs font-bold text-slate-700">Jam Kunjungan (Opsional)</label>
           <input id="status-visit-time" type="time" class="w-full min-h-[44px] text-sm font-semibold rounded-xl border border-amber-300 bg-amber-50/50 px-3.5 num-tabular focus:outline-none focus:ring-2 focus:ring-amber-400/40" />
-          <div class="text-[11px] text-slate-500">Berlaku untuk semua status — otomatis tampil &amp; diurutkan di Tabel Preview Kunjungan.</div>
+          <div id="status-tao-init-hint" class="hidden text-[11px] font-semibold text-amber-800 num-tabular"></div>
         </div>
         <div class="space-y-1.5">
           <label class="text-xs font-bold text-slate-700">Catatan Kunjungan</label>
@@ -425,7 +425,7 @@
     </div>
   </div>
 
-  <!-- MODAL TABEL PREVIEW KUNJUNGAN (#visit-time-modal) -->
+  <!-- MODAL TABEL PREVIEW KUNJUNGAN ('Jadwal Jam') -->
   <div id="visit-time-modal" class="app-modal fixed inset-0 z-50 items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4" data-modal-backdrop="visit-time-modal">
     <div class="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-3">
@@ -461,14 +461,15 @@
       'use strict';
 
       const STORAGE_KEY = 'kolektor_columbus_v19';
+      const DEFAULT_DATE = '2026-12-24';
       const STATUS_LIST = ['BAYAR', 'JB', 'TAO', 'KU', 'BATAL', 'COMPLAIN', 'TARIK BARANG', 'BELUM DI KUNJUNGI'];
       const KU_RESULTS = ['BAYAR', 'JB', 'TAO', 'BATAL', 'COMPLAIN', 'TARIK BARANG'];
       const TABLE_FILTER_CHIPS = ['Semua', 'TAO', 'BAYAR', 'JB', 'KU', 'Lainnya'];
 
       let state = { masters: [], visitsByDate: {}, activeTab: 'harian' };
-      let activeDate = '2026-12-24';
+      let activeDate = DEFAULT_DATE;
       let currentTab = 'harian';
-      let activeJbDateFilter = ''; // '' = semua JB, 'NO_DATE' = tanpa tanggal, atau 'YYYY-MM-DD'
+      let activeJbDateFilter = '';
       let activeTableFilter = 'Semua';
       let statusTargetKey = null;
       let statusSelected = 'BELUM DI KUNJUNGI';
@@ -477,10 +478,6 @@
       let bulkPreviewCollapsed = false;
       const pullSelectedKeys = new Set();
 
-      function getTodayISO() {
-        const d = new Date();
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      }
       function addDaysISO(iso, delta) {
         const d = new Date(iso + 'T00:00:00');
         d.setDate(d.getDate() + delta);
@@ -538,12 +535,11 @@
         return /^\d{2}:\d{2}$/.test(raw) ? raw : '';
       }
       function getTaoInitialTime(v) {
-        const raw = String(v?.taoInitialTime || v?.taoTime || v?.visitTime || '').trim();
+        const raw = String(v?.taoInitialTime || v?.taoTime || '').trim();
         return /^\d{2}:\d{2}$/.test(raw) ? raw : '';
       }
 
       function buildSeedState() {
-        const seedDate = '2026-12-24';
         return {
           activeTab: 'harian',
           masters: [
@@ -555,12 +551,12 @@
             { noKuitansi: 'KWTSFT26020588', noFaktur: 'FSBGRT25003011', nama: 'RINA MARLINA', barang: 'Kompor Gas Rinnai 2 Tungku', tenor: 'X10', angsuranKe: '1', wilayah: 'Kawalu', nominal: 150000 }
           ],
           visitsByDate: {
-            [seedDate]: [
-              { noKuitansi: 'KWTSFT26020528', status: 'TAO', kuResult: '', jbDate: '', visitTime: '09:15', taoInitialTime: '09:15', nominalBayar: 0, catatan: '', wasTao: true, taoFollowedUp: false, logs: [{ time: '09:15', text: 'Carry-over TAO awal' }] },
-              { noKuitansi: 'KWTSFT26020541', status: 'KU', kuResult: 'BAYAR', jbDate: '', visitTime: '10:00', taoInitialTime: '09:30', nominalBayar: 185000, catatan: 'Bayar lunas angsuran ke-4', wasTao: true, taoFollowedUp: true, logs: [{ time: '10:00', text: 'KU -> BAYAR Rp 185.000' }] },
+            [DEFAULT_DATE]: [
+              { noKuitansi: 'KWTSFT26020528', status: 'TAO', kuResult: '', jbDate: '', visitTime: '09:15', taoInitialTime: '09:15', nominalBayar: 0, catatan: '', wasTao: true, taoFollowedUp: false, logs: [{ time: '09:15', text: 'TAO awal' }] },
+              { noKuitansi: 'KWTSFT26020541', status: 'KU', kuResult: 'BAYAR', jbDate: '', visitTime: '10:00', taoInitialTime: '08:30', nominalBayar: 185000, catatan: 'Bayar lunas angsuran', wasTao: true, taoFollowedUp: true, logs: [{ time: '08:30', text: 'TAO awal' }, { time: '10:00', text: 'KU -> BAYAR Rp 185.000' }] },
               { noKuitansi: 'KWTSFT26020555', status: 'JB', kuResult: '', jbDate: '2026-12-25', visitTime: '10:20', taoInitialTime: '', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '10:20', text: 'JB s/d Jum, 25 Des 2026' }] },
-              { noKuitansi: 'KWTSFT26020562', status: 'JB', kuResult: '', jbDate: '2026-12-25', visitTime: '11:15', taoInitialTime: '', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '11:15', text: 'JB s/d Jum, 25 Des 2026' }] },
-              { noKuitansi: 'KWTSFT26020569', status: 'JB', kuResult: '', jbDate: '2026-12-26', visitTime: '', taoInitialTime: '', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '11:20', text: 'JB s/d Sab, 26 Des 2026' }] }
+              { noKuitansi: 'KWTSFT26020562', status: 'JB', kuResult: '', jbDate: '2026-12-25', visitTime: '11:00', taoInitialTime: '', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '11:00', text: 'JB s/d Jum, 25 Des 2026' }] },
+              { noKuitansi: 'KWTSFT26020569', status: 'JB', kuResult: '', jbDate: '2026-12-26', visitTime: '13:15', taoInitialTime: '', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '13:15', text: 'JB s/d Sab, 26 Des 2026' }] }
             ]
           }
         };
@@ -601,15 +597,14 @@
               const savedTab = p.activeTab === 'master' ? 'master' : 'harian';
               state = { masters: p.masters, visitsByDate: clean, activeTab: savedTab };
               currentTab = savedTab;
-              const dates = Object.keys(clean);
-              activeDate = clean['2026-12-24'] ? '2026-12-24' : (clean[getTodayISO()] ? getTodayISO() : (dates[0] || '2026-12-24'));
+              activeDate = clean[DEFAULT_DATE] ? DEFAULT_DATE : (Object.keys(clean)[0] || DEFAULT_DATE);
               return;
             }
           }
-        } catch (e) { /* fallback */ }
+        } catch (e) { /* fallback ke seed */ }
         state = buildSeedState();
         currentTab = 'harian';
-        activeDate = '2026-12-24';
+        activeDate = DEFAULT_DATE;
         saveState();
       }
 
@@ -617,7 +612,7 @@
         try {
           state.activeTab = currentTab;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) { /* ignore */ }
+        } catch (e) { /* abaikan error quota */ }
       }
 
       // --- Aturan Bisnis ---
@@ -638,9 +633,6 @@
       }
       function hasTaoCarry(v) {
         return v.status === 'TAO' || (v.status === 'KU' && Boolean(v.wasTao));
-      }
-      function isTaoSudahDiKU(v) {
-        return v.status === 'KU' && Boolean(v.wasTao && v.taoFollowedUp);
       }
       function needsTaoKU(v) {
         return v.status === 'TAO' && !v.taoFollowedUp;
@@ -729,7 +721,7 @@
                     ? `<span class="mt-0.5 inline-block px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-900 border border-indigo-200 text-[9px] font-bold num-tabular">${esc(v.jbDate ? formatDateShortIndo(v.jbDate) : 'Tanpa Tgl')}</span>`
                     : ''));
           const taoInitNote = (taoInit && taoInit !== vt)
-            ? `<div class="text-[9px] text-amber-800 font-semibold num-tabular">Awal TAO: ${esc(taoInit)}</div>`
+            ? `<div class="text-[9px] text-amber-800 font-semibold num-tabular">Jam awal TAO: ${esc(taoInit)}</div>`
             : '';
 
           return `
@@ -758,11 +750,11 @@
         }).join('');
 
         wrap.innerHTML = `
-          <table class="w-full text-left border-collapse min-w-[440px]">
+          <table class="w-full text-left border-collapse min-w-[460px]">
             <thead class="bg-slate-50 text-[10px] font-extrabold uppercase tracking-wider text-slate-600">
               <tr>
                 <th class="px-2 py-2 w-8">No</th>
-                <th class="px-2 py-2 w-12">Jam</th>
+                <th class="px-2 py-2 w-14">Jam</th>
                 <th class="px-2 py-2">Nama Konsumen</th>
                 <th class="px-2 py-2">Status</th>
                 <th class="px-2 py-2 text-right">Jeda / Aksi</th>
@@ -791,19 +783,22 @@
         const counts = {};
         STATUS_LIST.forEach(s => { counts[s] = 0; });
         let uangMasuk = 0;
-        let taoSudahDiKU = 0;
+        let taoBelumDiKU = 0;
 
         visits.forEach(v => {
           const s = STATUS_LIST.includes(v.status) ? v.status : 'BELUM DI KUNJUNGI';
           counts[s]++;
+          // Pertahankan total TAO bila masuk melalui alur KU dari TAO
           if (s === 'KU' && v.wasTao) counts['TAO']++;
+          // KU -> BAYAR / BATAL / COMPLAIN / TARIK BARANG menambah status terkait (+1)
+          // KU -> JB dan KU -> TAO TIDAK menambah hitungan ekstra JB/TAO
           if (s === 'KU' && v.kuResult && v.kuResult !== 'JB' && v.kuResult !== 'TAO' && KU_RESULTS.includes(v.kuResult)) {
             counts[v.kuResult]++;
           }
           if (isPaid(v)) uangMasuk += getPaidAmount(v, getMaster(v.noKuitansi));
-          if (isTaoSudahDiKU(v)) taoSudahDiKU++;
+          if (needsTaoKU(v)) taoBelumDiKU++;
         });
-        return { total: visits.length, counts, uangMasuk, taoSudahDiKU };
+        return { total: visits.length, counts, uangMasuk, taoBelumDiKU };
       }
 
       function renderHeader() {
@@ -840,13 +835,13 @@
         const taoBtn = document.getElementById('header-tao-ku-btn');
         const taoCount = document.getElementById('header-tao-ku-count');
         const taoDot = document.getElementById('header-tao-ku-dot');
-        taoCount.textContent = String(st.taoSudahDiKU);
-        taoBtn.classList.toggle('ring-2', activeFilter === 'TAO_SUDAH_KU');
-        taoBtn.classList.toggle('ring-amber-300', activeFilter === 'TAO_SUDAH_KU');
-        taoDot.className = `h-2 w-2 rounded-full shrink-0 ${st.taoSudahDiKU > 0 ? 'bg-emerald-300' : 'bg-white/40'}`;
+        taoCount.textContent = String(st.taoBelumDiKU);
+        taoBtn.classList.toggle('ring-2', activeFilter === 'TAO_BELUM_KU');
+        taoBtn.classList.toggle('ring-amber-300', activeFilter === 'TAO_BELUM_KU');
+        taoDot.className = `h-2 w-2 rounded-full shrink-0 ${st.taoBelumDiKU > 0 ? 'bg-amber-300' : 'bg-white/40'}`;
       }
 
-      // --- Render Filter Tanggal JB Chip Bar ---
+      // --- Render Filter Tanggal JB (HANYA saat filter status === 'JB') ---
       function renderJbDateFilterBar() {
         const wrap = document.getElementById('jb-date-filter-wrap');
         const chipsEl = document.getElementById('jb-date-chips');
@@ -901,9 +896,9 @@
 
         const stSel = document.getElementById('daily-status');
         const prevSt = stSel.value;
-        stSel.innerHTML = '<option value="">Semua Status</option><option value="TAO_SUDAH_KU">TAO Sudah Di KU</option><option value="UANG_MASUK">Uang Masuk (BAYAR)</option>' +
+        stSel.innerHTML = '<option value="">Semua Status</option><option value="TAO_BELUM_KU">TAO Belum Di KU</option><option value="UANG_MASUK">Uang Masuk (BAYAR)</option>' +
           STATUS_LIST.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-        if (['TAO_SUDAH_KU', 'UANG_MASUK', ...STATUS_LIST].includes(prevSt)) stSel.value = prevSt;
+        if (['TAO_BELUM_KU', 'UANG_MASUK', ...STATUS_LIST].includes(prevSt)) stSel.value = prevSt;
       }
 
       function getFilteredVisits() {
@@ -914,7 +909,7 @@
           const m = getMaster(v.noKuitansi);
           if (!m) return false;
           if (wil && m.wilayah !== wil) return false;
-          if (st === 'TAO_SUDAH_KU' && !isTaoSudahDiKU(v)) return false;
+          if (st === 'TAO_BELUM_KU' && !needsTaoKU(v)) return false;
           if (st === 'UANG_MASUK' && !isPaid(v)) return false;
           if (st === 'TAO' && !hasTaoCarry(v)) return false;
           if (st === 'KU' && v.status !== 'KU') return false;
@@ -925,9 +920,9 @@
             if (activeJbDateFilter && activeJbDateFilter !== 'NO_DATE' && v.jbDate !== activeJbDateFilter) return false;
           }
           if (['BATAL', 'COMPLAIN', 'TARIK BARANG'].includes(st) && v.status !== st && !(v.status === 'KU' && v.kuResult === st)) return false;
-          if (st && !['TAO_SUDAH_KU', 'UANG_MASUK', 'TAO', 'KU', 'BAYAR', 'JB', 'BATAL', 'COMPLAIN', 'TARIK BARANG'].includes(st) && v.status !== st) return false;
+          if (st && !['TAO_BELUM_KU', 'UANG_MASUK', 'TAO', 'KU', 'BAYAR', 'JB', 'BATAL', 'COMPLAIN', 'TARIK BARANG'].includes(st) && v.status !== st) return false;
           if (q) {
-            const hay = [m.noKuitansi, m.noFaktur, m.nama, m.barang, m.wilayah, v.status, v.kuResult, v.jbDate, v.jbDate ? formatDateIndo(v.jbDate) : '', getVisitTime(v), v.catatan].join(' ').toLowerCase();
+            const hay = [m.noKuitansi, m.noFaktur, m.nama, m.barang, m.wilayah, v.status, v.kuResult, v.jbDate, v.jbDate ? formatDateIndo(v.jbDate) : '', getVisitTime(v), getTaoInitialTime(v), v.catatan].join(' ').toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -961,7 +956,7 @@
 
         const filterBadge = document.getElementById('active-filter-badge');
         if (stVal) {
-          const label = stVal === 'TAO_SUDAH_KU' ? 'TAO Sudah Di KU' : (stVal === 'UANG_MASUK' ? 'Uang Masuk' : stVal);
+          const label = stVal === 'TAO_BELUM_KU' ? 'TAO Belum Di KU' : (stVal === 'UANG_MASUK' ? 'Uang Masuk' : stVal);
           filterBadge.textContent = label;
           filterBadge.classList.remove('hidden');
         } else {
@@ -980,10 +975,10 @@
         }
         wrap.innerHTML = filtered.map((v, idx) => {
           const m = getMaster(v.noKuitansi);
-          const taoKU = isTaoSudahDiKU(v);
           const showTaoPerluKU = needsTaoKU(v);
           const showJbBadge = isJB(v);
           const vt = getVisitTime(v);
+          const taoInit = hasTaoCarry(v) ? getTaoInitialTime(v) : '';
           const statusBtnLabel = showTaoPerluKU ? 'Update TAO' : 'Ubah Status';
           return `
             <article class="card-clean rounded-2xl p-3.5 space-y-2">
@@ -995,6 +990,7 @@
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-[#0f2957] border border-blue-200">${esc(v.status)}${v.status === 'KU' && v.kuResult ? ` → ${esc(v.kuResult)}` : ''}</span>
                     ${showTaoPerluKU ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">TAO perlu KU</span>` : ''}
                     ${vt ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-orange-900 border border-orange-200 num-tabular">Jam: ${esc(vt)}</span>` : ''}
+                    ${taoInit && taoInit !== vt ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 num-tabular">Awal TAO: ${esc(taoInit)}</span>` : ''}
                     ${showJbBadge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-900 border border-indigo-200 num-tabular">${esc(formatJbBadgeText(v.jbDate))}</span>` : ''}
                     ${m.wilayah ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700">${esc(m.wilayah)}</span>` : ''}
                     ${m.tenor ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700">${esc(m.tenor)}</span>` : ''}
@@ -1006,7 +1002,6 @@
                   <button type="button" data-action="move-down" data-key="${esc(m.noKuitansi)}" ${idx === filtered.length - 1 ? 'disabled' : ''} class="w-8 h-8 text-xs font-bold border-l border-slate-200 disabled:opacity-30" aria-label="Pindah ke bawah">↓</button>
                 </div>
               </div>
-              ${taoKU ? `<div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-[11px] font-bold text-emerald-900">TAO Sudah Di KU • Hasil: ${esc(v.kuResult || 'KU')}</div>` : ''}
               <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/70 flex items-center justify-between gap-2 text-xs">
                 <span class="font-semibold text-slate-800 truncate">${esc(m.barang || '-')}</span>
                 <span class="font-extrabold text-slate-900 num-tabular shrink-0">${formatRp(isPaid(v) ? getPaidAmount(v, m) : m.nominal)}</span>
@@ -1274,6 +1269,13 @@
         const prevTime = getVisitTime(v);
         const taoInit = getTaoInitialTime(v);
         document.getElementById('status-visit-time').value = prevTime || taoInit || '';
+        const taoHintEl = document.getElementById('status-tao-init-hint');
+        if (hasTaoCarry(v) && taoInit) {
+          taoHintEl.textContent = `Jam awal TAO tersimpan: ${taoInit} (tidak akan terhapus saat update KU)`;
+          taoHintEl.classList.remove('hidden');
+        } else {
+          taoHintEl.classList.add('hidden');
+        }
         document.getElementById('status-note-input').value = '';
         renderStatusButtons();
         openModal('status-modal');
@@ -1301,6 +1303,7 @@
         const v = getVisits(activeDate).find(x => x.noKuitansi === key);
         if (!m) return;
         const vt = v ? getVisitTime(v) : '';
+        const taoInit = v && hasTaoCarry(v) ? getTaoInitialTime(v) : '';
         document.getElementById('detail-modal-subtitle').textContent = kuitansiLabel(m.noKuitansi);
         const logsHtml = (v?.logs || []).length
           ? v.logs.slice().reverse().map(l => `<div class="flex justify-between gap-2 text-[11px] py-1 border-b border-slate-100 last:border-0"><span>${esc(l.text)}</span><span class="font-mono text-slate-400 num-tabular">${esc(l.time)}</span></div>`).join('')
@@ -1312,7 +1315,7 @@
             <div>Barang: <strong>${esc(m.barang || '-')}</strong></div>
             <div>Wilayah: <strong>${esc(m.wilayah || '-')}</strong> • Tenor: ${esc(m.tenor || '-')} • Ke-${esc(m.angsuranKe || '0')}</div>
             <div>Tagihan: <strong class="num-tabular">${formatRp(m.nominal)}</strong></div>
-            ${v ? `<div class="pt-1 flex flex-wrap items-center gap-1.5"><span>Status: <strong>${esc(v.status)}${v.status === 'KU' && v.kuResult ? ` → ${esc(v.kuResult)}` : ''}</strong></span>${vt ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-orange-900 border border-orange-200 num-tabular">Jam: ${esc(vt)}</span>` : ''}${needsTaoKU(v) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">TAO perlu KU</span>` : ''}${isJB(v) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-900 border border-indigo-200 num-tabular">${esc(formatJbBadgeText(v.jbDate))}</span>` : ''}</div>` : ''}
+            ${v ? `<div class="pt-1 flex flex-wrap items-center gap-1.5"><span>Status: <strong>${esc(v.status)}${v.status === 'KU' && v.kuResult ? ` → ${esc(v.kuResult)}` : ''}</strong></span>${vt ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-orange-900 border border-orange-200 num-tabular">Jam: ${esc(vt)}</span>` : ''}${taoInit && taoInit !== vt ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 num-tabular">Jam awal TAO: ${esc(taoInit)}</span>` : ''}${needsTaoKU(v) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">TAO perlu KU</span>` : ''}${isJB(v) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-900 border border-indigo-200 num-tabular">${esc(formatJbBadgeText(v.jbDate))}</span>` : ''}</div>` : ''}
           </div>
           <div class="rounded-2xl border border-slate-200 p-3 space-y-1.5">
             <div class="text-xs font-extrabold text-slate-800">Riwayat Kunjungan</div>
@@ -1501,7 +1504,7 @@
           const link = document.createElement('a'); link.href = u; link.download = `kolektor_columbus_v19_${activeDate}.json`;
           document.body.appendChild(link); link.click(); link.remove();
           setTimeout(() => URL.revokeObjectURL(u), 1000);
-          showToast('Backup JSON diunduh');
+          showToast('Ekspor JSON berhasil diunduh');
         }
         else if (a === 'trigger-import-json') { const i = document.getElementById('import-json-input'); i.value = ''; i.click(); }
       });
@@ -1530,7 +1533,7 @@
               if (Array.isArray(p.masters) && p.visitsByDate) {
                 state = { masters: p.masters, visitsByDate: p.visitsByDate, activeTab: p.activeTab === 'master' ? 'master' : 'harian' };
                 currentTab = state.activeTab;
-                saveState(); switchTab(currentTab); renderAll(); showToast('Import JSON berhasil');
+                saveState(); switchTab(currentTab); renderAll(); showToast('Impor JSON berhasil');
               } else showToast('Format JSON tidak sesuai');
             } catch (err) { showToast('JSON tidak valid'); }
           };
