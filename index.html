@@ -172,15 +172,23 @@
         </div>
       </div>
 
-      <!-- Baris Atas Daftar: Info Jumlah & Tombol Tarik Konsumen -->
-      <div class="flex items-center justify-between gap-2 px-0.5">
-        <div id="daily-count-info" class="text-xs font-semibold text-slate-500 num-tabular"></div>
-        <button type="button" data-action="open-pull-modal" class="btn-tap min-h-[34px] rounded-xl bg-white hover:bg-blue-50 text-[#0f2957] border border-blue-200 text-[11px] font-bold px-3 shadow-sm shrink-0">
-          + Tarik Konsumen
-        </button>
+      <!-- Baris Atas Daftar: Info Jumlah & Tombol Jadwal Jam + Tarik Konsumen -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <div id="daily-count-info" class="text-xs font-semibold text-slate-500 num-tabular truncate"></div>
+          <span id="active-filter-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0f2957] text-white shrink-0"></span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" data-action="open-visit-time-modal" class="btn-tap min-h-[34px] rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold px-2.5 shadow-sm shrink-0 num-tabular">
+            Jadwal Jam (<span id="visit-time-btn-count">0</span>)
+          </button>
+          <button type="button" data-action="open-pull-modal" class="btn-tap min-h-[34px] rounded-xl bg-white hover:bg-blue-50 text-[#0f2957] border border-blue-200 text-[11px] font-bold px-3 shadow-sm shrink-0">
+            + Tarik Konsumen
+          </button>
+        </div>
       </div>
 
-      <!-- Filter Tanggal JB (Horizontally Scrollable Chip Bar) -->
+      <!-- Filter Tanggal JB (Horizontally Scrollable Chip Bar — ONLY shown when active filter === 'JB') -->
       <div id="jb-date-filter-wrap" class="hidden space-y-1">
         <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-900/70 px-0.5">Filter Tanggal JB</div>
         <div id="jb-date-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
@@ -366,6 +374,12 @@
           <input id="status-jb-date-input" type="date" class="w-full min-h-[44px] text-sm rounded-xl border border-slate-300 px-3.5 num-tabular" />
           <div id="status-jb-day-preview" class="text-[11px] font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-lg px-2.5 py-1.5"></div>
         </div>
+        <!-- UNIVERSAL JAM KUNJUNGAN (TAMPIL UNTUK SEMUA STATUS) -->
+        <div class="space-y-1.5">
+          <label for="status-visit-time" class="text-xs font-bold text-slate-700">Jam Kunjungan (Opsional)</label>
+          <input id="status-visit-time" type="time" class="w-full min-h-[44px] text-sm font-semibold rounded-xl border border-amber-300 bg-amber-50/50 px-3.5 num-tabular focus:outline-none focus:ring-2 focus:ring-amber-400/40" />
+          <div class="text-[11px] text-slate-500">Berlaku untuk semua status — otomatis tampil &amp; diurutkan di Tabel Preview Kunjungan.</div>
+        </div>
         <div class="space-y-1.5">
           <label class="text-xs font-bold text-slate-700">Catatan Kunjungan</label>
           <textarea id="status-note-input" rows="2" placeholder="Selalu kosong saat dibuka, isi manual..." class="w-full text-xs rounded-xl border border-slate-300 p-3"></textarea>
@@ -411,6 +425,32 @@
     </div>
   </div>
 
+  <!-- MODAL TABEL PREVIEW KUNJUNGAN (SEMUA STATUS) -->
+  <div id="visit-time-modal" class="app-modal fixed inset-0 z-50 items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4" data-modal-backdrop="visit-time-modal">
+    <div class="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 class="text-sm font-extrabold text-slate-900">Tabel Preview Kunjungan</h3>
+          <p id="visit-time-modal-subtitle" class="text-[11px] text-slate-500 truncate mt-0.5"></p>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="visit-time-modal" class="btn-tap w-10 rounded-full bg-slate-100 text-slate-700 font-bold text-sm">✕</button>
+      </div>
+      <div class="px-3.5 pt-3 pb-2 border-b border-slate-100 bg-slate-50/70 space-y-2">
+        <div id="visit-time-filter-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-1.5 text-[11px] text-amber-900">
+          Diurutkan dari jam paling awal. Jeda <strong>&lt; 30 menit</strong> diberi tanda <strong>Dekat</strong> agar waktu kunjungan tidak berdekatan.
+        </div>
+      </div>
+      <div class="p-3.5 overflow-y-auto flex-1">
+        <div id="visit-time-table-wrap" class="overflow-x-auto rounded-2xl border border-slate-200 bg-white"></div>
+      </div>
+      <div class="p-3.5 border-t border-slate-100 bg-slate-50 flex items-center justify-between gap-3">
+        <div id="visit-time-footer-summary" class="text-[11px] font-semibold text-slate-600 num-tabular">0 baris • 0 dengan jam</div>
+        <button type="button" data-action="close-modal" data-modal="visit-time-modal" class="btn-tap min-h-[38px] px-5 rounded-xl bg-[#0f2957] text-white text-xs font-bold shadow-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[70] hidden rounded-2xl bg-slate-900/95 text-white text-xs font-semibold px-4 py-2.5 shadow-xl max-w-[92vw]">
     <span id="toast-text"></span>
@@ -423,11 +463,13 @@
       const STORAGE_KEY = 'kolektor_columbus_v19';
       const STATUS_LIST = ['BAYAR', 'JB', 'TAO', 'KU', 'BATAL', 'COMPLAIN', 'TARIK BARANG', 'BELUM DI KUNJUNGI'];
       const KU_RESULTS = ['BAYAR', 'JB', 'TAO', 'BATAL', 'COMPLAIN', 'TARIK BARANG'];
+      const TABLE_FILTER_CHIPS = ['Semua', 'TAO', 'BAYAR', 'JB', 'KU', 'Lainnya'];
 
       let state = { masters: [], visitsByDate: {}, activeTab: 'harian' };
       let activeDate = '2026-12-24';
       let currentTab = 'harian';
       let activeJbDateFilter = ''; // '' = semua JB, 'NO_DATE' = tanpa tanggal, atau 'YYYY-MM-DD'
+      let activeTableFilter = 'Semua';
       let statusTargetKey = null;
       let statusSelected = 'BELUM DI KUNJUNGI';
       let kuResultSelected = '';
@@ -491,6 +533,11 @@
       function openModal(id) { document.getElementById(id)?.classList.add('is-open'); }
       function closeModal(id) { document.getElementById(id)?.classList.remove('is-open'); }
 
+      function getVisitTime(v) {
+        const raw = String(v?.visitTime || v?.taoTime || '').trim();
+        return /^\d{2}:\d{2}$/.test(raw) ? raw : '';
+      }
+
       function buildSeedState() {
         const seedDate = '2026-12-24';
         return {
@@ -505,11 +552,11 @@
           ],
           visitsByDate: {
             [seedDate]: [
-              { noKuitansi: 'KWTSFT26020528', status: 'TAO', kuResult: '', jbDate: '', nominalBayar: 0, catatan: '', wasTao: true, taoFollowedUp: false, logs: [{ time: '08:30', text: 'Carry-over TAO awal' }] },
-              { noKuitansi: 'KWTSFT26020541', status: 'KU', kuResult: 'BAYAR', jbDate: '', nominalBayar: 185000, catatan: 'Bayar lunas angsuran ke-4', wasTao: true, taoFollowedUp: true, logs: [{ time: '09:40', text: 'KU -> BAYAR Rp 185.000' }] },
-              { noKuitansi: 'KWTSFT26020555', status: 'JB', kuResult: '', jbDate: '2026-12-25', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '10:10', text: 'JB s/d Jum, 25 Des 2026' }] },
-              { noKuitansi: 'KWTSFT26020562', status: 'JB', kuResult: '', jbDate: '2026-12-25', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '10:45', text: 'JB s/d Jum, 25 Des 2026' }] },
-              { noKuitansi: 'KWTSFT26020569', status: 'JB', kuResult: '', jbDate: '2026-12-26', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '11:20', text: 'JB s/d Sab, 26 Des 2026' }] }
+              { noKuitansi: 'KWTSFT26020528', status: 'TAO', kuResult: '', jbDate: '', visitTime: '09:15', nominalBayar: 0, catatan: '', wasTao: true, taoFollowedUp: false, logs: [{ time: '09:15', text: 'Carry-over TAO awal' }] },
+              { noKuitansi: 'KWTSFT26020541', status: 'KU', kuResult: 'BAYAR', jbDate: '', visitTime: '10:00', nominalBayar: 185000, catatan: 'Bayar lunas angsuran ke-4', wasTao: true, taoFollowedUp: true, logs: [{ time: '10:00', text: 'KU -> BAYAR Rp 185.000' }] },
+              { noKuitansi: 'KWTSFT26020555', status: 'JB', kuResult: '', jbDate: '2026-12-25', visitTime: '10:20', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '10:20', text: 'JB s/d Jum, 25 Des 2026' }] },
+              { noKuitansi: 'KWTSFT26020562', status: 'JB', kuResult: '', jbDate: '2026-12-25', visitTime: '11:15', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '11:15', text: 'JB s/d Jum, 25 Des 2026' }] },
+              { noKuitansi: 'KWTSFT26020569', status: 'JB', kuResult: '', jbDate: '2026-12-26', visitTime: '', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '11:20', text: 'JB s/d Sab, 26 Des 2026' }] }
             ]
           }
         };
@@ -520,11 +567,13 @@
         const kuResult = status === 'KU' && KU_RESULTS.includes(v.kuResult) ? v.kuResult : '';
         const wasTao = status === 'TAO' ? true : (status === 'KU' ? Boolean(v.wasTao) : false);
         const taoFollowedUp = status === 'KU' ? Boolean(wasTao && v.taoFollowedUp) : false;
+        const visitTime = getVisitTime(v);
         return {
           noKuitansi: String(v.noKuitansi || '').trim().toUpperCase(),
           status,
           kuResult,
           jbDate: String(v.jbDate || ''),
+          visitTime,
           nominalBayar: Number(v.nominalBayar) || 0,
           catatan: String(v.catatan || ''),
           wasTao,
@@ -589,6 +638,131 @@
       }
       function needsTaoKU(v) {
         return v.status === 'TAO' && !v.taoFollowedUp;
+      }
+
+      function parseTimeToMinutes(hhmm) {
+        if (!hhmm || !/^\d{2}:\d{2}$/.test(hhmm)) return null;
+        const [h, m] = hhmm.split(':').map(Number);
+        if (isNaN(h) || isNaN(m)) return null;
+        return h * 60 + m;
+      }
+
+      function matchesTableChip(v, chip) {
+        if (chip === 'Semua') return true;
+        if (chip === 'TAO') return v.status === 'TAO';
+        if (chip === 'BAYAR') return isPaid(v);
+        if (chip === 'JB') return isJB(v);
+        if (chip === 'KU') return v.status === 'KU';
+        if (chip === 'Lainnya') return ['BATAL', 'COMPLAIN', 'TARIK BARANG', 'BELUM DI KUNJUNGI'].includes(v.status);
+        return true;
+      }
+
+      function renderVisitTimeModalContent() {
+        const allVisits = getVisits(activeDate);
+        const chipsEl = document.getElementById('visit-time-filter-chips');
+        chipsEl.innerHTML = TABLE_FILTER_CHIPS.map(chip => {
+          const count = allVisits.filter(v => matchesTableChip(v, chip)).length;
+          const active = activeTableFilter === chip;
+          return `
+            <button type="button" data-action="filter-visit-table" data-chip="${esc(chip)}"
+              class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold border transition num-tabular ${active ? 'bg-[#0f2957] text-white border-[#0f2957] shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300'}">
+              ${esc(chip)} (${count})
+            </button>
+          `;
+        }).join('');
+
+        const filtered = allVisits.filter(v => matchesTableChip(v, activeTableFilter));
+        const sorted = filtered.slice().sort((a, b) => {
+          const tA = parseTimeToMinutes(getVisitTime(a));
+          const tB = parseTimeToMinutes(getVisitTime(b));
+          if (tA !== null && tB !== null) return tA - tB;
+          if (tA !== null) return -1;
+          if (tB !== null) return 1;
+          return 0;
+        });
+
+        const withTimeCount = sorted.filter(v => Boolean(getVisitTime(v))).length;
+        document.getElementById('visit-time-footer-summary').textContent = `${sorted.length} baris • ${withTimeCount} dengan jam`;
+
+        const wrap = document.getElementById('visit-time-table-wrap');
+        if (sorted.length === 0) {
+          wrap.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">Tidak ada kunjungan untuk filter <strong>${esc(activeTableFilter)}</strong> pada tanggal ini.</div>`;
+          return;
+        }
+
+        let prevMinutes = null;
+        const rowsHtml = sorted.map((v, idx) => {
+          const m = getMaster(v.noKuitansi);
+          const nama = m ? m.nama : kuitansiLabel(v.noKuitansi);
+          const vt = getVisitTime(v);
+          const currMinutes = parseTimeToMinutes(vt);
+
+          let gapBadge = '';
+          if (currMinutes === null) {
+            gapBadge = '<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px] font-semibold whitespace-nowrap">Belum diisi</span>';
+          } else if (prevMinutes === null) {
+            gapBadge = '<span class="px-1.5 py-0.5 rounded bg-blue-50 text-[#0f2957] border border-blue-200 text-[10px] font-bold whitespace-nowrap">Awal</span>';
+            prevMinutes = currMinutes;
+          } else {
+            const diff = currMinutes - prevMinutes;
+            if (diff < 30) {
+              gapBadge = `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-200 text-[10px] font-bold whitespace-nowrap">Dekat • ${diff} mnt</span>`;
+            } else {
+              gapBadge = `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-semibold whitespace-nowrap">+${diff} mnt</span>`;
+            }
+            prevMinutes = currMinutes;
+          }
+
+          const statusText = `${v.status}${v.status === 'KU' && v.kuResult ? ` → ${v.kuResult}` : ''}`;
+          const extraStatus = needsTaoKU(v)
+            ? '<span class="mt-0.5 inline-block px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-bold">TAO perlu KU</span>'
+            : (isJB(v)
+                ? `<span class="mt-0.5 inline-block px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-900 border border-indigo-200 text-[9px] font-bold num-tabular">${esc(v.jbDate ? formatDateShortIndo(v.jbDate) : 'Tanpa Tgl')}</span>`
+                : '');
+
+          return `
+            <tr class="border-t border-slate-100 hover:bg-slate-50/80">
+              <td class="px-2 py-2 text-[11px] font-semibold text-slate-500 num-tabular">${idx + 1}</td>
+              <td class="px-2 py-2 text-[11px] font-extrabold ${vt ? 'text-amber-900' : 'text-slate-400'} num-tabular whitespace-nowrap">${vt ? esc(vt) : '-'}</td>
+              <td class="px-2 py-2 text-[11px] text-slate-900">
+                <div class="font-bold truncate max-w-[135px]">${esc(nama)}</div>
+                <div class="text-[9px] text-slate-500 truncate max-w-[135px] num-tabular">${esc(kuitansiLabel(v.noKuitansi))}</div>
+              </td>
+              <td class="px-2 py-2 text-[10px] whitespace-nowrap">
+                <div class="font-bold text-[#0f2957]">${esc(statusText)}</div>
+                ${extraStatus}
+              </td>
+              <td class="px-2 py-2 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1">
+                  ${gapBadge}
+                  <button type="button" data-action="edit-visit-from-table" data-key="${esc(v.noKuitansi)}" class="px-2 py-1 rounded-lg bg-[#0f2957] hover:bg-[#163a70] text-white text-[10px] font-bold">Edit</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        wrap.innerHTML = `
+          <table class="w-full text-left border-collapse min-w-[440px]">
+            <thead class="bg-slate-50 text-[10px] font-extrabold uppercase tracking-wider text-slate-600">
+              <tr>
+                <th class="px-2 py-2 w-8">No</th>
+                <th class="px-2 py-2 w-12">Jam</th>
+                <th class="px-2 py-2">Nama Konsumen</th>
+                <th class="px-2 py-2">Status</th>
+                <th class="px-2 py-2 text-right">Jeda / Aksi</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+      }
+
+      function openVisitTimeModal() {
+        activeTableFilter = 'Semua';
+        document.getElementById('visit-time-modal-subtitle').textContent = `Tanggal ${formatDateIndo(activeDate)}`;
+        renderVisitTimeModalContent();
+        openModal('visit-time-modal');
       }
 
       function bumpInstallment(master, delta) {
@@ -738,7 +912,7 @@
           if (['BATAL', 'COMPLAIN', 'TARIK BARANG'].includes(st) && v.status !== st && !(v.status === 'KU' && v.kuResult === st)) return false;
           if (st && !['TAO_SUDAH_KU', 'UANG_MASUK', 'TAO', 'KU', 'BAYAR', 'JB', 'BATAL', 'COMPLAIN', 'TARIK BARANG'].includes(st) && v.status !== st) return false;
           if (q) {
-            const hay = [m.noKuitansi, m.noFaktur, m.nama, m.barang, m.wilayah, v.status, v.kuResult, v.jbDate, v.jbDate ? formatDateIndo(v.jbDate) : '', v.catatan].join(' ').toLowerCase();
+            const hay = [m.noKuitansi, m.noFaktur, m.nama, m.barang, m.wilayah, v.status, v.kuResult, v.jbDate, v.jbDate ? formatDateIndo(v.jbDate) : '', getVisitTime(v), v.catatan].join(' ').toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -765,9 +939,24 @@
         renderJbDateFilterBar();
         const visits = getVisits(activeDate);
         const filtered = getFilteredVisits();
-        const hasFilter = Boolean(document.getElementById('daily-search').value.trim() || document.getElementById('daily-wilayah').value || document.getElementById('daily-status').value || activeJbDateFilter);
+        const stVal = document.getElementById('daily-status').value;
+        const hasFilter = Boolean(document.getElementById('daily-search').value.trim() || document.getElementById('daily-wilayah').value || stVal || activeJbDateFilter);
         document.getElementById('reset-filter-btn').classList.toggle('hidden', !hasFilter);
         document.getElementById('daily-count-info').textContent = `Menampilkan ${filtered.length} dari ${visits.length} kunjungan`;
+
+        const filterBadge = document.getElementById('active-filter-badge');
+        if (stVal) {
+          const label = stVal === 'TAO_SUDAH_KU' ? 'TAO Sudah Di KU' : (stVal === 'UANG_MASUK' ? 'Uang Masuk' : stVal);
+          filterBadge.textContent = label;
+          filterBadge.classList.remove('hidden');
+        } else {
+          filterBadge.classList.add('hidden');
+        }
+
+        const visitTimeCountEl = document.getElementById('visit-time-btn-count');
+        if (visitTimeCountEl) {
+          visitTimeCountEl.textContent = String(visits.filter(v => Boolean(getVisitTime(v))).length);
+        }
 
         const wrap = document.getElementById('daily-list');
         if (filtered.length === 0) {
@@ -779,6 +968,7 @@
           const taoKU = isTaoSudahDiKU(v);
           const showTaoPerluKU = needsTaoKU(v);
           const showJbBadge = isJB(v);
+          const vt = getVisitTime(v);
           const statusBtnLabel = showTaoPerluKU ? 'Update TAO' : 'Ubah Status';
           return `
             <article class="card-clean rounded-2xl p-3.5 space-y-2">
@@ -789,6 +979,7 @@
                   <div class="mt-1 flex flex-wrap gap-1.5">
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-[#0f2957] border border-blue-200">${esc(v.status)}${v.status === 'KU' && v.kuResult ? ` → ${esc(v.kuResult)}` : ''}</span>
                     ${showTaoPerluKU ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">TAO perlu KU</span>` : ''}
+                    ${vt ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-orange-900 border border-orange-200 num-tabular">Jam: ${esc(vt)}</span>` : ''}
                     ${showJbBadge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-900 border border-indigo-200 num-tabular">${esc(formatJbBadgeText(v.jbDate))}</span>` : ''}
                     ${m.wilayah ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700">${esc(m.wilayah)}</span>` : ''}
                     ${m.tenor ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700">${esc(m.tenor)}</span>` : ''}
@@ -1065,6 +1256,7 @@
         document.getElementById('status-tagihan-hint').textContent = `Tagihan master: ${formatRp(m.nominal)} • Angsuran Ke-${m.angsuranKe || '0'}`;
         document.getElementById('status-jb-date-input').value = v.jbDate || addDaysISO(activeDate, 1);
         updateJbDayPreview();
+        document.getElementById('status-visit-time').value = getVisitTime(v);
         document.getElementById('status-note-input').value = '';
         renderStatusButtons();
         openModal('status-modal');
@@ -1091,6 +1283,7 @@
         const m = getMaster(key);
         const v = getVisits(activeDate).find(x => x.noKuitansi === key);
         if (!m) return;
+        const vt = v ? getVisitTime(v) : '';
         document.getElementById('detail-modal-subtitle').textContent = kuitansiLabel(m.noKuitansi);
         const logsHtml = (v?.logs || []).length
           ? v.logs.slice().reverse().map(l => `<div class="flex justify-between gap-2 text-[11px] py-1 border-b border-slate-100 last:border-0"><span>${esc(l.text)}</span><span class="font-mono text-slate-400 num-tabular">${esc(l.time)}</span></div>`).join('')
@@ -1102,7 +1295,7 @@
             <div>Barang: <strong>${esc(m.barang || '-')}</strong></div>
             <div>Wilayah: <strong>${esc(m.wilayah || '-')}</strong> • Tenor: ${esc(m.tenor || '-')} • Ke-${esc(m.angsuranKe || '0')}</div>
             <div>Tagihan: <strong class="num-tabular">${formatRp(m.nominal)}</strong></div>
-            ${v ? `<div class="pt-1 flex flex-wrap items-center gap-1.5"><span>Status: <strong>${esc(v.status)}${v.status === 'KU' && v.kuResult ? ` → ${esc(v.kuResult)}` : ''}</strong></span>${needsTaoKU(v) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">TAO perlu KU</span>` : ''}${isJB(v) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-900 border border-indigo-200 num-tabular">${esc(formatJbBadgeText(v.jbDate))}</span>` : ''}</div>` : ''}
+            ${v ? `<div class="pt-1 flex flex-wrap items-center gap-1.5"><span>Status: <strong>${esc(v.status)}${v.status === 'KU' && v.kuResult ? ` → ${esc(v.kuResult)}` : ''}</strong></span>${vt ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-orange-900 border border-orange-200 num-tabular">Jam: ${esc(vt)}</span>` : ''}${needsTaoKU(v) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">TAO perlu KU</span>` : ''}${isJB(v) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-900 border border-indigo-200 num-tabular">${esc(formatJbBadgeText(v.jbDate))}</span>` : ''}</div>` : ''}
           </div>
           <div class="rounded-2xl border border-slate-200 p-3 space-y-1.5">
             <div class="text-xs font-extrabold text-slate-800">Riwayat Kunjungan</div>
@@ -1150,6 +1343,12 @@
         }
         else if (a === 'move-up') moveVisitOrder(btn.dataset.key, -1);
         else if (a === 'move-down') moveVisitOrder(btn.dataset.key, 1);
+        else if (a === 'open-visit-time-modal') openVisitTimeModal();
+        else if (a === 'filter-visit-table') {
+          activeTableFilter = btn.dataset.chip || 'Semua';
+          renderVisitTimeModalContent();
+        }
+        else if (a === 'edit-visit-from-table') { closeModal('visit-time-modal'); openStatusModal(btn.dataset.key); }
         else if (a === 'open-pull-modal') openPullModal();
         else if (a === 'pull-select-all') {
           const scheduledSet = new Set(getVisits(activeDate).map(v => v.noKuitansi));
@@ -1221,6 +1420,7 @@
             v.catatan = document.getElementById('status-note-input').value.trim();
             v.nominalBayar = eff === 'BAYAR' ? parseDigits(document.getElementById('status-nominal-input').value) : 0;
             v.jbDate = eff === 'JB' ? document.getElementById('status-jb-date-input').value : '';
+            v.visitTime = (document.getElementById('status-visit-time').value || '').trim();
             if (statusSelected === 'TAO') {
               v.wasTao = true;
               v.taoFollowedUp = false;
@@ -1238,7 +1438,8 @@
             if (!wasPaid && nextPaid) bumpInstallment(m, 1);
             else if (wasPaid && !nextPaid) bumpInstallment(m, -1);
             const jbText = eff === 'JB' && v.jbDate ? ` s/d ${formatDateIndo(v.jbDate)}` : '';
-            v.logs.push({ time: nowTime(), text: `${v.status}${v.kuResult ? ` -> ${v.kuResult}` : ''}${jbText}${v.catatan ? ` (${v.catatan})` : ''}` });
+            const vtText = v.visitTime ? ` • Jam ${v.visitTime}` : '';
+            v.logs.push({ time: nowTime(), text: `${v.status}${v.kuResult ? ` -> ${v.kuResult}` : ''}${jbText}${vtText}${v.catatan ? ` (${v.catatan})` : ''}` });
             saveState(); renderAll(); closeModal('status-modal'); showToast('Status tersimpan');
           }
         }
