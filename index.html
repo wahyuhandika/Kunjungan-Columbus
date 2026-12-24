@@ -58,6 +58,13 @@
       border: 1px solid rgba(15, 41, 87, 0.12);
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 20px -14px rgba(15, 41, 87, 0.22);
     }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
 <body class="antialiased pb-24">
@@ -171,6 +178,12 @@
         <button type="button" data-action="open-pull-modal" class="btn-tap min-h-[34px] rounded-xl bg-white hover:bg-blue-50 text-[#0f2957] border border-blue-200 text-[11px] font-bold px-3 shadow-sm shrink-0">
           + Tarik Konsumen
         </button>
+      </div>
+
+      <!-- Filter Tanggal JB (Horizontally Scrollable Chip Bar) -->
+      <div id="jb-date-filter-wrap" class="hidden space-y-1">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-900/70 px-0.5">Filter Tanggal JB</div>
+        <div id="jb-date-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
 
       <div id="daily-list" class="space-y-2.5"></div>
@@ -349,8 +362,9 @@
           <div id="status-tagihan-hint" class="text-[11px] text-slate-500 num-tabular"></div>
         </div>
         <div id="status-jb-wrap" class="hidden space-y-1.5">
-          <label class="text-xs font-bold text-slate-700">Tanggal Janji Bayar</label>
+          <label class="text-xs font-bold text-slate-700">Tanggal JB (Janji Bayar)</label>
           <input id="status-jb-date-input" type="date" class="w-full min-h-[44px] text-sm rounded-xl border border-slate-300 px-3.5 num-tabular" />
+          <div id="status-jb-day-preview" class="text-[11px] font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-lg px-2.5 py-1.5"></div>
         </div>
         <div class="space-y-1.5">
           <label class="text-xs font-bold text-slate-700">Catatan Kunjungan</label>
@@ -411,8 +425,9 @@
       const KU_RESULTS = ['BAYAR', 'JB', 'TAO', 'BATAL', 'COMPLAIN', 'TARIK BARANG'];
 
       let state = { masters: [], visitsByDate: {}, activeTab: 'harian' };
-      let activeDate = '2026-12-22';
+      let activeDate = '2026-12-24';
       let currentTab = 'harian';
+      let activeJbDateFilter = ''; // '' = semua JB, 'NO_DATE' = tanpa tanggal, atau 'YYYY-MM-DD'
       let statusTargetKey = null;
       let statusSelected = 'BELUM DI KUNJUNGI';
       let kuResultSelected = '';
@@ -452,6 +467,20 @@
         const d = new Date(iso + 'T00:00:00');
         return isNaN(d.getTime()) ? iso : d.toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
       }
+      function formatDateShortIndo(iso) {
+        if (!iso) return '-';
+        const d = new Date(iso + 'T00:00:00');
+        return isNaN(d.getTime()) ? iso : d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
+      }
+      function formatJbBadgeText(jbDate) {
+        return jbDate ? `JB: ${formatDateIndo(jbDate)}` : 'JB: Belum diisi tanggal';
+      }
+      function updateJbDayPreview() {
+        const el = document.getElementById('status-jb-day-preview');
+        const val = document.getElementById('status-jb-date-input').value;
+        if (!el) return;
+        el.textContent = val ? `Hari: ${formatDateIndo(val)}` : 'Hari: Belum dipilih';
+      }
       function showToast(msg) {
         const el = document.getElementById('toast');
         document.getElementById('toast-text').textContent = msg;
@@ -463,14 +492,14 @@
       function closeModal(id) { document.getElementById(id)?.classList.remove('is-open'); }
 
       function buildSeedState() {
-        const seedDate = getTodayISO();
-        const tomorrow = addDaysISO(seedDate, 1);
+        const seedDate = '2026-12-24';
         return {
           activeTab: 'harian',
           masters: [
             { noKuitansi: 'KWTSFT26020528', noFaktur: 'FSBGRT25002625', nama: 'HARYANTI/UDIN', barang: 'REFRIGERATOR SHARP SJ-N 162 D', tenor: 'X15', angsuranKe: '5', wilayah: 'Indihiang', nominal: 235000 },
             { noKuitansi: 'KWTSFT26020541', noFaktur: 'FSBGRT25002701', nama: 'DEDI MULYADI', barang: 'Mesin Cuci Polytron 8KG', tenor: 'X12', angsuranKe: '3', wilayah: 'Cipedes', nominal: 185000 },
             { noKuitansi: 'KWTSFT26020555', noFaktur: 'FSBGRT25002812', nama: 'SITI ROHMAH', barang: 'Springbed Guhdo 160x200', tenor: 'X18', angsuranKe: '2', wilayah: 'Tawang', nominal: 275000 },
+            { noKuitansi: 'KWTSFT26020562', noFaktur: 'FSBGRT25002855', nama: 'BUDI SANTOSO', barang: 'Kulkas Polytron Belleza', tenor: 'X12', angsuranKe: '6', wilayah: 'Indihiang', nominal: 245000 },
             { noKuitansi: 'KWTSFT26020569', noFaktur: 'FSBGRT25002904', nama: 'AHMAD FAUZI', barang: 'LED TV Sharp 32 Inch', tenor: 'X12', angsuranKe: '4', wilayah: 'Mangkubumi', nominal: 210000 },
             { noKuitansi: 'KWTSFT26020588', noFaktur: 'FSBGRT25003011', nama: 'RINA MARLINA', barang: 'Kompor Gas Rinnai 2 Tungku', tenor: 'X10', angsuranKe: '1', wilayah: 'Kawalu', nominal: 150000 }
           ],
@@ -478,8 +507,9 @@
             [seedDate]: [
               { noKuitansi: 'KWTSFT26020528', status: 'TAO', kuResult: '', jbDate: '', nominalBayar: 0, catatan: '', wasTao: true, taoFollowedUp: false, logs: [{ time: '08:30', text: 'Carry-over TAO awal' }] },
               { noKuitansi: 'KWTSFT26020541', status: 'KU', kuResult: 'BAYAR', jbDate: '', nominalBayar: 185000, catatan: 'Bayar lunas angsuran ke-4', wasTao: true, taoFollowedUp: true, logs: [{ time: '09:40', text: 'KU -> BAYAR Rp 185.000' }] },
-              { noKuitansi: 'KWTSFT26020555', status: 'JB', kuResult: '', jbDate: tomorrow, nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '10:10', text: `JB s/d ${tomorrow}` }] },
-              { noKuitansi: 'KWTSFT26020569', status: 'BELUM DI KUNJUNGI', kuResult: '', jbDate: '', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [] }
+              { noKuitansi: 'KWTSFT26020555', status: 'JB', kuResult: '', jbDate: '2026-12-25', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '10:10', text: 'JB s/d Jum, 25 Des 2026' }] },
+              { noKuitansi: 'KWTSFT26020562', status: 'JB', kuResult: '', jbDate: '2026-12-25', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '10:45', text: 'JB s/d Jum, 25 Des 2026' }] },
+              { noKuitansi: 'KWTSFT26020569', status: 'JB', kuResult: '', jbDate: '2026-12-26', nominalBayar: 0, catatan: '', wasTao: false, taoFollowedUp: false, logs: [{ time: '11:20', text: 'JB s/d Sab, 26 Des 2026' }] }
             ]
           }
         };
@@ -516,16 +546,15 @@
               const savedTab = p.activeTab === 'master' ? 'master' : 'harian';
               state = { masters: p.masters, visitsByDate: clean, activeTab: savedTab };
               currentTab = savedTab;
-              const today = getTodayISO();
               const dates = Object.keys(clean);
-              activeDate = clean[today] ? today : (dates[0] || today);
+              activeDate = clean['2026-12-24'] ? '2026-12-24' : (clean[getTodayISO()] ? getTodayISO() : (dates[0] || '2026-12-24'));
               return;
             }
           }
         } catch (e) { /* fallback */ }
         state = buildSeedState();
         currentTab = 'harian';
-        activeDate = getTodayISO();
+        activeDate = '2026-12-24';
         saveState();
       }
 
@@ -628,6 +657,50 @@
         taoDot.className = `h-2 w-2 rounded-full shrink-0 ${st.taoSudahDiKU > 0 ? 'bg-emerald-300' : 'bg-white/40'}`;
       }
 
+      // --- Render Filter Tanggal JB Chip Bar ---
+      function renderJbDateFilterBar() {
+        const wrap = document.getElementById('jb-date-filter-wrap');
+        const chipsEl = document.getElementById('jb-date-chips');
+        const stFilter = document.getElementById('daily-status').value;
+        const jbVisits = getVisits(activeDate).filter(isJB);
+
+        const shouldShow = stFilter === 'JB';
+        wrap.classList.toggle('hidden', !shouldShow);
+        if (!shouldShow) {
+          chipsEl.innerHTML = '';
+          return;
+        }
+
+        const dateCounts = {};
+        let noDateCount = 0;
+        jbVisits.forEach(v => {
+          if (v.jbDate) dateCounts[v.jbDate] = (dateCounts[v.jbDate] || 0) + 1;
+          else noDateCount++;
+        });
+        const sortedDates = Object.keys(dateCounts).sort();
+
+        const isAllJbActive = stFilter === 'JB' && !activeJbDateFilter;
+        const chips = [
+          `<button type="button" data-action="filter-jb-date" data-jb-date="" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold border transition num-tabular ${isAllJbActive ? 'bg-[#0f2957] text-white border-[#0f2957] shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'}">Semua JB (${jbVisits.length})</button>`
+        ];
+
+        sortedDates.forEach(d => {
+          const active = stFilter === 'JB' && activeJbDateFilter === d;
+          chips.push(
+            `<button type="button" data-action="filter-jb-date" data-jb-date="${esc(d)}" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold border transition num-tabular ${active ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-indigo-50 text-indigo-900 border-indigo-200 hover:bg-indigo-100'}">${esc(formatDateShortIndo(d))} (${dateCounts[d]})</button>`
+          );
+        });
+
+        if (noDateCount > 0) {
+          const active = stFilter === 'JB' && activeJbDateFilter === 'NO_DATE';
+          chips.push(
+            `<button type="button" data-action="filter-jb-date" data-jb-date="NO_DATE" class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold border transition num-tabular ${active ? 'bg-slate-800 text-white border-slate-800 shadow-sm' : 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200'}">Tanpa Tanggal (${noDateCount})</button>`
+          );
+        }
+
+        chipsEl.innerHTML = chips.join('');
+      }
+
       function syncFilters() {
         const wilSel = document.getElementById('daily-wilayah');
         const prevWil = wilSel.value;
@@ -657,11 +730,15 @@
           if (st === 'TAO' && !hasTaoCarry(v)) return false;
           if (st === 'KU' && v.status !== 'KU') return false;
           if (st === 'BAYAR' && !isPaid(v)) return false;
-          if (st === 'JB' && !isJB(v)) return false;
+          if (st === 'JB') {
+            if (!isJB(v)) return false;
+            if (activeJbDateFilter === 'NO_DATE' && v.jbDate) return false;
+            if (activeJbDateFilter && activeJbDateFilter !== 'NO_DATE' && v.jbDate !== activeJbDateFilter) return false;
+          }
           if (['BATAL', 'COMPLAIN', 'TARIK BARANG'].includes(st) && v.status !== st && !(v.status === 'KU' && v.kuResult === st)) return false;
           if (st && !['TAO_SUDAH_KU', 'UANG_MASUK', 'TAO', 'KU', 'BAYAR', 'JB', 'BATAL', 'COMPLAIN', 'TARIK BARANG'].includes(st) && v.status !== st) return false;
           if (q) {
-            const hay = [m.noKuitansi, m.noFaktur, m.nama, m.barang, m.wilayah, v.status, v.kuResult, v.catatan].join(' ').toLowerCase();
+            const hay = [m.noKuitansi, m.noFaktur, m.nama, m.barang, m.wilayah, v.status, v.kuResult, v.jbDate, v.jbDate ? formatDateIndo(v.jbDate) : '', v.catatan].join(' ').toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -685,9 +762,10 @@
       }
 
       function renderDailyList() {
+        renderJbDateFilterBar();
         const visits = getVisits(activeDate);
         const filtered = getFilteredVisits();
-        const hasFilter = Boolean(document.getElementById('daily-search').value.trim() || document.getElementById('daily-wilayah').value || document.getElementById('daily-status').value);
+        const hasFilter = Boolean(document.getElementById('daily-search').value.trim() || document.getElementById('daily-wilayah').value || document.getElementById('daily-status').value || activeJbDateFilter);
         document.getElementById('reset-filter-btn').classList.toggle('hidden', !hasFilter);
         document.getElementById('daily-count-info').textContent = `Menampilkan ${filtered.length} dari ${visits.length} kunjungan`;
 
@@ -700,6 +778,7 @@
           const m = getMaster(v.noKuitansi);
           const taoKU = isTaoSudahDiKU(v);
           const showTaoPerluKU = needsTaoKU(v);
+          const showJbBadge = isJB(v);
           const statusBtnLabel = showTaoPerluKU ? 'Update TAO' : 'Ubah Status';
           return `
             <article class="card-clean rounded-2xl p-3.5 space-y-2">
@@ -710,6 +789,7 @@
                   <div class="mt-1 flex flex-wrap gap-1.5">
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-[#0f2957] border border-blue-200">${esc(v.status)}${v.status === 'KU' && v.kuResult ? ` → ${esc(v.kuResult)}` : ''}</span>
                     ${showTaoPerluKU ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">TAO perlu KU</span>` : ''}
+                    ${showJbBadge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-900 border border-indigo-200 num-tabular">${esc(formatJbBadgeText(v.jbDate))}</span>` : ''}
                     ${m.wilayah ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700">${esc(m.wilayah)}</span>` : ''}
                     ${m.tenor ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700">${esc(m.tenor)}</span>` : ''}
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700 num-tabular">Ke-${esc(m.angsuranKe || '0')}</span>
@@ -984,6 +1064,7 @@
         document.getElementById('status-nominal-input').value = formatDot(v.nominalBayar > 0 ? v.nominalBayar : m.nominal);
         document.getElementById('status-tagihan-hint').textContent = `Tagihan master: ${formatRp(m.nominal)} • Angsuran Ke-${m.angsuranKe || '0'}`;
         document.getElementById('status-jb-date-input').value = v.jbDate || addDaysISO(activeDate, 1);
+        updateJbDayPreview();
         document.getElementById('status-note-input').value = '';
         renderStatusButtons();
         openModal('status-modal');
@@ -1002,6 +1083,7 @@
         const eff = statusSelected === 'KU' ? (kuResultSelected || 'KU') : statusSelected;
         document.getElementById('status-bayar-wrap').classList.toggle('hidden', eff !== 'BAYAR');
         document.getElementById('status-jb-wrap').classList.toggle('hidden', eff !== 'JB');
+        if (eff === 'JB') updateJbDayPreview();
       }
 
       // --- Modal Detail ---
@@ -1020,7 +1102,7 @@
             <div>Barang: <strong>${esc(m.barang || '-')}</strong></div>
             <div>Wilayah: <strong>${esc(m.wilayah || '-')}</strong> • Tenor: ${esc(m.tenor || '-')} • Ke-${esc(m.angsuranKe || '0')}</div>
             <div>Tagihan: <strong class="num-tabular">${formatRp(m.nominal)}</strong></div>
-            ${v ? `<div class="pt-1 flex flex-wrap items-center gap-1.5"><span>Status: <strong>${esc(v.status)}${v.status === 'KU' && v.kuResult ? ` → ${esc(v.kuResult)}` : ''}</strong></span>${needsTaoKU(v) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">TAO perlu KU</span>` : ''}</div>` : ''}
+            ${v ? `<div class="pt-1 flex flex-wrap items-center gap-1.5"><span>Status: <strong>${esc(v.status)}${v.status === 'KU' && v.kuResult ? ` → ${esc(v.kuResult)}` : ''}</strong></span>${needsTaoKU(v) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">TAO perlu KU</span>` : ''}${isJB(v) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-900 border border-indigo-200 num-tabular">${esc(formatJbBadgeText(v.jbDate))}</span>` : ''}</div>` : ''}
           </div>
           <div class="rounded-2xl border border-slate-200 p-3 space-y-1.5">
             <div class="text-xs font-extrabold text-slate-800">Riwayat Kunjungan</div>
@@ -1041,10 +1123,31 @@
         const a = btn.dataset.action;
 
         if (a === 'close-modal') closeModal(btn.dataset.modal);
-        else if (a === 'shift-date') { activeDate = addDaysISO(activeDate, Number(btn.dataset.delta) || 0); renderAll(); }
+        else if (a === 'shift-date') { activeDate = addDaysISO(activeDate, Number(btn.dataset.delta) || 0); activeJbDateFilter = ''; renderAll(); }
         else if (a === 'switch-tab') switchTab(btn.dataset.tab);
-        else if (a === 'quick-filter-status') { const s = document.getElementById('daily-status'); s.value = s.value === btn.dataset.status ? '' : btn.dataset.status; switchTab('harian'); renderHeader(); renderDailyList(); }
-        else if (a === 'reset-filters') { document.getElementById('daily-search').value = ''; document.getElementById('daily-wilayah').value = ''; document.getElementById('daily-status').value = ''; renderHeader(); renderDailyList(); }
+        else if (a === 'quick-filter-status') {
+          const s = document.getElementById('daily-status');
+          const next = s.value === btn.dataset.status ? '' : btn.dataset.status;
+          s.value = next;
+          if (next !== 'JB') activeJbDateFilter = '';
+          switchTab('harian');
+          renderHeader();
+          renderDailyList();
+        }
+        else if (a === 'filter-jb-date') {
+          document.getElementById('daily-status').value = 'JB';
+          activeJbDateFilter = btn.dataset.jbDate || '';
+          renderHeader();
+          renderDailyList();
+        }
+        else if (a === 'reset-filters') {
+          document.getElementById('daily-search').value = '';
+          document.getElementById('daily-wilayah').value = '';
+          document.getElementById('daily-status').value = '';
+          activeJbDateFilter = '';
+          renderHeader();
+          renderDailyList();
+        }
         else if (a === 'move-up') moveVisitOrder(btn.dataset.key, -1);
         else if (a === 'move-down') moveVisitOrder(btn.dataset.key, 1);
         else if (a === 'open-pull-modal') openPullModal();
@@ -1134,7 +1237,8 @@
             const nextPaid = isPaid(v);
             if (!wasPaid && nextPaid) bumpInstallment(m, 1);
             else if (wasPaid && !nextPaid) bumpInstallment(m, -1);
-            v.logs.push({ time: nowTime(), text: `${v.status}${v.kuResult ? ` -> ${v.kuResult}` : ''}${v.catatan ? ` (${v.catatan})` : ''}` });
+            const jbText = eff === 'JB' && v.jbDate ? ` s/d ${formatDateIndo(v.jbDate)}` : '';
+            v.logs.push({ time: nowTime(), text: `${v.status}${v.kuResult ? ` -> ${v.kuResult}` : ''}${jbText}${v.catatan ? ` (${v.catatan})` : ''}` });
             saveState(); renderAll(); closeModal('status-modal'); showToast('Status tersimpan');
           }
         }
@@ -1174,8 +1278,14 @@
 
       document.addEventListener('change', (e) => {
         const el = e.target;
-        if (el.id === 'active-date-input' && el.value) { activeDate = el.value; renderAll(); }
-        else if (el.id === 'daily-wilayah' || el.id === 'daily-status') { renderHeader(); renderDailyList(); }
+        if (el.id === 'active-date-input' && el.value) { activeDate = el.value; activeJbDateFilter = ''; renderAll(); }
+        else if (el.id === 'daily-wilayah') { renderHeader(); renderDailyList(); }
+        else if (el.id === 'daily-status') {
+          if (el.value !== 'JB') activeJbDateFilter = '';
+          renderHeader();
+          renderDailyList();
+        }
+        else if (el.id === 'status-jb-date-input') updateJbDayPreview();
         else if (el.dataset?.pullCheck === '1') {
           const k = el.dataset.key;
           if (el.checked) pullSelectedKeys.add(k);
@@ -1204,6 +1314,7 @@
         else if (el.id === 'master-search') renderMasterList();
         else if (el.id === 'pull-search') renderPullList();
         else if (el.id === 'status-nominal-input') { el.value = formatDot(parseDigits(el.value)); }
+        else if (el.id === 'status-jb-date-input') updateJbDayPreview();
         else if (el.id === 'bulk-textarea' || el.id === 'bulk-default-wilayah') renderBulkPreview();
         else if (el.id === 'm-no-kuitansi') {
           const k = el.value.trim().toUpperCase();
