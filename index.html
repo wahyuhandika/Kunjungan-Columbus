@@ -2254,18 +2254,133 @@
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const parsed = JSON.parse(String(reader.result || '{}'));
-            if (!Array.isArray(parsed.masters) || !parsed.schedules) {
-              showToast('Format JSON tidak valid');
+            // Strip UTF-8 BOM and surrounding whitespace before parsing
+            const cleanedText = String(reader.result || '').replace(/^\uFEFF/, '').trim();
+            if (!cleanedText) {
+              showToast('File JSON kosong.');
               return;
             }
-            state = { ...createSeedState(), ...parsed };
+
+            let parsed;
+            try {
+              parsed = JSON.parse(cleanedText);
+            } catch (syntaxErr) {
+              showToast('Error sintaks JSON: ' + (syntaxErr.message || 'file rusak/tidak lengkap'));
+              return;
+            }
+
+            // Unwrap nested { data: ... } wrapper if present
+            let payload = parsed;
+            if (payload && typeof payload === 'object' && !Array.isArray(payload) && payload.data && typeof payload.data === 'object') {
+              payload = payload.data;
+            }
+
+            const seed = createSeedState();
+            let nextMasters = null;
+            let nextSchedules = null;
+            let detectedSource = '';
+
+            if (Array.isArray(payload)) {
+              // Handle raw array backups gracefully (masters vs visits)
+              const looksLikeVisits = payload.some(item => item && typeof item === 'object' && ('status' in item || 'kuResult' in item || 'jbDate' in item || 'visitTime' in item));
+              if (looksLikeVisits) {
+                nextSchedules = { ...state.schedules, [state.activeDate]: payload };
+                nextMasters = state.masters;
+                detectedSource = 'daftar kunjungan';
+              } else {
+                nextMasters = payload;
+                nextSchedules = state.schedules;
+                detectedSource = 'daftar konsumen';
+              }
+            } else if (payload && typeof payload === 'object') {
+              // Support current keys (masters/schedules) and legacy keys (masterConsumers/visits)
+              if (Array.isArray(payload.masters)) {
+                nextMasters = payload.masters;
+              } else if (Array.isArray(payload.masterConsumers)) {
+                nextMasters = payload.masterConsumers;
+              } else if (Array.isArray(payload.consumers)) {
+                nextMasters = payload.consumers;
+              }
+
+              if (payload.schedules && typeof payload.schedules === 'object' && !Array.isArray(payload.schedules)) {
+                nextSchedules = payload.schedules;
+              } else if (Array.isArray(payload.visits)) {
+                nextSchedules = { ...state.schedules, [payload.activeDate || state.activeDate]: payload.visits };
+              } else if (payload.visits && typeof payload.visits === 'object' && !Array.isArray(payload.visits)) {
+                nextSchedules = payload.visits;
+              }
+            } else {
+              showToast('Isi JSON harus berupa objek atau array.');
+              return;
+            }
+
+            if (!nextMasters && !nextSchedules) {
+              showToast('Tidak ditemukan data masters/masterConsumers atau schedules/visits pada file JSON.');
+              return;
+            }
+
+            // Normalize missing optional fields safely with defaults
+            const normalizedMasters = (nextMasters || state.masters).map((m, idx) => {
+              const obj = m && typeof m === 'object' ? m : {};
+              return {
+                noKuitansi: String(obj.noKuitansi || obj.kuitansi || `AUTO-IMP-${Date.now()}-${idx}`).trim().toUpperCase(),
+                noFaktur: String(obj.noFaktur || obj.faktur || '').trim().toUpperCase(),
+                nama: normalizeName(obj.nama || obj.name || 'TANPA NAMA'),
+                barang: String(obj.barang || obj.unit || '').trim(),
+                tenor: String(obj.tenor || '').trim(),
+                angsuran: String(obj.angsuran || '').trim(),
+                wilayah: String(obj.wilayah || '').trim(),
+                nominal: parseDigits(obj.nominal || obj.tagihan || 0)
+              };
+            });
+
+            const rawSchedules = nextSchedules || state.schedules;
+            const normalizedSchedules = {};
+            Object.keys(rawSchedules).forEach(dateKey => {
+              if (!Array.isArray(rawSchedules[dateKey])) return;
+              normalizedSchedules[dateKey] = rawSchedules[dateKey].map(v => {
+                const obj = v && typeof v === 'object' ? v : {};
+                return {
+                  noKuitansi: String(obj.noKuitansi || obj.kuitansi || '').trim().toUpperCase(),
+                  status: String(obj.status || 'BELUM DI KUNJUNGI').trim(),
+                  wasTao: Boolean(obj.wasTao || obj.status === 'TAO'),
+                  taoFollowedUp: Boolean(obj.taoFollowedUp),
+                  kuResult: String(obj.kuResult || '').trim(),
+                  nominalPaid: parseDigits(obj.nominalPaid || obj.paid || 0),
+                  jbDate: String(obj.jbDate || '').trim(),
+                  visitTime: String(obj.visitTime || obj.taoTime || '').trim(),
+                  taoInitialTime: String(obj.taoInitialTime || '').trim(),
+                  note: String(obj.note || '').trim(),
+                  history: Array.isArray(obj.history) ? obj.history : []
+                };
+              }).filter(v => Boolean(v.noKuitansi));
+            });
+
+            // Preserve current date/settings if missing in backup
+            const pObj = !Array.isArray(payload) && payload ? payload : {};
+            state = {
+              ...seed,
+              activeDate: pObj.activeDate || state.activeDate || DEFAULT_DATE,
+              activeTab: (pObj.activeTab === 'konsumen' || pObj.activeTab === 'kunjungan') ? pObj.activeTab : state.activeTab,
+              statusFilter: typeof pObj.statusFilter === 'string' ? pObj.statusFilter : '',
+              wilayahFilter: typeof pObj.wilayahFilter === 'string' ? pObj.wilayahFilter : '',
+              searchQuery: typeof pObj.searchQuery === 'string' ? pObj.searchQuery : '',
+              masterSearchQuery: typeof pObj.masterSearchQuery === 'string' ? pObj.masterSearchQuery : '',
+              jbDateFilter: typeof pObj.jbDateFilter === 'string' ? pObj.jbDateFilter : '',
+              timeModalFilter: typeof pObj.timeModalFilter === 'string' ? pObj.timeModalFilter : 'ALL',
+              masters: normalizedMasters,
+              schedules: normalizedSchedules
+            };
+
             saveState();
             renderAll();
-            showToast('Backup JSON berhasil dipulihkan');
+            showToast(detectedSource ? `Backup ${detectedSource} berhasil dipulihkan` : 'Backup JSON berhasil dipulihkan');
           } catch (err) {
-            showToast('Gagal membaca file JSON');
+            showToast('Gagal membaca file JSON: ' + (err && err.message ? err.message : 'kesalahan tidak diketahui'));
           }
+        };
+        reader.onerror = () => {
+          showToast('Gagal membaca file dari perangkat.');
         };
         reader.readAsText(file);
         e.target.value = '';
