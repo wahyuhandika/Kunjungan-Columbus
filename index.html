@@ -138,7 +138,7 @@
           </button>
         </div>
 
-        <!-- Toolbar Aksi 2x2 (Kunjungan) -->
+        <!-- Toolbar Aksi (Kunjungan) -->
         <div id="kunjungan-action-toolbar" class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 space-y-2.5">
           <div class="flex items-center justify-between gap-2 min-w-0">
             <div class="flex items-center gap-2 min-w-0">
@@ -156,11 +156,7 @@
               <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
               <span class="truncate">Target</span>
             </button>
-            <button type="button" id="btn-open-report-modal" class="w-full min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-extrabold transition">
-              <svg class="w-3.5 h-3.5 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <span class="truncate">Laporan WA</span>
-            </button>
-            <button type="button" id="btn-open-pull-modal" class="w-full min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-[#ea580c] to-orange-500 hover:from-orange-700 hover:to-orange-600 text-white text-xs font-extrabold transition shadow-sm">
+            <button type="button" id="btn-open-pull-modal" class="col-span-2 w-full min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-[#ea580c] to-orange-500 hover:from-orange-700 hover:to-orange-600 text-white text-xs font-extrabold transition shadow-sm">
               <span class="truncate">+ Tarik Konsumen</span>
             </button>
           </div>
@@ -250,12 +246,6 @@
           </div>
 
           <input type="text" id="gallery-search" placeholder="Cari folder nama konsumen atau kuitansi..." class="w-full min-h-[40px] rounded-xl border border-slate-300 px-3 text-xs font-semibold focus:outline-none focus:border-[#0f2957]" />
-
-          <div id="gallery-global-tag-filters" class="flex items-center gap-1.5">
-            <button type="button" data-gallery-tag-filter="ALL" class="px-3 py-1.5 rounded-full text-[11px] font-extrabold transition bg-[#0f2957] text-white">Semua</button>
-            <button type="button" data-gallery-tag-filter="TAO" class="px-3 py-1.5 rounded-full text-[11px] font-extrabold transition bg-slate-100 text-slate-700 border border-slate-200">TAO</button>
-            <button type="button" data-gallery-tag-filter="KU" class="px-3 py-1.5 rounded-full text-[11px] font-extrabold transition bg-slate-100 text-slate-700 border border-slate-200">KU</button>
-          </div>
         </div>
 
         <div id="gallery-folder-view" class="space-y-2.5"></div>
@@ -271,56 +261,56 @@
               <span id="gallery-active-folder-stats" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-extrabold shrink-0 num-tabular">0 foto</span>
             </div>
 
-            <!-- Subfolder TAO / KU -->
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" data-subfolder-pick="TAO" id="subfolder-btn-tao" class="text-left rounded-2xl border border-amber-200 bg-amber-50/70 hover:bg-amber-100 p-2.5 transition flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-800 flex items-center justify-center shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+            <!-- 3 Subfolder: TAO, KU, Foto Biasa -->
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-subfolder-pick="TAO" id="subfolder-btn-tao" class="text-left rounded-2xl border border-amber-200 bg-amber-50/70 hover:bg-amber-100 p-2 transition flex flex-col gap-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-800 flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
                   </span>
-                  <div class="min-w-0">
-                    <div class="text-xs font-extrabold text-amber-950 truncate">TAO</div>
-                    <div id="subfolder-count-tao" class="text-[10px] font-bold text-amber-800 num-tabular">0 foto</div>
-                  </div>
+                  <div class="text-xs font-extrabold text-amber-950 truncate">TAO</div>
                 </div>
+                <div id="subfolder-count-tao" class="text-[10px] font-bold text-amber-800 num-tabular pl-0.5">0 foto</div>
               </button>
-              <button type="button" data-subfolder-pick="KU" id="subfolder-btn-ku" class="text-left rounded-2xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100 p-2.5 transition flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-800 flex items-center justify-center shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+
+              <button type="button" data-subfolder-pick="KU" id="subfolder-btn-ku" class="text-left rounded-2xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100 p-2 transition flex flex-col gap-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-7 h-7 rounded-lg bg-blue-500/20 text-blue-800 flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
                   </span>
-                  <div class="min-w-0">
-                    <div class="text-xs font-extrabold text-blue-950 truncate">KU</div>
-                    <div id="subfolder-count-ku" class="text-[10px] font-bold text-blue-800 num-tabular">0 foto</div>
-                  </div>
+                  <div class="text-xs font-extrabold text-blue-950 truncate">KU</div>
                 </div>
+                <div id="subfolder-count-ku" class="text-[10px] font-bold text-blue-800 num-tabular pl-0.5">0 foto</div>
+              </button>
+
+              <button type="button" data-subfolder-pick="Foto Biasa" id="subfolder-btn-biasa" class="text-left rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-100 p-2 transition flex flex-col gap-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-7 h-7 rounded-lg bg-slate-500/15 text-slate-700 flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+                  </span>
+                  <div class="text-[11px] font-extrabold text-slate-900 truncate leading-tight">Foto Biasa</div>
+                </div>
+                <div id="subfolder-count-biasa" class="text-[10px] font-bold text-slate-600 num-tabular pl-0.5">0 foto</div>
               </button>
             </div>
 
-            <!-- Filter di dalam folder -->
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <button type="button" data-folder-filter="ALL" class="folder-filter-btn px-3 py-1 rounded-full text-[11px] font-extrabold transition bg-[#0f2957] text-white">Semua</button>
-                <button type="button" data-folder-filter="TAO" class="folder-filter-btn px-3 py-1 rounded-full text-[11px] font-extrabold transition bg-slate-100 text-slate-700 border border-slate-200">TAO</button>
-                <button type="button" data-folder-filter="KU" class="folder-filter-btn px-3 py-1 rounded-full text-[11px] font-extrabold transition bg-slate-100 text-slate-700 border border-slate-200">KU</button>
-              </div>
-              <span id="folder-upload-preview-tag" class="text-[10px] font-mono text-slate-500 truncate"></span>
+            <!-- Info Subfolder Aktif -->
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-bold text-slate-600">Subfolder aktif: <strong id="active-subfolder-label" class="text-[#0f2957]">TAO</strong></span>
+              <span id="folder-upload-preview-tag" class="font-mono text-slate-500 num-tabular">0 foto</span>
             </div>
 
+            <!-- Tombol Kamera Bawaan HP & Galeri -->
             <div class="grid grid-cols-2 gap-2">
-              <select id="gallery-upload-tag" class="min-h-[40px] rounded-xl border border-slate-300 bg-slate-50 px-2.5 text-xs font-bold text-slate-700">
-                <option value="TAO">Tag: TAO</option>
-                <option value="KU">Tag: KU</option>
-              </select>
-              <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" id="btn-gallery-open-camera" class="min-h-[40px] rounded-xl bg-[#0f2957] hover:bg-blue-950 text-white text-xs font-extrabold shadow-sm">Kamera</button>
-                <button type="button" id="btn-gallery-pick-photos" class="min-h-[40px] rounded-xl bg-[#ea580c] hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm">+ Galeri</button>
-              </div>
+              <button type="button" id="btn-gallery-open-camera" class="min-h-[42px] rounded-xl bg-[#0f2957] hover:bg-blue-950 text-white text-xs font-extrabold shadow-sm">Kamera</button>
+              <button type="button" id="btn-gallery-pick-photos" class="min-h-[42px] rounded-xl bg-[#ea580c] hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm">+ Galeri</button>
             </div>
+
             <div class="flex items-center gap-2">
               <input type="text" id="gallery-upload-filename" placeholder="Nama file manual (opsional, otomatis .jpg)" class="flex-1 min-h-[40px] rounded-xl border border-slate-300 bg-white px-3 text-xs font-mono font-bold text-[#0f2957] focus:outline-none focus:border-[#0f2957]" />
               <button type="button" id="btn-gallery-use-original-name" class="min-h-[40px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] font-extrabold text-slate-800 shrink-0">Nama Asli</button>
             </div>
+
             <div id="gallery-pending-files-panel" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-2.5 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <div id="gallery-pending-files-info" class="text-[11px] font-bold text-amber-950 truncate"></div>
@@ -338,6 +328,9 @@
               </div>
               <button type="button" id="btn-gallery-save-pending" class="w-full min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">Simpan Foto ke Vault</button>
             </div>
+
+            <!-- Input Kamera Bawaan HP & Input Galeri -->
+            <input type="file" id="gallery-camera-input" accept="image/*" capture="environment" class="hidden" />
             <input type="file" id="gallery-file-input" accept="image/*" multiple class="hidden" />
           </div>
           <div id="gallery-photo-grid" class="grid grid-cols-2 gap-2.5"></div>
@@ -349,59 +342,7 @@
   <!-- TOAST -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-white/10 max-w-[90vw] text-center"></div>
 
-  <!-- MODAL: KAMERA IN-APP (#camera-modal) -->
-  <div id="camera-modal" class="fixed inset-0 z-[85] hidden items-end sm:items-center justify-center bg-slate-950/85 backdrop-blur-[2px] p-0 sm:p-4">
-    <div class="sheet-enter w-full max-w-md bg-slate-950 text-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-white/15 overflow-hidden flex flex-col max-h-[94vh]">
-      <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <h2 class="text-sm font-extrabold text-white truncate">Kamera Dalam Aplikasi</h2>
-          <p id="camera-modal-subtitle" class="text-[11px] text-slate-300 font-semibold truncate">Tersimpan langsung ke IndexedDB (tidak masuk galeri HP)</p>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="btn-camera-switch" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-extrabold">Putar</button>
-          <button type="button" id="btn-camera-close" data-close-modal="camera-modal" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center">✕</button>
-        </div>
-      </div>
-
-      <div class="p-3.5 space-y-3 overflow-y-auto">
-        <div class="relative aspect-[4/3] w-full rounded-2xl bg-black overflow-hidden border border-white/10 flex items-center justify-center">
-          <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
-          <img id="camera-captured-preview" src="" alt="Hasil Jepretan" class="hidden w-full h-full object-contain bg-black" />
-          <div id="camera-status-msg" class="hidden absolute inset-x-3 bottom-3 rounded-xl bg-slate-900/95 border border-white/15 px-3 py-2 text-[11px] text-amber-200 font-semibold text-center leading-relaxed"></div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <select id="camera-tag-select" class="min-h-[42px] rounded-xl border border-white/20 bg-slate-900 px-3 text-xs font-extrabold text-white">
-            <option value="TAO">Subfolder: TAO</option>
-            <option value="KU">Subfolder: KU</option>
-          </select>
-          <input type="text" id="camera-filename-input" placeholder="Nama file manual..." class="min-h-[42px] rounded-xl border border-white/20 bg-slate-900 px-3 text-xs font-mono font-bold text-white placeholder:text-slate-400 focus:outline-none focus:border-orange-400" />
-        </div>
-
-        <div id="camera-live-controls" class="grid grid-cols-2 gap-2">
-          <button type="button" id="btn-camera-fallback-picker" class="min-h-[44px] rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-extrabold text-slate-200">Pilih dari Galeri</button>
-          <button type="button" id="btn-camera-snap" class="min-h-[44px] rounded-2xl bg-[#ea580c] hover:bg-orange-700 text-xs font-extrabold text-white shadow-sm">Jepret Foto</button>
-        </div>
-
-        <div id="camera-save-progress-wrap" class="hidden space-y-1.5 rounded-2xl bg-white/5 border border-white/10 p-2.5">
-          <div class="flex items-center justify-between text-[11px] font-extrabold text-emerald-300 num-tabular">
-            <span id="camera-save-progress-label">Menyimpan ke Vault...</span>
-            <span id="camera-save-progress-pct">0%</span>
-          </div>
-          <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
-            <div id="camera-save-progress-bar" class="h-full bg-emerald-500 transition-all duration-150" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <div id="camera-review-controls" class="hidden grid-cols-3 gap-2">
-          <button type="button" id="btn-camera-retake" class="min-h-[44px] rounded-2xl bg-white/15 hover:bg-white/25 text-xs font-extrabold text-white">Ulangi</button>
-          <button type="button" id="btn-camera-save-vault" class="col-span-2 min-h-[44px] rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-xs font-extrabold text-white shadow-sm">Simpan Foto ke Vault</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL LAINNYA TETAP SAMA -->
+  <!-- MODAL LAINNYA -->
   <div id="status-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4">
     <div class="sheet-enter w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
       <div class="px-5 py-4 border-b border-slate-100 flex items-start justify-between gap-3">
@@ -522,23 +463,6 @@
     </div>
   </div>
 
-  <div id="wa-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 p-0 sm:p-4">
-    <div class="sheet-enter w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3"><div><h2 class="text-base font-extrabold text-[#0f2957]">Laporan WA</h2><p class="text-[11px] text-slate-500 font-semibold">LAP PEMBAWAAN KWT COLL</p></div><button type="button" data-close-modal="wa-modal" class="w-8 h-8 rounded-full bg-slate-100 font-bold">✕</button></div>
-      <div class="p-4 overflow-y-auto space-y-3">
-        <div class="flex items-center justify-between gap-2"><div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border"><button type="button" id="rep-fmt-ribuan" class="px-3 py-1 rounded-lg text-[11px] font-extrabold bg-[#0f2957] text-white">Ribuan</button><button type="button" id="rep-fmt-penuh" class="px-3 py-1 rounded-lg text-[11px] font-extrabold text-slate-600">Penuh</button></div><button type="button" id="btn-rep-reset-auto" class="px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-[11px] font-extrabold text-indigo-900">Reset ke Otomatis</button></div>
-        <div class="grid grid-cols-1 gap-2">
-          <input type="text" id="rep-collector-name" placeholder="Nama Coll" class="min-h-[38px] rounded-xl border px-3 text-xs font-bold" />
-          <div class="grid grid-cols-2 gap-2"><input type="text" id="rep-pembawaan" class="min-h-[38px] rounded-xl border px-3 text-xs font-bold num-tabular" /><input type="text" id="rep-hasil-bayar" class="min-h-[38px] rounded-xl border px-3 text-xs font-bold num-tabular" /></div>
-          <div class="grid grid-cols-3 gap-2"><input type="text" id="rep-y2024" class="min-h-[36px] rounded-xl border px-2 text-xs font-bold num-tabular" /><input type="text" id="rep-y2025" class="min-h-[36px] rounded-xl border px-2 text-xs font-bold num-tabular" /><input type="text" id="rep-y2026" class="min-h-[36px] rounded-xl border px-2 text-xs font-bold num-tabular" /></div>
-          <div class="grid grid-cols-4 gap-1.5"><input id="rep-jb" class="min-h-[34px] rounded-lg border px-2 text-xs font-bold num-tabular" /><input id="rep-tao" class="min-h-[34px] rounded-lg border px-2 text-xs font-bold num-tabular" /><input id="rep-ku" class="min-h-[34px] rounded-lg border px-2 text-xs font-bold num-tabular" /><input id="rep-btl" class="min-h-[34px] rounded-lg border px-2 text-xs font-bold num-tabular" /><input id="rep-complain" class="min-h-[34px] rounded-lg border px-2 text-xs font-bold num-tabular" /><input id="rep-trb" class="min-h-[34px] rounded-lg border px-2 text-xs font-bold num-tabular" /><input id="rep-belum" class="col-span-2 min-h-[34px] rounded-lg border px-2 text-xs font-bold num-tabular" /></div>
-        </div>
-        <textarea id="rep-preview" rows="9" class="w-full rounded-2xl border bg-slate-50 p-3 text-xs font-mono"></textarea>
-      </div>
-      <div class="p-4 border-t bg-slate-50"><button type="button" id="btn-copy-report" class="w-full min-h-[44px] rounded-2xl bg-[#0f2957] text-white text-sm font-extrabold">Salin Laporan WA</button></div>
-    </div>
-  </div>
-
   <div id="pull-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/60 p-0 sm:p-4">
     <div class="sheet-enter w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
       <div class="px-5 py-4 border-b flex items-center justify-between gap-3"><div><h2 class="text-base font-extrabold text-[#0f2957]">Tarik Konsumen</h2><p id="pull-modal-subtitle" class="text-xs text-slate-500 font-semibold"></p></div><button type="button" data-close-modal="pull-modal" class="w-8 h-8 rounded-full bg-slate-100 font-bold">✕</button></div>
@@ -582,7 +506,6 @@
       const PHOTO_STORE = 'consumer_photos';
       const DEFAULT_DATE = '2026-12-24';
       const STATUS_LABELS = ['BAYAR', 'JB', 'TAO', 'KU', 'BATAL', 'COMPLAIN', 'TARIK BARANG', 'BELUM DI KUNJUNGI'];
-      const KU_OUTCOMES = ['BAYAR', 'JB', 'TAO', 'BATAL', 'COMPLAIN', 'TARIK BARANG'];
       const DEFAULT_TARGET_CALC = { pjt: 96356000, akmColl: 68.38, targetPct: 100, hk: 5 };
 
       function createSeedState() {
@@ -616,34 +539,20 @@
       let state = loadState();
       let activeTab = 'kunjungan';
       let visitFilters = { search: '', wilayah: '', status: '', jbDate: '' };
-      let masterFilter = 'all';
       let masterSearch = '';
+      let masterFilterMode = 'ALL'; // 'ALL' | 'DUP'
       let timeTableFilter = 'ALL';
-      let reportFormatMode = 'ribuan';
-
-      let editingVisitKey = null;
-      let statusDraft = null;
-      let editingMasterKey = null;
-      let detailKey = null;
-      let confirmCallback = null;
       let bulkParsedRows = [];
-      let singleDupReviewOpen = false;
-      let bulkReviewOpenSet = new Set();
 
       // Photo Vault state (IndexedDB)
       let allPhotosCache = [];
       let activeFolderKey = null;
-      let galleryGlobalTagFilter = 'ALL';
-      let galleryFolderTagFilter = 'ALL';
+      let activeSubfolder = 'TAO'; // 'TAO' | 'KU' | 'Foto Biasa'
       let lightboxPhoto = null;
       let lightboxUrl = null;
       let renamingPhotoId = null;
       let pendingUploadFiles = [];
       let pendingThumbUrls = [];
-      let cameraStream = null;
-      let cameraFacingMode = 'environment';
-      let cameraTargetFolderKey = null;
-      let capturedCameraBlob = null;
       let isSavingPhotos = false;
       const objectUrlRegistry = new Set();
 
@@ -656,37 +565,36 @@
       function formatThousands(num) { return Math.max(0, Math.round(Number(num) || 0)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
       function formatRp(num) { return 'Rp ' + formatThousands(num); }
       function formatBytes(bytes) { const b = Number(bytes) || 0; if (b < 1024) return `${b} B`; if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`; return `${(b / (1024 * 1024)).toFixed(2)} MB`; }
-      function formatIdDecimal(num, decimals = 2) { return (Number(num) || 0).toLocaleString('id-ID', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); }
       function formatDateIndo(iso, withYear = true) { if (!iso) return '-'; const p = iso.split('-').map(Number); if (p.length !== 3 || p.some(isNaN)) return iso; const d = new Date(p[0], p[1] - 1, p[2]); const days = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']; const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']; return `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}${withYear ? ' ' + d.getFullYear() : ''}`; }
-      function formatDateSlash(iso) { const [y, m, d] = String(iso || '').split('-'); return (y && m && d) ? `${d}/${m}/${y}` : iso; }
-      function nowTimeStr() { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
-      function nowTimeCompact() { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`; }
-      function timeToMinutes(t) { if (!t || !/^\d{2}:\d{2}$/.test(t)) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; }
       function generateTempKuitansi() { return 'TMP-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 5).toUpperCase(); }
       function kuitansiLabel(k) { return String(k || '').startsWith('TMP-') ? 'Belum ada kuitansi' : (k || '-'); }
-      function formatAngsuranLabel(m) { if (!m) return '-'; const t = String(m.tenor || '').trim(); const a = String(m.angsuran || '').trim(); return (t && a) ? `${t} • ${a}` : (t || a || '-'); }
-      function normalizePhotoTag(tag) { return String(tag || '').toUpperCase() === 'KU' ? 'KU' : 'TAO'; }
+
+      function normalizeSubfolder(val) {
+        const s = String(val || '').trim();
+        if (s.toUpperCase() === 'KU') return 'KU';
+        if (s.toLowerCase() === 'foto biasa' || s.toUpperCase() === 'FOTO_BIASA' || s.toUpperCase() === 'BIASA') return 'Foto Biasa';
+        return 'TAO';
+      }
 
       function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(el._timer); el._timer = setTimeout(() => el.classList.add('hidden'), 2600); }
+      let confirmCallback = null;
       function openConfirm(title, message, onOk, okText = 'Hapus') { document.getElementById('confirm-title').textContent = title; document.getElementById('confirm-message').textContent = message; document.getElementById('confirm-ok-btn').textContent = okText; confirmCallback = onOk; openModal('confirm-modal'); }
       function closeConfirm() { confirmCallback = null; closeModal('confirm-modal'); }
       function openModal(id) { const el = document.getElementById(id); if (el) { el.classList.remove('hidden'); el.classList.add('flex'); } }
       function closeModal(id) {
         const el = document.getElementById(id);
         if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
-        if (id === 'camera-modal') stopCameraStream();
         if (id === 'photo-lightbox-modal' && lightboxUrl) { URL.revokeObjectURL(lightboxUrl); lightboxUrl = null; lightboxPhoto = null; }
       }
 
       function trackObjectUrl(blob) { const url = URL.createObjectURL(blob); objectUrlRegistry.add(url); return url; }
       function revokeGalleryUrls() { objectUrlRegistry.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }); objectUrlRegistry.clear(); }
 
-      function setSaveProgressUI(target, { visible, pct = 0, label = '' }) {
-        const isCam = target === 'camera';
-        const wrap = document.getElementById(isCam ? 'camera-save-progress-wrap' : 'gallery-save-progress-wrap');
-        const bar = document.getElementById(isCam ? 'camera-save-progress-bar' : 'gallery-save-progress-bar');
-        const pctEl = document.getElementById(isCam ? 'camera-save-progress-pct' : 'gallery-save-progress-pct');
-        const labelEl = document.getElementById(isCam ? 'camera-save-progress-label' : 'gallery-save-progress-label');
+      function setSaveProgressUI({ visible, pct = 0, label = '' }) {
+        const wrap = document.getElementById('gallery-save-progress-wrap');
+        const bar = document.getElementById('gallery-save-progress-bar');
+        const pctEl = document.getElementById('gallery-save-progress-pct');
+        const labelEl = document.getElementById('gallery-save-progress-label');
         if (!wrap || !bar || !pctEl || !labelEl) return;
         wrap.classList.toggle('hidden', !visible);
         const clamped = Math.max(0, Math.min(100, Math.round(pct)));
@@ -710,190 +618,6 @@
           req.onerror = () => reject(req.error);
         });
       }
-
-      // --- LIVE IN-APP CAMERA (getUserMedia) ---
-      function stopCameraStream() {
-        if (cameraStream) { cameraStream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); cameraStream = null; }
-        const video = document.getElementById('camera-video');
-        if (video) video.srcObject = null;
-      }
-
-      function setCameraReviewMode(isReview) {
-        document.getElementById('camera-video').classList.toggle('hidden', isReview);
-        document.getElementById('camera-captured-preview').classList.toggle('hidden', !isReview);
-        document.getElementById('camera-live-controls').classList.toggle('hidden', isReview);
-        document.getElementById('camera-review-controls').classList.toggle('hidden', !isReview);
-        document.getElementById('camera-review-controls').classList.toggle('grid', isReview);
-      }
-
-      function explainCameraError(err) {
-        const isSecure = window.isSecureContext || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-        if (!isSecure) {
-          return 'Kamera langsung diblokir browser karena bukan HTTPS/localhost. Gunakan "Pilih dari Galeri" atau buka aplikasi lewat HTTPS.';
-        }
-        const name = err && err.name ? err.name : '';
-        if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-          return 'Izin kamera ditolak. Buka Pengaturan Browser/HP → Izinkan Kamera untuk situs ini, lalu coba lagi.';
-        }
-        if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
-          return 'Kamera tidak terdeteksi di perangkat ini.';
-        }
-        if (name === 'NotReadableError' || name === 'TrackStartError') {
-          return 'Kamera sedang dipakai aplikasi lain. Tutup aplikasi kamera lain lalu coba lagi.';
-        }
-        return 'Akses kamera tidak tersedia. Klik "Pilih dari Galeri" sebagai fallback.';
-      }
-
-      async function startCameraStream() {
-        const msgEl = document.getElementById('camera-status-msg');
-        msgEl.classList.add('hidden');
-        msgEl.textContent = '';
-        stopCameraStream();
-        capturedCameraBlob = null;
-        setCameraReviewMode(false);
-        setSaveProgressUI('camera', { visible: false, pct: 0 });
-
-        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
-          msgEl.textContent = explainCameraError(null);
-          msgEl.classList.remove('hidden');
-          return;
-        }
-
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: cameraFacingMode }, width: { ideal: 1280 }, height: { ideal: 960 } },
-            audio: false
-          });
-          cameraStream = stream;
-          const video = document.getElementById('camera-video');
-          video.srcObject = stream;
-          await video.play().catch(() => {});
-        } catch (err) {
-          msgEl.textContent = explainCameraError(err);
-          msgEl.classList.remove('hidden');
-        }
-      }
-
-      function openInAppCamera(folderKey, preferredTag = 'TAO') {
-        const targetKey = folderKey || activeFolderKey;
-        if (!targetKey) { showToast('Pilih folder konsumen terlebih dahulu'); return; }
-        cameraTargetFolderKey = targetKey;
-        cameraFacingMode = 'environment';
-        const m = getMaster(targetKey);
-        document.getElementById('camera-modal-subtitle').textContent = `${m ? m.nama : targetKey} • Tidak tersimpan ke galeri HP`;
-        document.getElementById('camera-tag-select').value = normalizePhotoTag(preferredTag || document.getElementById('gallery-upload-tag').value || 'TAO');
-        document.getElementById('camera-filename-input').value = '';
-        const prevImg = document.getElementById('camera-captured-preview');
-        if (prevImg.dataset.objUrl) { URL.revokeObjectURL(prevImg.dataset.objUrl); delete prevImg.dataset.objUrl; }
-        prevImg.src = '';
-        openModal('camera-modal');
-        startCameraStream();
-      }
-
-      document.getElementById('btn-gallery-open-camera').addEventListener('click', () => {
-        if (!activeFolderKey || isSavingPhotos) return;
-        openInAppCamera(activeFolderKey, document.getElementById('gallery-upload-tag').value || 'TAO');
-      });
-
-      document.getElementById('btn-gallery-pick-photos').addEventListener('click', () => {
-        if (isSavingPhotos) return;
-        document.getElementById('gallery-file-input').click();
-      });
-
-      document.getElementById('btn-gallery-save-pending').addEventListener('click', async () => {
-        if (!pendingUploadFiles.length || !activeFolderKey || isSavingPhotos) return;
-        isSavingPhotos = true;
-        const saveBtn = document.getElementById('btn-gallery-save-pending');
-        const cancelBtn = document.getElementById('btn-gallery-cancel-pending');
-        saveBtn.disabled = true;
-        cancelBtn.disabled = true;
-        const tag = normalizePhotoTag(document.getElementById('gallery-upload-tag').value || 'TAO');
-        const manualName = document.getElementById('gallery-upload-filename').value || '';
-        setSaveProgressUI('gallery', { visible: true, pct: 0, label: `Menyiapkan ${pendingUploadFiles.length} foto...` });
-        const saved = await saveConsumerPhotos(activeFolderKey, pendingUploadFiles, tag, manualName, (pct, label) => {
-          setSaveProgressUI('gallery', { visible: true, pct, label });
-        });
-        setSaveProgressUI('gallery', { visible: true, pct: 100, label: 'Selesai disimpan ke Vault!' });
-        await new Promise(r => setTimeout(r, 350));
-        clearPendingUploadFiles();
-        document.getElementById('gallery-upload-filename').value = '';
-        saveBtn.disabled = false;
-        cancelBtn.disabled = false;
-        isSavingPhotos = false;
-        renderAll();
-        showToast(`${saved} foto tersimpan ke Vault (${tag})`);
-      });
-
-      document.getElementById('btn-gallery-cancel-pending').addEventListener('click', () => {
-        if (isSavingPhotos) return;
-        clearPendingUploadFiles();
-        showToast('Upload dibatalkan');
-      });
-
-      document.getElementById('btn-camera-switch').addEventListener('click', () => {
-        if (isSavingPhotos) return;
-        cameraFacingMode = cameraFacingMode === 'environment' ? 'user' : 'environment';
-        startCameraStream();
-      });
-      document.getElementById('btn-camera-fallback-picker').addEventListener('click', () => {
-        if (isSavingPhotos) return;
-        const tag = normalizePhotoTag(document.getElementById('camera-tag-select').value || 'TAO');
-        const manualName = document.getElementById('camera-filename-input').value || '';
-        if (cameraTargetFolderKey) openGalleryFolder(cameraTargetFolderKey, tag);
-        document.getElementById('gallery-upload-tag').value = tag;
-        if (manualName.trim()) document.getElementById('gallery-upload-filename').value = manualName.trim();
-        closeModal('camera-modal');
-        document.getElementById('gallery-file-input').click();
-      });
-      document.getElementById('btn-camera-snap').addEventListener('click', () => {
-        const video = document.getElementById('camera-video');
-        if (!cameraStream || !video.videoWidth || !video.videoHeight) { showToast('Kamera belum siap atau tidak aktif'); return; }
-        const ratio = Math.min(1, 1280 / Math.max(video.videoWidth, video.videoHeight));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.round(video.videoWidth * ratio));
-        canvas.height = Math.max(1, Math.round(video.videoHeight * ratio));
-        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-        canvas.toBlob(blob => {
-          if (!blob) { showToast('Gagal mengambil foto'); return; }
-          capturedCameraBlob = blob;
-          const prevImg = document.getElementById('camera-captured-preview');
-          if (prevImg.dataset.objUrl) URL.revokeObjectURL(prevImg.dataset.objUrl);
-          const url = URL.createObjectURL(blob);
-          prevImg.dataset.objUrl = url;
-          prevImg.src = url;
-          setCameraReviewMode(true);
-        }, 'image/jpeg', 0.8);
-      });
-      document.getElementById('btn-camera-retake').addEventListener('click', () => {
-        if (isSavingPhotos) return;
-        capturedCameraBlob = null;
-        setCameraReviewMode(false);
-      });
-      document.getElementById('btn-camera-save-vault').addEventListener('click', async () => {
-        if (!capturedCameraBlob || !cameraTargetFolderKey || isSavingPhotos) return;
-        isSavingPhotos = true;
-        const saveBtn = document.getElementById('btn-camera-save-vault');
-        const retakeBtn = document.getElementById('btn-camera-retake');
-        saveBtn.disabled = true;
-        retakeBtn.disabled = true;
-        const tag = normalizePhotoTag(document.getElementById('camera-tag-select').value || 'TAO');
-        const rawName = document.getElementById('camera-filename-input').value.trim();
-        const fileName = ensureJpgExt(rawName || `${tag}_${cameraTargetFolderKey}_${nowTimeCompact()}`);
-        const fileObj = new File([capturedCameraBlob], fileName, { type: 'image/jpeg' });
-        setSaveProgressUI('camera', { visible: true, pct: 0, label: 'Mengompres & menyimpan...' });
-        const saved = await saveConsumerPhotos(cameraTargetFolderKey, [fileObj], tag, fileName, (pct, label) => {
-          setSaveProgressUI('camera', { visible: true, pct, label });
-        });
-        setSaveProgressUI('camera', { visible: true, pct: 100, label: 'Selesai disimpan ke Vault!' });
-        await new Promise(r => setTimeout(r, 350));
-        saveBtn.disabled = false;
-        retakeBtn.disabled = false;
-        isSavingPhotos = false;
-        closeModal('camera-modal');
-        openGalleryFolder(cameraTargetFolderKey, tag);
-        renderAll();
-        showToast(`${saved} foto tersimpan ke Vault (${tag})`);
-      });
 
       async function refreshPhotoCache() {
         try {
@@ -923,8 +647,8 @@
         } catch (e) { return file; }
       }
 
-      async function saveConsumerPhotos(folderKey, files, tag = 'TAO', manualNameRaw = '', onProgress = null) {
-        const safeTag = normalizePhotoTag(tag);
+      async function saveConsumerPhotos(folderKey, files, subfolder = 'TAO', manualNameRaw = '', onProgress = null) {
+        const safeSubfolder = normalizeSubfolder(subfolder);
         const m = getMaster(folderKey);
         const consumerName = m ? m.nama : folderKey;
         const db = await openPhotoVault();
@@ -938,7 +662,7 @@
           const compressed = await compressImageFile(file, 1280, 0.78);
           const origBase = sanitizeFilePart(String(file.name || '').replace(/\.[^.]+$/, '')) || `FOTO_${Date.now()}_${i + 1}`;
           const finalName = baseManual ? (validFiles.length > 1 ? ensureJpgExt(`${baseManual}_${i + 1}`) : ensureJpgExt(baseManual)) : ensureJpgExt(origBase);
-          const rec = { id: `${folderKey}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, folderKey, consumerName, kwt: folderKey, tag: safeTag, name: finalName, type: compressed.type || 'image/jpeg', size: compressed.size || file.size || 0, createdAt: new Date().toISOString(), blob: compressed };
+          const rec = { id: `${folderKey}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, folderKey, consumerName, kwt: folderKey, tag: safeSubfolder, name: finalName, type: compressed.type || 'image/jpeg', size: compressed.size || file.size || 0, createdAt: new Date().toISOString(), blob: compressed };
           await new Promise((resolve, reject) => { const tx = db.transaction(PHOTO_STORE, 'readwrite'); tx.objectStore(PHOTO_STORE).put(rec); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); });
           saved++;
           if (typeof onProgress === 'function') onProgress(Math.round((saved / total) * 100), `Tersimpan ${saved}/${total} foto`);
@@ -969,7 +693,7 @@
         pendingUploadFiles = [];
         pendingThumbUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
         pendingThumbUrls = [];
-        setSaveProgressUI('gallery', { visible: false, pct: 0 });
+        setSaveProgressUI({ visible: false, pct: 0 });
         syncPendingUploadUI();
       }
 
@@ -987,7 +711,7 @@
         const firstBase = String(pendingUploadFiles[0].name || '').replace(/\.[^.]+$/, '');
         if (!nameInp.value.trim()) nameInp.value = firstBase;
         panel.classList.remove('hidden');
-        infoEl.textContent = `${pendingUploadFiles.length} foto siap disimpan`;
+        infoEl.textContent = `${pendingUploadFiles.length} foto siap disimpan ke ${activeSubfolder}`;
         pendingThumbUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
         pendingThumbUrls = pendingUploadFiles.map(f => URL.createObjectURL(f));
         thumbsEl.innerHTML = pendingThumbUrls.map((u, i) => `<img src="${u}" alt="Preview ${i + 1}" class="w-12 h-12 rounded-lg object-cover border border-amber-300 shrink-0" />`).join('');
@@ -1039,6 +763,29 @@
         return { counts, totalMasuk, taoBelumKu, totalVisits: visits.length, totalTagihan, cicilanCount };
       }
       function getDuplicateNameMap() { const map = {}; state.masters.forEach(m => { const k = normalizeName(m.nama); if (!map[k]) map[k] = []; map[k].push(m); }); return map; }
+      function isVisitTaoOrUpdatedKu(v) {
+        if (!v) return false;
+        const kuOut = v.kuOutcome || v.kuResult || '';
+        return v.status === 'TAO' || Boolean(v.wasTao) || Boolean(v.taoHold) || Boolean(v.taoInitialTime) || (v.status === 'KU' && kuOut === 'TAO');
+      }
+      function getVisitPrimaryTime(v) {
+        if (!v || v.status === 'BELUM DI KUNJUNGI') return '';
+        return v.kuTime || v.visitTime || v.taoInitialTime || '';
+      }
+      function parseTimeMinutes(hhmm) {
+        const m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || '').trim());
+        if (!m) return null;
+        const h = Number(m[1]), min = Number(m[2]);
+        if (h > 23 || min > 59) return null;
+        return h * 60 + min;
+      }
+      function formatGapMinutes(diffMin) {
+        if (!Number.isFinite(diffMin) || diffMin < 0) return '-';
+        if (diffMin < 60) return `${diffMin}m`;
+        const h = Math.floor(diffMin / 60);
+        const m = diffMin % 60;
+        return m ? `${h}j ${m}m` : `${h}j`;
+      }
       function renderStatTilesActive() {
         const hasActiveStat = activeTab === 'kunjungan' && Boolean(visitFilters.status);
         document.getElementById('btn-reset-status-filter').classList.toggle('hidden', !hasActiveStat);
@@ -1110,12 +857,36 @@
       function renderMasterList() {
         const listEl = document.getElementById('master-list'); const dupMap = getDuplicateNameMap(); const dupKeys = Object.keys(dupMap).filter(k => dupMap[k].length > 1); const dupTotalCount = dupKeys.reduce((sum, k) => sum + dupMap[k].length, 0);
         document.getElementById('master-filter-all-count').textContent = state.masters.length; document.getElementById('master-filter-dup-count').textContent = dupTotalCount;
+        const allBtn = document.getElementById('master-filter-all-btn');
+        const dupBtn = document.getElementById('master-filter-dup-btn');
+        allBtn.className = masterFilterMode === 'ALL'
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold transition bg-[#0f2957] text-white'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-extrabold transition bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200';
+        dupBtn.className = masterFilterMode === 'DUP'
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold transition bg-amber-500 text-white shadow-sm'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-extrabold transition bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200';
         const q = masterSearch.trim().toLowerCase();
-        const filtered = state.masters.filter(m => !q || `${m.nama} ${m.noKuitansi} ${m.wilayah}`.toLowerCase().includes(q));
-        listEl.innerHTML = filtered.map(m => `<article class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><h3 class="text-sm font-extrabold text-[#0f2957] truncate">${esc(m.nama)}</h3><p class="text-[11px] font-mono text-slate-500 truncate">${esc(kuitansiLabel(m.noKuitansi))}</p></div><span class="text-xs font-extrabold text-[#0f2957] num-tabular">${formatRp(m.nominal)}</span></div><div class="flex gap-2"><button type="button" data-action="open-folder" data-key="${esc(m.noKuitansi)}" class="px-3 min-h-[38px] rounded-xl bg-orange-50 border border-orange-200 text-xs font-extrabold text-orange-900">Foto</button><button type="button" data-action="edit-master" data-key="${esc(m.noKuitansi)}" class="flex-1 min-h-[38px] rounded-xl bg-slate-100 text-xs font-extrabold">Edit</button><button type="button" data-action="delete-master" data-key="${esc(m.noKuitansi)}" class="flex-1 min-h-[38px] rounded-xl bg-rose-50 border border-rose-200 text-xs font-extrabold text-rose-700">Hapus</button></div></article>`).join('');
+        const filtered = state.masters.filter(m => {
+          if (masterFilterMode === 'DUP' && (dupMap[normalizeName(m.nama)]?.length || 0) <= 1) return false;
+          return !q || `${m.nama} ${m.noKuitansi} ${m.noFaktur} ${m.barang} ${m.wilayah}`.toLowerCase().includes(q);
+        });
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs font-semibold text-slate-500">Tidak ada data konsumen yang cocok.</div>`;
+          return;
+        }
+        listEl.innerHTML = filtered.map(m => {
+          const isDup = (dupMap[normalizeName(m.nama)]?.length || 0) > 1;
+          return `<article class="bg-white rounded-2xl border ${isDup ? 'border-amber-300' : 'border-slate-200'} p-3.5 shadow-sm space-y-2"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="flex items-center gap-1.5"><h3 class="text-sm font-extrabold text-[#0f2957] truncate">${esc(m.nama)}</h3>${isDup ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[9px] font-extrabold shrink-0">DUPLIKAT</span>' : ''}</div><p class="text-[11px] font-mono text-slate-500 truncate">${esc(kuitansiLabel(m.noKuitansi))}${m.wilayah ? ' • ' + esc(m.wilayah) : ''}</p></div><span class="text-xs font-extrabold text-[#0f2957] num-tabular shrink-0">${formatRp(m.nominal)}</span></div><div class="flex gap-2"><button type="button" data-action="open-folder" data-key="${esc(m.noKuitansi)}" class="px-3 min-h-[38px] rounded-xl bg-orange-50 border border-orange-200 text-xs font-extrabold text-orange-900">Foto</button><button type="button" data-action="edit-master" data-key="${esc(m.noKuitansi)}" class="flex-1 min-h-[38px] rounded-xl bg-slate-100 text-xs font-extrabold">Edit</button><button type="button" data-action="delete-master" data-key="${esc(m.noKuitansi)}" class="flex-1 min-h-[38px] rounded-xl bg-rose-50 border border-rose-200 text-xs font-extrabold text-rose-700">Hapus</button></div></article>`;
+        }).join('');
       }
 
-      function openGalleryFolder(folderKey, initialTagFilter = 'ALL') { activeTab = 'galeri'; activeFolderKey = folderKey; galleryFolderTagFilter = initialTagFilter; if (initialTagFilter === 'TAO' || initialTagFilter === 'KU') document.getElementById('gallery-upload-tag').value = initialTagFilter; renderTabUI(); renderGalleryExplorer(); }
+      function openGalleryFolder(folderKey, initialSubfolder = 'TAO') {
+        activeTab = 'galeri';
+        activeFolderKey = folderKey;
+        activeSubfolder = normalizeSubfolder(initialSubfolder);
+        renderTabUI();
+        renderGalleryExplorer();
+      }
 
       function renderGalleryExplorer() {
         revokeGalleryUrls();
@@ -1124,20 +895,14 @@
         const folderView = document.getElementById('gallery-folder-view');
         const detailView = document.getElementById('gallery-folder-detail');
         const backBtn = document.getElementById('btn-gallery-back-folders');
-        const globalTagBar = document.getElementById('gallery-global-tag-filters');
-
-        document.querySelectorAll('[data-gallery-tag-filter]').forEach(btn => {
-          const active = btn.dataset.galleryTagFilter === galleryGlobalTagFilter;
-          btn.className = active ? 'px-3 py-1.5 rounded-full text-[11px] font-extrabold transition bg-[#0f2957] text-white' : 'px-3 py-1.5 rounded-full text-[11px] font-extrabold transition bg-slate-100 text-slate-700 border border-slate-200';
-        });
 
         const folders = state.masters.map(m => {
           const allInFolder = allPhotosCache.filter(p => p.folderKey === m.noKuitansi);
-          const taoCount = allInFolder.filter(p => normalizePhotoTag(p.tag) === 'TAO').length;
-          const kuCount = allInFolder.filter(p => normalizePhotoTag(p.tag) === 'KU').length;
-          const filteredCount = galleryGlobalTagFilter === 'ALL' ? allInFolder.length : (galleryGlobalTagFilter === 'TAO' ? taoCount : kuCount);
+          const taoCount = allInFolder.filter(p => normalizeSubfolder(p.tag) === 'TAO').length;
+          const kuCount = allInFolder.filter(p => normalizeSubfolder(p.tag) === 'KU').length;
+          const biasaCount = allInFolder.filter(p => normalizeSubfolder(p.tag) === 'Foto Biasa').length;
           const bytes = allInFolder.reduce((s, p) => s + (Number(p.size) || p.blob?.size || 0), 0);
-          return { key: m.noKuitansi, nama: m.nama, wilayah: m.wilayah, count: allInFolder.length, taoCount, kuCount, filteredCount, bytes };
+          return { key: m.noKuitansi, nama: m.nama, wilayah: m.wilayah, count: allInFolder.length, taoCount, kuCount, biasaCount, bytes };
         });
 
         document.getElementById('gallery-summary-text').textContent = `${folders.length} folder • ${allPhotosCache.length} foto • ${formatBytes(totalBytes)}`;
@@ -1145,31 +910,50 @@
         if (activeFolderKey) {
           const m = getMaster(activeFolderKey);
           const allInFolder = allPhotosCache.filter(p => p.folderKey === activeFolderKey);
-          const taoPhotos = allInFolder.filter(p => normalizePhotoTag(p.tag) === 'TAO');
-          const kuPhotos = allInFolder.filter(p => normalizePhotoTag(p.tag) === 'KU');
-          const visiblePhotos = galleryFolderTagFilter === 'ALL' ? allInFolder : (galleryFolderTagFilter === 'TAO' ? taoPhotos : kuPhotos);
+          const taoPhotos = allInFolder.filter(p => normalizeSubfolder(p.tag) === 'TAO');
+          const kuPhotos = allInFolder.filter(p => normalizeSubfolder(p.tag) === 'KU');
+          const biasaPhotos = allInFolder.filter(p => normalizeSubfolder(p.tag) === 'Foto Biasa');
+          const visiblePhotos = activeSubfolder === 'KU' ? kuPhotos : (activeSubfolder === 'Foto Biasa' ? biasaPhotos : taoPhotos);
           const fBytes = allInFolder.reduce((s, p) => s + (Number(p.size) || p.blob?.size || 0), 0);
-          folderView.classList.add('hidden'); globalTagBar.classList.add('hidden'); detailView.classList.remove('hidden'); backBtn.classList.remove('hidden');
+
+          folderView.classList.add('hidden');
+          detailView.classList.remove('hidden');
+          backBtn.classList.remove('hidden');
           document.getElementById('gallery-active-folder-title').textContent = m ? m.nama : activeFolderKey;
           document.getElementById('gallery-active-folder-meta').textContent = `${kuitansiLabel(activeFolderKey)}${m?.wilayah ? ' • ' + m.wilayah : ''}`;
           document.getElementById('gallery-active-folder-stats').textContent = `${allInFolder.length} foto • ${formatBytes(fBytes)}`;
           document.getElementById('subfolder-count-tao').textContent = `${taoPhotos.length} foto`;
           document.getElementById('subfolder-count-ku').textContent = `${kuPhotos.length} foto`;
-          document.querySelectorAll('.folder-filter-btn').forEach(btn => { const active = btn.dataset.folderFilter === galleryFolderTagFilter; btn.className = active ? 'folder-filter-btn px-3 py-1 rounded-full text-[11px] font-extrabold transition bg-[#0f2957] text-white' : 'folder-filter-btn px-3 py-1 rounded-full text-[11px] font-extrabold transition bg-slate-100 text-slate-700 border border-slate-200'; });
-          document.getElementById('folder-upload-preview-tag').textContent = `Menampilkan: ${visiblePhotos.length} foto`;
+          document.getElementById('subfolder-count-biasa').textContent = `${biasaPhotos.length} foto`;
+          document.getElementById('active-subfolder-label').textContent = activeSubfolder;
+          document.getElementById('folder-upload-preview-tag').textContent = `${visiblePhotos.length} foto`;
+
+          // Highlight subfolder aktif
+          const btnTao = document.getElementById('subfolder-btn-tao');
+          const btnKu = document.getElementById('subfolder-btn-ku');
+          const btnBiasa = document.getElementById('subfolder-btn-biasa');
+          btnTao.className = `text-left rounded-2xl border p-2 transition flex flex-col gap-1 ${activeSubfolder === 'TAO' ? 'border-amber-500 bg-amber-100 ring-2 ring-amber-400/60' : 'border-amber-200 bg-amber-50/70 hover:bg-amber-100'}`;
+          btnKu.className = `text-left rounded-2xl border p-2 transition flex flex-col gap-1 ${activeSubfolder === 'KU' ? 'border-blue-500 bg-blue-100 ring-2 ring-blue-400/60' : 'border-blue-200 bg-blue-50/70 hover:bg-blue-100'}`;
+          btnBiasa.className = `text-left rounded-2xl border p-2 transition flex flex-col gap-1 ${activeSubfolder === 'Foto Biasa' ? 'border-slate-600 bg-slate-200/80 ring-2 ring-slate-400/60' : 'border-slate-200 bg-slate-50 hover:bg-slate-100'}`;
+
           const grid = document.getElementById('gallery-photo-grid');
-          if (!visiblePhotos.length) { grid.innerHTML = `<div class="col-span-2 bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs font-semibold text-slate-500">Belum ada foto.</div>`; }
-          else {
+          if (!visiblePhotos.length) {
+            grid.innerHTML = `<div class="col-span-2 bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs font-semibold text-slate-500">Belum ada foto di subfolder <strong>${esc(activeSubfolder)}</strong>.</div>`;
+          } else {
             grid.innerHTML = visiblePhotos.map(p => {
-              const pTag = normalizePhotoTag(p.tag); const url = p.blob ? trackObjectUrl(p.blob) : '';
-              return `<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col"><button type="button" data-lightbox-id="${esc(p.id)}" class="aspect-[4/3] w-full bg-slate-900 overflow-hidden block">${url ? `<img src="${url}" alt="${esc(p.name)}" class="w-full h-full object-cover" />` : ''}</button><div class="p-2.5 space-y-1.5"><div class="flex items-center justify-between gap-1"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-800 text-[9px] font-extrabold">${pTag}</span><span class="text-[10px] text-slate-400 font-bold num-tabular">${formatBytes(p.size || p.blob?.size || 0)}</span></div><div class="text-[10px] font-mono text-slate-700 font-bold truncate">${esc(p.name)}</div><div class="grid grid-cols-3 gap-1"><button type="button" data-rename-photo="${esc(p.id)}" class="py-1 rounded-lg bg-indigo-50 text-[10px] font-extrabold text-indigo-800">Ubah</button><button type="button" data-dl-photo="${esc(p.id)}" class="py-1 rounded-lg bg-slate-100 text-[10px] font-extrabold text-slate-800">Simpan</button><button type="button" data-del-photo="${esc(p.id)}" class="py-1 rounded-lg bg-rose-50 text-[10px] font-extrabold text-rose-700">Hapus</button></div></div></div>`;
+              const pSub = normalizeSubfolder(p.tag);
+              const url = p.blob ? trackObjectUrl(p.blob) : '';
+              return `<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col"><button type="button" data-lightbox-id="${esc(p.id)}" class="aspect-[4/3] w-full bg-slate-900 overflow-hidden block">${url ? `<img src="${url}" alt="${esc(p.name)}" class="w-full h-full object-cover" />` : ''}</button><div class="p-2.5 space-y-1.5"><div class="flex items-center justify-between gap-1"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-800 text-[9px] font-extrabold">${esc(pSub)}</span><span class="text-[10px] text-slate-400 font-bold num-tabular">${formatBytes(p.size || p.blob?.size || 0)}</span></div><div class="text-[10px] font-mono text-slate-700 font-bold truncate">${esc(p.name)}</div><div class="grid grid-cols-3 gap-1"><button type="button" data-rename-photo="${esc(p.id)}" class="py-1 rounded-lg bg-indigo-50 text-[10px] font-extrabold text-indigo-800">Ubah</button><button type="button" data-dl-photo="${esc(p.id)}" class="py-1 rounded-lg bg-slate-100 text-[10px] font-extrabold text-slate-800">Simpan</button><button type="button" data-del-photo="${esc(p.id)}" class="py-1 rounded-lg bg-rose-50 text-[10px] font-extrabold text-rose-700">Hapus</button></div></div></div>`;
             }).join('');
           }
           return;
         }
-        detailView.classList.add('hidden'); folderView.classList.remove('hidden'); globalTagBar.classList.remove('hidden'); backBtn.classList.add('hidden');
-        const filtered = folders.filter(f => (!q || `${f.nama} ${f.key} ${f.wilayah}`.toLowerCase().includes(q)) && (galleryGlobalTagFilter === 'ALL' || f.filteredCount > 0));
-        folderView.innerHTML = filtered.map(f => `<button type="button" data-open-folder="${esc(f.key)}" class="w-full text-left bg-white hover:bg-slate-50 rounded-2xl border border-slate-200 p-3.5 shadow-sm flex items-center justify-between gap-3 transition"><div class="flex items-center gap-3 min-w-0"><div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></div><div class="min-w-0"><div class="text-sm font-extrabold text-[#0f2957] truncate">${esc(f.nama)}</div><div class="text-[11px] font-mono text-slate-500 truncate">${esc(kuitansiLabel(f.key))}</div><div class="flex items-center gap-1.5 mt-1 text-[9px] font-extrabold num-tabular"><span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">TAO: ${f.taoCount}</span><span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">KU: ${f.kuCount}</span></div></div></div><div class="text-right shrink-0 num-tabular"><div class="text-xs font-extrabold text-orange-700">${f.count} foto</div><div class="text-[10px] text-slate-400 font-bold">${formatBytes(f.bytes)}</div></div></button>`).join('');
+
+        detailView.classList.add('hidden');
+        folderView.classList.remove('hidden');
+        backBtn.classList.add('hidden');
+        const filtered = folders.filter(f => !q || `${f.nama} ${f.key} ${f.wilayah}`.toLowerCase().includes(q));
+        folderView.innerHTML = filtered.map(f => `<button type="button" data-open-folder="${esc(f.key)}" class="w-full text-left bg-white hover:bg-slate-50 rounded-2xl border border-slate-200 p-3.5 shadow-sm flex items-center justify-between gap-3 transition"><div class="flex items-center gap-3 min-w-0"><div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></div><div class="min-w-0"><div class="text-sm font-extrabold text-[#0f2957] truncate">${esc(f.nama)}</div><div class="text-[11px] font-mono text-slate-500 truncate">${esc(kuitansiLabel(f.key))}</div><div class="flex items-center gap-1.5 mt-1 text-[9px] font-extrabold num-tabular"><span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">TAO: ${f.taoCount}</span><span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">KU: ${f.kuCount}</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">Foto Biasa: ${f.biasaCount}</span></div></div></div><div class="text-right shrink-0 num-tabular"><div class="text-xs font-extrabold text-orange-700">${f.count} foto</div><div class="text-[10px] text-slate-400 font-bold">${formatBytes(f.bytes)}</div></div></button>`).join('');
       }
 
       // Events wiring
@@ -1177,28 +961,820 @@
       document.getElementById('tab-kunjungan').addEventListener('click', () => { activeTab = 'kunjungan'; renderTabUI(); });
       document.getElementById('tab-konsumen').addEventListener('click', () => { activeTab = 'konsumen'; renderTabUI(); });
       document.getElementById('tab-galeri').addEventListener('click', () => { activeTab = 'galeri'; activeFolderKey = null; clearPendingUploadFiles(); renderTabUI(); renderGalleryExplorer(); });
-      document.getElementById('btn-gallery-back-folders').addEventListener('click', () => { if (isSavingPhotos) return; activeFolderKey = null; galleryFolderTagFilter = 'ALL'; clearPendingUploadFiles(); renderGalleryExplorer(); });
-      document.getElementById('gallery-folder-view').addEventListener('click', e => { const b = e.target.closest('[data-open-folder]'); if (b) { clearPendingUploadFiles(); openGalleryFolder(b.dataset.openFolder, galleryGlobalTagFilter); } });
-      document.querySelectorAll('[data-gallery-tag-filter]').forEach(btn => btn.addEventListener('click', () => { galleryGlobalTagFilter = btn.dataset.galleryTagFilter || 'ALL'; renderGalleryExplorer(); }));
-      document.querySelectorAll('[data-subfolder-pick]').forEach(btn => btn.addEventListener('click', () => { const sf = btn.dataset.subfolderPick; galleryFolderTagFilter = sf; document.getElementById('gallery-upload-tag').value = sf; renderGalleryExplorer(); }));
-      document.querySelectorAll('[data-folder-filter]').forEach(btn => btn.addEventListener('click', () => { const f = btn.dataset.folderFilter; galleryFolderTagFilter = f; if (f === 'TAO' || f === 'KU') document.getElementById('gallery-upload-tag').value = f; renderGalleryExplorer(); }));
-      document.getElementById('btn-gallery-use-original-name').addEventListener('click', () => { if (!pendingUploadFiles.length) { showToast('Pilih foto terlebih dahulu'); return; } document.getElementById('gallery-upload-filename').value = String(pendingUploadFiles[0].name || '').replace(/\.[^.]+$/, ''); });
-      document.getElementById('gallery-file-input').addEventListener('change', e => { const files = Array.from(e.target.files || []); e.target.value = ''; if (!files.length || !activeFolderKey) return; pendingUploadFiles = files; syncPendingUploadUI(); document.getElementById('gallery-upload-filename').focus(); });
+      document.getElementById('btn-gallery-back-folders').addEventListener('click', () => { if (isSavingPhotos) return; activeFolderKey = null; clearPendingUploadFiles(); renderGalleryExplorer(); });
+      document.getElementById('gallery-folder-view').addEventListener('click', e => { const b = e.target.closest('[data-open-folder]'); if (b) { clearPendingUploadFiles(); openGalleryFolder(b.dataset.openFolder, 'TAO'); } });
+      document.querySelectorAll('[data-subfolder-pick]').forEach(btn => btn.addEventListener('click', () => {
+        activeSubfolder = normalizeSubfolder(btn.dataset.subfolderPick);
+        syncPendingUploadUI();
+        renderGalleryExplorer();
+      }));
+
+      // Kamera Bawaan HP & Galeri
+      document.getElementById('btn-gallery-open-camera').addEventListener('click', () => {
+        if (!activeFolderKey || isSavingPhotos) return;
+        document.getElementById('gallery-camera-input').click();
+      });
+      document.getElementById('btn-gallery-pick-photos').addEventListener('click', () => {
+        if (!activeFolderKey || isSavingPhotos) return;
+        document.getElementById('gallery-file-input').click();
+      });
+      document.getElementById('gallery-camera-input').addEventListener('change', e => {
+        const files = Array.from(e.target.files || []);
+        e.target.value = '';
+        if (!files.length || !activeFolderKey) return;
+        pendingUploadFiles = files;
+        syncPendingUploadUI();
+        document.getElementById('gallery-upload-filename').focus();
+      });
+      document.getElementById('gallery-file-input').addEventListener('change', e => {
+        const files = Array.from(e.target.files || []);
+        e.target.value = '';
+        if (!files.length || !activeFolderKey) return;
+        pendingUploadFiles = files;
+        syncPendingUploadUI();
+        document.getElementById('gallery-upload-filename').focus();
+      });
+      document.getElementById('btn-gallery-use-original-name').addEventListener('click', () => {
+        if (!pendingUploadFiles.length) { showToast('Pilih foto terlebih dahulu'); return; }
+        document.getElementById('gallery-upload-filename').value = String(pendingUploadFiles[0].name || '').replace(/\.[^.]+$/, '');
+      });
+      document.getElementById('btn-gallery-save-pending').addEventListener('click', async () => {
+        if (!pendingUploadFiles.length || !activeFolderKey || isSavingPhotos) return;
+        isSavingPhotos = true;
+        const saveBtn = document.getElementById('btn-gallery-save-pending');
+        const cancelBtn = document.getElementById('btn-gallery-cancel-pending');
+        saveBtn.disabled = true;
+        cancelBtn.disabled = true;
+        const manualName = document.getElementById('gallery-upload-filename').value || '';
+        setSaveProgressUI({ visible: true, pct: 0, label: `Menyiapkan ${pendingUploadFiles.length} foto...` });
+        const saved = await saveConsumerPhotos(activeFolderKey, pendingUploadFiles, activeSubfolder, manualName, (pct, label) => {
+          setSaveProgressUI({ visible: true, pct, label });
+        });
+        try {
+          const saved = await saveConsumerPhotos(activeFolderKey, pendingUploadFiles, activeSubfolder, manualName, (pct, label) => {
+            setSaveProgressUI({ visible: true, pct, label });
+          });
+          setSaveProgressUI({ visible: true, pct: 100, label: 'Selesai disimpan ke Vault!' });
+          await new Promise(r => setTimeout(r, 350));
+          clearPendingUploadFiles();
+          document.getElementById('gallery-upload-filename').value = '';
+          renderAll();
+          showToast(`${saved} foto tersimpan ke ${activeSubfolder}`);
+        } catch (err) {
+          setSaveProgressUI({ visible: false, pct: 0 });
+          showToast('Gagal menyimpan foto ke Vault');
+        } finally {
+          saveBtn.disabled = false;
+          cancelBtn.disabled = false;
+          isSavingPhotos = false;
+        }
+      });
+      document.getElementById('btn-gallery-cancel-pending').addEventListener('click', () => {
+        if (isSavingPhotos) return;
+        clearPendingUploadFiles();
+        showToast('Upload dibatalkan');
+      });
+
       document.getElementById('gallery-search').addEventListener('input', renderGalleryExplorer);
       document.getElementById('gallery-photo-grid').addEventListener('click', async e => {
         const lb = e.target.closest('[data-lightbox-id]'); const ren = e.target.closest('[data-rename-photo]'); const dl = e.target.closest('[data-dl-photo]'); const del = e.target.closest('[data-del-photo]');
-        if (lb) { const p = allPhotosCache.find(x => x.id === lb.dataset.lightboxId); if (!p || !p.blob) return; if (lightboxUrl) URL.revokeObjectURL(lightboxUrl); lightboxPhoto = p; lightboxUrl = URL.createObjectURL(p.blob); document.getElementById('lightbox-img').src = lightboxUrl; document.getElementById('lightbox-title').textContent = `${p.consumerName || p.folderKey} • ${normalizePhotoTag(p.tag)}`; document.getElementById('lightbox-meta').textContent = `${p.name} • ${formatBytes(p.size || p.blob.size || 0)}`; openModal('photo-lightbox-modal'); }
+        if (lb) { const p = allPhotosCache.find(x => x.id === lb.dataset.lightboxId); if (!p || !p.blob) return; if (lightboxUrl) URL.revokeObjectURL(lightboxUrl); lightboxPhoto = p; lightboxUrl = URL.createObjectURL(p.blob); document.getElementById('lightbox-img').src = lightboxUrl; document.getElementById('lightbox-title').textContent = `${p.consumerName || p.folderKey} • ${normalizeSubfolder(p.tag)}`; document.getElementById('lightbox-meta').textContent = `${p.name} • ${formatBytes(p.size || p.blob.size || 0)}`; openModal('photo-lightbox-modal'); }
         else if (ren) { renamingPhotoId = ren.dataset.renamePhoto; const p = allPhotosCache.find(x => x.id === renamingPhotoId); if (!p) return; document.getElementById('rename-photo-input').value = String(p.name || '').replace(/\.jpg$/i, ''); openModal('rename-photo-modal'); }
         else if (dl) { const p = allPhotosCache.find(x => x.id === dl.dataset.dlPhoto); if (!p || !p.blob) return; const u = URL.createObjectURL(p.blob); const a = document.createElement('a'); a.href = u; a.download = p.name || 'foto.jpg'; a.click(); URL.revokeObjectURL(u); showToast('Foto diunduh'); }
         else if (del) { const pid = del.dataset.delPhoto; openConfirm('Hapus Foto?', 'Hapus foto ini dari stok IndexedDB?', async () => { await deleteConsumerPhoto(pid); renderAll(); showToast('Foto dihapus'); }); }
+        else if (del) {
+          const pid = del.dataset.delPhoto;
+          openConfirm('Hapus Foto?', 'Hapus foto ini dari stok IndexedDB?', async () => {
+            try {
+              await deleteConsumerPhoto(pid);
+              renderAll();
+              showToast('Foto dihapus');
+            } catch (err) {
+              showToast('Gagal menghapus foto');
+            }
+          });
+        }
       });
       document.getElementById('btn-save-rename-photo').addEventListener('click', async () => { if (!renamingPhotoId) return; const val = document.getElementById('rename-photo-input').value.trim(); if (!val) return; await renameConsumerPhoto(renamingPhotoId, val); closeModal('rename-photo-modal'); renamingPhotoId = null; renderGalleryExplorer(); showToast('Nama foto diperbarui'); });
+      document.getElementById('btn-save-rename-photo').addEventListener('click', async () => {
+        if (!renamingPhotoId) return;
+        const val = document.getElementById('rename-photo-input').value.trim();
+        if (!val) return;
+        try {
+          const updated = await renameConsumerPhoto(renamingPhotoId, val);
+          if (updated && lightboxPhoto && lightboxPhoto.id === updated.id) {
+            lightboxPhoto = updated;
+            document.getElementById('lightbox-meta').textContent = `${updated.name} • ${formatBytes(updated.size || updated.blob?.size || 0)}`;
+          }
+          closeModal('rename-photo-modal');
+          renamingPhotoId = null;
+          renderGalleryExplorer();
+          showToast('Nama foto diperbarui');
+        } catch (err) {
+          showToast('Gagal mengubah nama foto');
+        }
+      });
+      document.getElementById('btn-lightbox-rename').addEventListener('click', () => { if (!lightboxPhoto) return; renamingPhotoId = lightboxPhoto.id; document.getElementById('rename-photo-input').value = String(lightboxPhoto.name || '').replace(/\.jpg$/i, ''); openModal('rename-photo-modal'); });
       document.getElementById('btn-lightbox-download').addEventListener('click', () => { if (!lightboxPhoto || !lightboxPhoto.blob) return; const u = URL.createObjectURL(lightboxPhoto.blob); const a = document.createElement('a'); a.href = u; a.download = lightboxPhoto.name || 'foto.jpg'; a.click(); URL.revokeObjectURL(u); showToast('Foto diunduh'); });
       document.getElementById('btn-lightbox-delete').addEventListener('click', () => { if (!lightboxPhoto) return; const pid = lightboxPhoto.id; openConfirm('Hapus Foto?', 'Hapus foto ini dari stok IndexedDB?', async () => { closeModal('photo-lightbox-modal'); await deleteConsumerPhoto(pid); renderAll(); showToast('Foto dihapus'); }); });
+      document.getElementById('btn-lightbox-delete').addEventListener('click', () => {
+        if (!lightboxPhoto) return;
+        const pid = lightboxPhoto.id;
+        openConfirm('Hapus Foto?', 'Hapus foto ini dari stok IndexedDB?', async () => {
+          try {
+            closeModal('photo-lightbox-modal');
+            await deleteConsumerPhoto(pid);
+            renderAll();
+            showToast('Foto dihapus');
+          } catch (err) {
+            showToast('Gagal menghapus foto');
+          }
+        });
+      });
 
       document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', () => { if (isSavingPhotos) return; closeModal(btn.dataset.closeModal); }));
       document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirm);
       document.getElementById('confirm-ok-btn').addEventListener('click', () => { const cb = confirmCallback; closeConfirm(); if (typeof cb === 'function') cb(); });
+
+      // --- HELPER TAMBAHAN ---
+      function nowTimeHHMM() {
+        const d = new Date();
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+
+      // --- EXPORT / IMPORT JSON (BOM-safe) ---
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        try {
+          const payload = JSON.stringify(state, null, 2);
+          const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `columbus_backup_${state.activeDate || DEFAULT_DATE}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Backup JSON berhasil diunduh');
+        } catch (e) {
+          showToast('Gagal export JSON');
+        }
+      });
+
+      document.getElementById('btn-import-json').addEventListener('click', () => {
+        document.getElementById('import-json-file').click();
+      });
+
+      document.getElementById('import-json-file').addEventListener('change', async e => {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+          const rawText = (await file.text()).replace(/^\uFEFF/, '').trim();
+          const parsed = JSON.parse(rawText);
+          state = normalizeState(parsed);
+          activeFolderKey = null;
+          clearPendingUploadFiles();
+          saveState();
+          renderAll();
+          showToast('Backup JSON berhasil di-import');
+        } catch (err) {
+          showToast('File JSON tidak valid');
+        }
+      });
+
+      // --- GRID STATISTIK 4x2 (1x KLIK TOGGLE RESET) & FILTER ---
+      document.querySelectorAll('.stat-tile').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const st = btn.dataset.statFilter;
+          activeTab = 'kunjungan';
+          visitFilters.status = (visitFilters.status === st) ? '' : st;
+          if (visitFilters.status !== 'JB') visitFilters.jbDate = '';
+          document.getElementById('visit-status-filter').value = visitFilters.status;
+          renderAll();
+        });
+      });
+
+      document.getElementById('btn-reset-status-filter').addEventListener('click', () => {
+        visitFilters.status = '';
+        visitFilters.jbDate = '';
+        document.getElementById('visit-status-filter').value = '';
+        renderAll();
+      });
+
+      document.getElementById('btn-filter-tao-belum-ku').addEventListener('click', () => {
+        activeTab = 'kunjungan';
+        visitFilters.status = (visitFilters.status === 'TAO_BELUM_KU') ? '' : 'TAO_BELUM_KU';
+        document.getElementById('visit-status-filter').value = visitFilters.status;
+        renderAll();
+      });
+
+      document.getElementById('visit-search').addEventListener('input', e => {
+        visitFilters.search = e.target.value || '';
+        renderVisitList();
+      });
+
+      document.getElementById('visit-wilayah-filter').addEventListener('change', e => {
+        visitFilters.wilayah = e.target.value || '';
+        renderVisitList();
+      });
+
+      document.getElementById('visit-status-filter').addEventListener('change', e => {
+        visitFilters.status = e.target.value || '';
+        if (visitFilters.status !== 'JB') visitFilters.jbDate = '';
+        renderAll();
+      });
+
+      document.getElementById('btn-filter-cicilan').addEventListener('click', () => {
+        visitFilters.status = (visitFilters.status === 'CICILAN') ? '' : 'CICILAN';
+        document.getElementById('visit-status-filter').value = visitFilters.status === 'CICILAN' ? '' : visitFilters.status;
+        renderAll();
+      });
+
+      document.getElementById('jb-date-chips').addEventListener('click', e => {
+        const chip = e.target.closest('[data-jb-date]');
+        if (!chip) return;
+        visitFilters.jbDate = chip.dataset.jbDate || '';
+        renderJbDateFilter();
+        renderVisitList();
+      });
+
+      document.getElementById('btn-reset-jb-date').addEventListener('click', () => {
+        visitFilters.jbDate = '';
+        renderJbDateFilter();
+        renderVisitList();
+      });
+
+      // --- MODAL UBAH STATUS (DENGAN ATURAN TAO HOLD & KU) ---
+      let editingVisitKey = null;
+      let statusDraft = { status: 'BELUM DI KUNJUNGI', kuOutcome: '', paymentType: 'penuh' };
+
+      function syncStatusModalUI() {
+        const m = editingVisitKey ? getMaster(editingVisitKey) : null;
+        const masterNom = m ? parseDigits(m.nominal) : 0;
+        const isKU = statusDraft.status === 'KU';
+        const isPaid = statusDraft.status === 'BAYAR' || (isKU && statusDraft.kuOutcome === 'BAYAR');
+        const isJB = statusDraft.status === 'JB' || (isKU && statusDraft.kuOutcome === 'JB');
+        const isReset = statusDraft.status === 'BELUM DI KUNJUNGI';
+
+        document.querySelectorAll('.status-choice-btn').forEach(btn => {
+          const active = btn.dataset.statusChoice === statusDraft.status;
+          btn.className = `status-choice-btn min-h-[40px] rounded-xl text-xs font-extrabold border transition ${active ? 'bg-[#0f2957] text-white border-[#0f2957] shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`;
+        });
+        document.querySelectorAll('.ku-choice-btn').forEach(btn => {
+          const active = btn.dataset.kuChoice === statusDraft.kuOutcome;
+          btn.className = `ku-choice-btn min-h-[36px] rounded-xl text-[11px] font-extrabold border transition ${active ? 'bg-[#ea580c] text-white border-[#ea580c]' : 'bg-white text-orange-900 border-orange-200 hover:bg-orange-100'}`;
+        });
+
+        document.getElementById('ku-result-box').classList.toggle('hidden', !isKU);
+        document.getElementById('nominal-box').classList.toggle('hidden', !isPaid);
+        document.getElementById('jb-date-box').classList.toggle('hidden', !isJB);
+        document.getElementById('status-reset-banner').classList.toggle('hidden', !isReset);
+        document.getElementById('visit-time-box').classList.toggle('hidden', isReset);
+        document.getElementById('visit-note-box').classList.toggle('hidden', isReset);
+
+        document.getElementById('status-nominal-display').textContent = formatRp(masterNom);
+        document.getElementById('status-cicilan-master-display').textContent = formatRp(masterNom);
+        const isCicilan = statusDraft.paymentType === 'cicilan';
+        document.getElementById('pay-type-penuh-btn').className = `py-2 px-2 rounded-lg text-[11px] font-extrabold transition ${!isCicilan ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600'}`;
+        document.getElementById('pay-type-cicilan-btn').className = `py-2 px-2 rounded-lg text-[11px] font-extrabold transition ${isCicilan ? 'bg-amber-500 text-white shadow-sm' : 'text-slate-600'}`;
+        document.getElementById('pay-penuh-panel').classList.toggle('hidden', isCicilan);
+        document.getElementById('pay-cicilan-panel').classList.toggle('hidden', !isCicilan);
+
+        const cicilanVal = parseDigits(document.getElementById('status-cicilan-input').value);
+        document.getElementById('status-cicilan-remaining').textContent = formatRp(Math.max(0, masterNom - cicilanVal));
+        const jbDateVal = document.getElementById('status-jb-date').value;
+        document.getElementById('status-jb-day-preview').textContent = jbDateVal ? formatDateIndo(jbDateVal, true) : '';
+        document.getElementById('status-visit-time-label').textContent = isKU ? 'Jam Kunjungan Ulang (KU)' : 'Jam Kunjungan';
+      }
+
+      function openStatusModal(key) {
+        const v = getDayVisits().find(x => x.noKuitansi === key);
+        const m = getMaster(key);
+        if (!v || !m) return;
+        editingVisitKey = key;
+        statusDraft.status = v.status || 'BELUM DI KUNJUNGI';
+        statusDraft.kuOutcome = v.kuOutcome || v.kuResult || '';
+        statusDraft.paymentType = (v.paymentType === 'cicilan' || v.isPartial) ? 'cicilan' : 'penuh';
+        document.getElementById('status-modal-subtitle').textContent = `${m.nama} • ${kuitansiLabel(m.noKuitansi)}`;
+        document.getElementById('status-cicilan-input').value = v.paidAmount ? formatThousands(v.paidAmount) : '';
+        document.getElementById('status-jb-date').value = v.jbDate || '';
+        document.getElementById('status-visit-time').value = (v.status === 'KU' ? v.kuTime : v.visitTime) || nowTimeHHMM();
+        document.getElementById('status-note').value = getVisitNote(v);
+        const taoHint = document.getElementById('status-tao-initial-hint');
+        document.getElementById('status-tao-banner').classList.toggle('hidden', !(v.wasTao || v.status === 'TAO'));
+        if (v.taoInitialTime) {
+          taoHint.textContent = `Jam awal TAO: ${v.taoInitialTime}`;
+          taoHint.classList.remove('hidden');
+        } else {
+          taoHint.classList.add('hidden');
+        }
+        syncStatusModalUI();
+        openModal('status-modal');
+      }
+
+      document.querySelectorAll('.status-choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          statusDraft.status = btn.dataset.statusChoice;
+          if (statusDraft.status === 'KU' && !statusDraft.kuOutcome) statusDraft.kuOutcome = 'TAO';
+          if (statusDraft.status !== 'KU') statusDraft.kuOutcome = '';
+          syncStatusModalUI();
+        });
+      });
+      document.querySelectorAll('.ku-choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          statusDraft.kuOutcome = btn.dataset.kuChoice;
+          syncStatusModalUI();
+        });
+      });
+      document.getElementById('pay-type-penuh-btn').addEventListener('click', () => { statusDraft.paymentType = 'penuh'; syncStatusModalUI(); });
+      document.getElementById('pay-type-cicilan-btn').addEventListener('click', () => { statusDraft.paymentType = 'cicilan'; syncStatusModalUI(); });
+      document.getElementById('status-cicilan-input').addEventListener('input', e => {
+        const val = parseDigits(e.target.value);
+        e.target.value = val ? formatThousands(val) : '';
+        syncStatusModalUI();
+      });
+      document.getElementById('status-lunasi-btn').addEventListener('click', () => {
+        statusDraft.paymentType = 'penuh';
+        syncStatusModalUI();
+      });
+      document.getElementById('status-jb-date').addEventListener('change', syncStatusModalUI);
+      document.getElementById('status-edit-master-nominal-btn').addEventListener('click', () => {
+        const key = editingVisitKey;
+        closeModal('status-modal');
+        if (key) openMasterModal(key);
+      });
+
+      document.getElementById('btn-save-status').addEventListener('click', () => {
+        const v = getDayVisits().find(x => x.noKuitansi === editingVisitKey);
+        const m = getMaster(editingVisitKey);
+        if (!v || !m) return;
+        const prevStatus = v.status || 'BELUM DI KUNJUNGI';
+        const nextStatus = statusDraft.status;
+        const timeVal = document.getElementById('status-visit-time').value || nowTimeHHMM();
+        const noteVal = document.getElementById('status-note').value.trim();
+        const masterNom = parseDigits(m.nominal);
+
+        if (nextStatus === 'BELUM DI KUNJUNGI') {
+          v.status = 'BELUM DI KUNJUNGI';
+          v.wasTao = false; v.taoFollowedUp = false; v.taoHold = false;
+          v.kuOutcome = ''; v.kuResult = '';
+          v.paymentType = 'penuh'; v.isPartial = false;
+          v.paidAmount = 0; v.nominalPaid = 0; v.remainingAmount = 0;
+          v.jbDate = ''; v.visitTime = ''; v.taoInitialTime = ''; v.kuTime = '';
+          v.note = ''; v.notes = ''; v.catatan = '';
+        } else {
+          const isKu = nextStatus === 'KU';
+          const kuOut = isKu ? (statusDraft.kuOutcome || 'TAO') : '';
+          const isPaid = nextStatus === 'BAYAR' || (isKu && kuOut === 'BAYAR');
+          const isDirectNonBayar = ['TAO', 'JB', 'BATAL', 'COMPLAIN', 'TARIK BARANG'].includes(nextStatus);
+          const isKuNonBayar = isKu && kuOut !== 'BAYAR';
+
+          // Aturan taoHold: dari TAO ke selain BAYAR, nilai TAO tetap ditahan
+          if (isPaid) {
+            v.taoHold = false;
+          } else if (prevStatus === 'BELUM DI KUNJUNGI' && nextStatus === 'TAO') {
+            v.taoHold = false;
+          } else if ((prevStatus === 'TAO' || v.taoHold) && (isDirectNonBayar || isKuNonBayar)) {
+            v.taoHold = true;
+          }
+
+          if (prevStatus === 'TAO' || nextStatus === 'TAO') {
+            v.wasTao = true;
+            if (!v.taoInitialTime) v.taoInitialTime = prevStatus === 'TAO' ? (v.visitTime || timeVal) : timeVal;
+          }
+          if (isKu) {
+            v.taoFollowedUp = true;
+            v.kuTime = timeVal;
+            if (!v.visitTime) v.visitTime = v.taoInitialTime || timeVal;
+          } else {
+            v.visitTime = timeVal;
+          }
+
+          v.status = nextStatus;
+          v.kuOutcome = kuOut; v.kuResult = kuOut;
+          v.jbDate = (nextStatus === 'JB' || (isKu && kuOut === 'JB')) ? document.getElementById('status-jb-date').value : '';
+          v.note = noteVal; v.notes = noteVal; v.catatan = noteVal;
+
+          if (isPaid) {
+            if (statusDraft.paymentType === 'cicilan') {
+              const rawPaid = parseDigits(document.getElementById('status-cicilan-input').value);
+              const paid = masterNom > 0 ? Math.min(rawPaid, masterNom) : rawPaid;
+              v.paymentType = 'cicilan'; v.isPartial = true;
+              v.paidAmount = paid; v.nominalPaid = paid;
+              v.remainingAmount = Math.max(0, masterNom - paid);
+            } else {
+              v.paymentType = 'penuh'; v.isPartial = false;
+              v.paidAmount = masterNom; v.nominalPaid = masterNom; v.remainingAmount = 0;
+            }
+          } else {
+            v.paymentType = 'penuh'; v.isPartial = false;
+            v.paidAmount = 0; v.nominalPaid = 0; v.remainingAmount = 0;
+          }
+        }
+        saveState();
+        closeModal('status-modal');
+        renderAll();
+        showToast('Status kunjungan disimpan');
+      });
+
+      // --- DETAIL KONSUMEN & AKSI KARTU KUNJUNGAN ---
+      let detailActiveKey = null;
+      function openDetailModal(key) {
+        const m = getMaster(key);
+        if (!m) return;
+        detailActiveKey = key;
+        const v = getDayVisits().find(x => x.noKuitansi === key);
+        const photoCount = allPhotosCache.filter(p => p.folderKey === key).length;
+        document.getElementById('detail-kuitansi').textContent = kuitansiLabel(m.noKuitansi);
+        document.getElementById('detail-body').innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 space-y-2 text-xs">
+            <div class="text-base font-extrabold text-[#0f2957]">${esc(m.nama)}</div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <div><div class="text-[10px] text-slate-400 font-bold">No. Faktur</div><div class="font-mono font-bold text-slate-700">${esc(m.noFaktur || '-')}</div></div>
+              <div><div class="text-[10px] text-slate-400 font-bold">Wilayah</div><div class="font-bold text-slate-700">${esc(m.wilayah || '-')}</div></div>
+              <div class="col-span-2"><div class="text-[10px] text-slate-400 font-bold">Barang / Unit</div><div class="font-bold text-slate-800">${esc(m.barang || '-')}</div></div>
+              <div><div class="text-[10px] text-slate-400 font-bold">Tenor / Angsuran</div><div class="font-bold text-slate-700">${esc(m.tenor || '-')} • ${esc(m.angsuran || '-')}</div></div>
+              <div><div class="text-[10px] text-slate-400 font-bold">Nominal Tagihan</div><div class="font-extrabold text-[#0f2957] num-tabular">${formatRp(m.nominal)}</div></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-600">Stok Foto di Vault</span>
+            <span class="font-extrabold text-orange-700 num-tabular">${photoCount} foto</span>
+          </div>
+          ${v ? `<div class="bg-white rounded-2xl border border-slate-200 p-3.5 space-y-1 text-xs"><div class="text-[10px] text-slate-400 font-bold">Status Hari Ini</div><div class="font-extrabold text-slate-900">${esc(v.status === 'KU' && v.kuOutcome ? `KU → ${v.kuOutcome}` : v.status)}</div>${getVisitDualTimeText(v) ? `<div class="text-[11px] text-blue-800 font-bold num-tabular">${esc(getVisitDualTimeText(v))}</div>` : ''}${getVisitNote(v) ? `<div class="text-[11px] text-slate-600 pt-1">${esc(getVisitNote(v))}</div>` : ''}</div>` : ''}`;
+        openModal('detail-modal');
+      }
+
+      document.getElementById('btn-detail-open-gallery').addEventListener('click', () => {
+        if (!detailActiveKey) return;
+        closeModal('detail-modal');
+        openGalleryFolder(detailActiveKey, 'TAO');
+      });
+      document.getElementById('btn-detail-edit-master').addEventListener('click', () => {
+        if (!detailActiveKey) return;
+        closeModal('detail-modal');
+        openMasterModal(detailActiveKey);
+      });
+
+      document.getElementById('visit-list').addEventListener('click', e => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const key = btn.dataset.key;
+        if (action === 'edit-status') openStatusModal(key);
+        else if (action === 'open-detail') openDetailModal(key);
+        else if (action === 'open-folder') openGalleryFolder(key, 'TAO');
+        else if (action === 'move-visit') {
+          const dir = Number(btn.dataset.dir) || 0;
+          const list = getDayVisits();
+          const idx = list.findIndex(v => v.noKuitansi === key);
+          const target = idx + dir;
+          if (idx >= 0 && target >= 0 && target < list.length) {
+            const tmp = list[idx]; list[idx] = list[target]; list[target] = tmp;
+            saveState(); renderVisitList();
+          }
+        } else if (action === 'delete-visit') {
+          openConfirm('Hapus dari Jadwal?', 'Hapus konsumen ini dari jadwal hari ini (data master tetap aman)?', () => {
+            state.schedules[state.activeDate] = getDayVisits().filter(v => v.noKuitansi !== key);
+            saveState(); renderAll(); showToast('Dihapus dari jadwal');
+          });
+        }
+      });
+
+      // --- MODAL DAFTAR CICILAN ---
+      document.getElementById('btn-open-cicilan-modal').addEventListener('click', () => {
+        const list = getDayVisits().filter(v => isVisitCicilan(v) && getMaster(v.noKuitansi));
+        let totalMasuk = 0, totalSisa = 0;
+        list.forEach(v => {
+          const m = getMaster(v.noKuitansi);
+          const paid = getEffectivePayment(v);
+          totalMasuk += paid;
+          totalSisa += Math.max(0, parseDigits(m.nominal) - paid);
+        });
+        document.getElementById('cicilan-modal-subtitle').textContent = formatDateIndo(state.activeDate, true);
+        document.getElementById('cicilan-summary-strip').innerHTML = `<span>${list.length} konsumen</span><span>Masuk: ${formatRp(totalMasuk)} • Sisa: ${formatRp(totalSisa)}</span>`;
+        document.getElementById('cicilan-list-body').innerHTML = list.length ? list.map(v => {
+          const m = getMaster(v.noKuitansi);
+          const paid = getEffectivePayment(v);
+          const rem = Math.max(0, parseDigits(m.nominal) - paid);
+          return `<div class="bg-white rounded-2xl border border-amber-200 p-3 flex items-center justify-between gap-2 text-xs"><div class="min-w-0"><div class="font-extrabold text-[#0f2957] truncate">${esc(m.nama)}</div><div class="text-[10px] text-slate-500">Total: ${formatRp(m.nominal)}</div></div><div class="text-right shrink-0 num-tabular"><div class="font-extrabold text-emerald-700">${formatRp(paid)}</div><div class="text-[10px] font-bold text-amber-700">Sisa ${formatRp(rem)}</div></div></div>`;
+        }).join('') : `<div class="text-center text-xs text-slate-500 py-8">Belum ada pembayaran cicilan hari ini.</div>`;
+        openModal('cicilan-modal');
+      });
+
+      // --- MODAL MASTER KONSUMEN (TAMBAH / EDIT) ---
+      let editingMasterKey = null;
+      function openMasterModal(editKey = null) {
+        editingMasterKey = editKey;
+        const m = editKey ? getMaster(editKey) : null;
+        document.getElementById('master-modal-title').textContent = m ? 'Edit Data Konsumen' : 'Tambah Data Konsumen';
+        document.getElementById('master-modal-tabs').classList.toggle('hidden', Boolean(m));
+        document.getElementById('mm-auto-schedule-wrap').classList.toggle('hidden', Boolean(m));
+        document.getElementById('mm-nama').value = m ? m.nama : '';
+        document.getElementById('mm-kuitansi').value = m && !m.noKuitansi.startsWith('TMP-') ? m.noKuitansi : '';
+        document.getElementById('mm-faktur').value = m ? m.noFaktur : '';
+        document.getElementById('mm-barang').value = m ? m.barang : '';
+        document.getElementById('mm-tenor').value = m ? m.tenor : '';
+        document.getElementById('mm-angsuran').value = m ? m.angsuran : '';
+        document.getElementById('mm-wilayah').value = m ? m.wilayah : '';
+        document.getElementById('mm-nominal').value = m && m.nominal ? formatThousands(m.nominal) : '';
+        document.getElementById('mm-form-single').classList.remove('hidden');
+        document.getElementById('mm-panel-bulk').classList.add('hidden');
+        openModal('master-modal');
+      }
+      document.getElementById('btn-open-master-add').addEventListener('click', () => openMasterModal(null));
+      document.getElementById('btn-add-from-visit').addEventListener('click', () => openMasterModal(null));
+      document.getElementById('mm-nominal').addEventListener('input', e => { const v = parseDigits(e.target.value); e.target.value = v ? formatThousands(v) : ''; });
+      function syncSingleDuplicateAlert() {
+        const alertEl = document.getElementById('mm-single-dup-alert');
+        const textEl = document.getElementById('mm-single-dup-text');
+        const listEl = document.getElementById('mm-single-dup-review-list');
+        if (!alertEl || !textEl || !listEl) return;
+        const nama = normalizeName(document.getElementById('mm-nama').value);
+        const kwt = document.getElementById('mm-kuitansi').value.trim().toUpperCase();
+        if (!nama && !kwt) { alertEl.classList.add('hidden'); listEl.classList.add('hidden'); return; }
+        const matches = state.masters.filter(m => {
+          if (editingMasterKey && m.noKuitansi === editingMasterKey) return false;
+          const sameName = nama && normalizeName(m.nama) === nama;
+          const sameKwt = kwt && String(m.noKuitansi || '').toUpperCase() === kwt;
+          return sameName || sameKwt;
+        });
+        if (!matches.length) { alertEl.classList.add('hidden'); listEl.classList.add('hidden'); return; }
+        alertEl.classList.remove('hidden');
+        textEl.textContent = `Ditemukan ${matches.length} data mirip di Master`;
+        listEl.innerHTML = matches.slice(0, 5).map(m => `<div class="text-[10px] bg-white rounded-lg px-2 py-1 border border-amber-200 flex items-center justify-between gap-2"><span class="font-bold text-amber-950 truncate">${esc(m.nama)}</span><span class="font-mono text-slate-500 shrink-0">${esc(kuitansiLabel(m.noKuitansi))}</span></div>`).join('');
+      }
+      document.getElementById('mm-nama').addEventListener('input', syncSingleDuplicateAlert);
+      document.getElementById('mm-kuitansi').addEventListener('input', syncSingleDuplicateAlert);
+      document.getElementById('mm-single-toggle-review').addEventListener('click', () => {
+        document.getElementById('mm-single-dup-review-list').classList.toggle('hidden');
+      });
+      document.getElementById('mm-form-single').addEventListener('submit', e => {
+        e.preventDefault();
+        const nama = normalizeName(document.getElementById('mm-nama').value);
+        if (!nama) return;
+        const kwt = document.getElementById('mm-kuitansi').value.trim().toUpperCase() || (editingMasterKey || generateTempKuitansi());
+        const data = {
+          noKuitansi: kwt, nama,
+          noFaktur: document.getElementById('mm-faktur').value.trim().toUpperCase(),
+          barang: document.getElementById('mm-barang').value.trim(),
+          tenor: document.getElementById('mm-tenor').value.trim().toUpperCase(),
+          angsuran: document.getElementById('mm-angsuran').value.trim(),
+          wilayah: document.getElementById('mm-wilayah').value.trim(),
+          nominal: parseDigits(document.getElementById('mm-nominal').value)
+        };
+        if (editingMasterKey) {
+          const idx = state.masters.findIndex(x => x.noKuitansi === editingMasterKey);
+          if (idx >= 0) state.masters[idx] = data;
+          Object.keys(state.schedules).forEach(dk => {
+            state.schedules[dk].forEach(v => {
+              if (v.noKuitansi === editingMasterKey) {
+                v.noKuitansi = kwt;
+                v.nominal = data.nominal;
+              }
+            });
+          });
+          showToast('Data konsumen diperbarui');
+        } else {
+          const existingIdx = state.masters.findIndex(x => x.noKuitansi === kwt);
+          if (existingIdx >= 0) state.masters[existingIdx] = data;
+          else state.masters.unshift(data);
+          if (document.getElementById('mm-auto-schedule').checked) {
+            const list = getDayVisits();
+            if (!list.some(v => v.noKuitansi === kwt)) {
+              list.push({ noKuitansi: kwt, status: 'BELUM DI KUNJUNGI', wasTao: false, taoFollowedUp: false, taoHold: false, kuOutcome: '', kuResult: '', paymentType: 'penuh', isPartial: false, nominal: data.nominal, paidAmount: 0, nominalPaid: 0, remainingAmount: 0, jbDate: '', visitTime: '', taoInitialTime: '', kuTime: '', note: '', notes: '', catatan: '' });
+            }
+          }
+          showToast('Konsumen baru ditambahkan');
+        }
+        saveState(); closeModal('master-modal'); renderAll();
+      });
+
+      document.getElementById('master-search').addEventListener('input', e => { masterSearch = e.target.value || ''; renderMasterList(); });
+      document.getElementById('master-filter-all-btn').addEventListener('click', () => { masterFilterMode = 'ALL'; renderMasterList(); });
+      document.getElementById('master-filter-dup-btn').addEventListener('click', () => { masterFilterMode = 'DUP'; renderMasterList(); });
+
+      // --- TAMBAH BANYAK (BULK MASTER IMPORT) ---
+      function parseBulkLines(text) {
+        const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        return lines.map(line => {
+          const parts = line.split(/[|\t;]+/).map(s => s.trim());
+          const nama = normalizeName(parts[0] || '');
+          const noKuitansi = (parts[1] || '').toUpperCase() || generateTempKuitansi();
+          const wilayah = parts[2] || document.getElementById('mm-bulk-wilayah').value.trim();
+          const nominal = parseDigits(parts[3] || 0);
+          const barang = parts[4] || '';
+          const noFaktur = (parts[5] || '').toUpperCase();
+          return { nama, noKuitansi, wilayah, nominal, barang, noFaktur };
+        }).filter(r => r.nama);
+      }
+
+      function renderBulkPreview() {
+        const box = document.getElementById('mm-bulk-preview-box');
+        const saveBtn = document.getElementById('mm-bulk-save-btn');
+        if (!bulkParsedRows.length) {
+          box.classList.add('hidden');
+          saveBtn.textContent = 'Tetap Simpan Semua (0)';
+          return;
+        }
+        const existingNames = new Set(state.masters.map(m => normalizeName(m.nama)));
+        const existingKwt = new Set(state.masters.map(m => String(m.noKuitansi || '').toUpperCase()));
+        const dupIndices = [];
+        bulkParsedRows.forEach((r, idx) => {
+          if (existingNames.has(r.nama) || (r.noKuitansi && !r.noKuitansi.startsWith('TMP-') && existingKwt.has(r.noKuitansi))) {
+            dupIndices.push(idx);
+          }
+        });
+        box.classList.remove('hidden');
+        document.getElementById('mm-bulk-preview-title').textContent = `Preview (${bulkParsedRows.length})`;
+        saveBtn.textContent = `Tetap Simpan Semua (${bulkParsedRows.length})`;
+        const dupAlert = document.getElementById('mm-bulk-dup-alert');
+        if (dupIndices.length) {
+          dupAlert.classList.remove('hidden');
+          document.getElementById('mm-bulk-dup-summary').textContent = `${dupIndices.length} baris terindikasi duplikat`;
+          document.getElementById('mm-bulk-dup-items').innerHTML = dupIndices.map(i => `<div class="flex items-center justify-between gap-2 text-[10px] bg-white rounded-lg px-2 py-1 border border-rose-200"><span class="font-bold text-rose-900 truncate">${esc(bulkParsedRows[i].nama)}</span><button type="button" data-bulk-rm="${i}" class="font-extrabold text-rose-600 shrink-0">Hapus</button></div>`).join('');
+        } else {
+          dupAlert.classList.add('hidden');
+        }
+        document.getElementById('mm-bulk-rows').innerHTML = bulkParsedRows.map((r, i) => `<div class="flex items-center justify-between gap-2 bg-white rounded-xl border px-2.5 py-1.5 text-[11px]"><div class="min-w-0"><div class="font-extrabold text-[#0f2957] truncate">${i + 1}. ${esc(r.nama)}</div><div class="text-[10px] text-slate-500 truncate">${esc(kuitansiLabel(r.noKuitansi))} • ${esc(r.wilayah || '-')}</div></div><span class="font-extrabold num-tabular shrink-0">${formatRp(r.nominal)}</span></div>`).join('');
+      }
+
+      document.getElementById('mm-tab-single').addEventListener('click', () => {
+        document.getElementById('mm-tab-single').className = 'py-2 rounded-xl text-xs font-extrabold bg-white text-[#0f2957] shadow-sm';
+        document.getElementById('mm-tab-bulk').className = 'py-2 rounded-xl text-xs font-extrabold text-slate-600';
+        document.getElementById('mm-form-single').classList.remove('hidden');
+        document.getElementById('mm-panel-bulk').classList.add('hidden');
+      });
+      document.getElementById('mm-tab-bulk').addEventListener('click', () => {
+        document.getElementById('mm-tab-bulk').className = 'py-2 rounded-xl text-xs font-extrabold bg-white text-[#0f2957] shadow-sm';
+        document.getElementById('mm-tab-single').className = 'py-2 rounded-xl text-xs font-extrabold text-slate-600';
+        document.getElementById('mm-form-single').classList.add('hidden');
+        document.getElementById('mm-panel-bulk').classList.remove('hidden');
+        if (!document.getElementById('mm-bulk-date').value) document.getElementById('mm-bulk-date').value = state.activeDate;
+      });
+      document.getElementById('mm-bulk-text').addEventListener('input', e => { bulkParsedRows = parseBulkLines(e.target.value); renderBulkPreview(); });
+      document.getElementById('mm-bulk-clear-btn').addEventListener('click', () => { document.getElementById('mm-bulk-text').value = ''; bulkParsedRows = []; renderBulkPreview(); });
+      document.getElementById('mm-bulk-dup-items').addEventListener('click', e => {
+        const b = e.target.closest('[data-bulk-rm]');
+        if (!b) return;
+        const idx = Number(b.dataset.bulkRm);
+        bulkParsedRows.splice(idx, 1);
+        renderBulkPreview();
+      });
+      document.getElementById('mm-bulk-remove-all-dups').addEventListener('click', () => {
+        const existingNames = new Set(state.masters.map(m => normalizeName(m.nama)));
+        const existingKwt = new Set(state.masters.map(m => String(m.noKuitansi || '').toUpperCase()));
+        bulkParsedRows = bulkParsedRows.filter(r => !existingNames.has(r.nama) && !(r.noKuitansi && !r.noKuitansi.startsWith('TMP-') && existingKwt.has(r.noKuitansi)));
+        renderBulkPreview();
+      });
+      document.getElementById('mm-bulk-save-btn').addEventListener('click', () => {
+        if (!bulkParsedRows.length) { showToast('Tidak ada data untuk disimpan'); return; }
+        const targetDate = document.getElementById('mm-bulk-date').value || state.activeDate;
+        const autoSched = document.getElementById('mm-bulk-auto-schedule').checked;
+        let added = 0;
+        bulkParsedRows.forEach(r => {
+          const existingIdx = state.masters.findIndex(x => x.noKuitansi === r.noKuitansi);
+          if (existingIdx >= 0) state.masters[existingIdx] = r;
+          else state.masters.unshift(r);
+          added++;
+          if (autoSched) {
+            const list = getDayVisits(targetDate);
+            if (!list.some(v => v.noKuitansi === r.noKuitansi)) {
+              list.push({ noKuitansi: r.noKuitansi, status: 'BELUM DI KUNJUNGI', wasTao: false, taoFollowedUp: false, taoHold: false, kuOutcome: '', kuResult: '', paymentType: 'penuh', isPartial: false, nominal: r.nominal, paidAmount: 0, nominalPaid: 0, remainingAmount: 0, jbDate: '', visitTime: '', taoInitialTime: '', kuTime: '', note: '', notes: '', catatan: '' });
+            }
+          }
+        });
+        saveState();
+        bulkParsedRows = [];
+        document.getElementById('mm-bulk-text').value = '';
+        renderBulkPreview();
+        closeModal('master-modal');
+        renderAll();
+        showToast(`${added} konsumen berhasil disimpan`);
+      });
+
+      document.getElementById('master-list').addEventListener('click', e => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const key = btn.dataset.key;
+        if (btn.dataset.action === 'open-folder') openGalleryFolder(key, 'TAO');
+        else if (btn.dataset.action === 'edit-master') openMasterModal(key);
+        else if (btn.dataset.action === 'delete-master') {
+          openConfirm('Hapus Konsumen?', 'Hapus data konsumen ini beserta jadwalnya?', () => {
+            state.masters = state.masters.filter(m => m.noKuitansi !== key);
+            Object.keys(state.schedules).forEach(dk => { state.schedules[dk] = state.schedules[dk].filter(v => v.noKuitansi !== key); });
+            saveState(); renderAll(); showToast('Konsumen dihapus');
+          });
+        }
+      });
+
+      // --- MODAL TARIK KONSUMEN ---
+      function renderPullList() {
+        const q = (document.getElementById('pull-search').value || '').trim().toLowerCase();
+        const inDay = new Set(getDayVisits().map(v => v.noKuitansi));
+        const available = state.masters.filter(m => !inDay.has(m.noKuitansi) && (!q || `${m.nama} ${m.noKuitansi} ${m.wilayah}`.toLowerCase().includes(q)));
+        document.getElementById('pull-modal-subtitle').textContent = `${available.length} konsumen belum masuk jadwal ${formatDateIndo(state.activeDate, false)}`;
+        document.getElementById('pull-list').innerHTML = available.length ? available.map(m => `<button type="button" data-pull-key="${esc(m.noKuitansi)}" class="w-full text-left bg-slate-50 hover:bg-blue-50 rounded-2xl border border-slate-200 p-3 flex items-center justify-between gap-2"><div class="min-w-0"><div class="text-xs font-extrabold text-[#0f2957] truncate">${esc(m.nama)}</div><div class="text-[10px] text-slate-500 truncate">${esc(kuitansiLabel(m.noKuitansi))} • ${esc(m.wilayah || '-')}</div></div><span class="px-2.5 py-1 rounded-xl bg-[#ea580c] text-white text-[10px] font-extrabold shrink-0">+ Tarik</span></button>`).join('') : `<div class="text-center text-xs text-slate-500 py-8">Semua konsumen sudah ada di jadwal hari ini.</div>`;
+      }
+      document.getElementById('btn-open-pull-modal').addEventListener('click', () => { renderPullList(); openModal('pull-modal'); });
+      document.getElementById('pull-search').addEventListener('input', renderPullList);
+      document.getElementById('pull-list').addEventListener('click', e => {
+        const btn = e.target.closest('[data-pull-key]');
+        if (!btn) return;
+        const m = getMaster(btn.dataset.pullKey);
+        if (!m) return;
+        getDayVisits().push({ noKuitansi: m.noKuitansi, status: 'BELUM DI KUNJUNGI', wasTao: false, taoFollowedUp: false, taoHold: false, kuOutcome: '', kuResult: '', paymentType: 'penuh', isPartial: false, nominal: m.nominal, paidAmount: 0, nominalPaid: 0, remainingAmount: 0, jbDate: '', visitTime: '', taoInitialTime: '', kuTime: '', note: '', notes: '', catatan: '' });
+        saveState(); renderAll(); renderPullList(); showToast(`${m.nama} ditambahkan`);
+      });
+
+      // --- MODAL JADWAL JAM ---
+      function renderTimeTableModal() {
+        const visits = getDayVisits().filter(v => getMaster(v.noKuitansi));
+        document.getElementById('time-table-date-sub').textContent = formatDateIndo(state.activeDate, true);
+        const chipStatuses = ['ALL', 'BAYAR', 'JB', 'TAO', 'KU', 'BELUM DI KUNJUNGI'];
+        document.getElementById('time-table-filter-chips').innerHTML = chipStatuses.map(st => {
+          const active = timeTableFilter === st;
+          const label = st === 'ALL' ? 'Semua' : st;
+          return `<button type="button" data-tt-filter="${esc(st)}" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-extrabold transition ${active ? 'bg-[#0f2957] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${esc(label)}</button>`;
+        }).join('');
+
+        const rows = visits
+          .map(v => ({ v, m: getMaster(v.noKuitansi), t: getVisitPrimaryTime(v) }))
+          .filter(x => {
+            if (timeTableFilter === 'ALL') return true;
+            if (timeTableFilter === 'JB') return isVisitJB(x.v);
+            if (timeTableFilter === 'TAO') return isVisitTaoOrUpdatedKu(x.v);
+            return x.v.status === timeTableFilter;
+          })
+          .sort((a, b) => (a.t || '99:99').localeCompare(b.t || '99:99'));
+
+        document.getElementById('time-table-footer-info').textContent = `${rows.length} baris kunjungan`;
+        document.getElementById('time-table-empty').classList.toggle('hidden', rows.length > 0);
+        let prevMin = null;
+        document.getElementById('time-table-tbody').innerHTML = rows.map((r, i) => {
+          const curMin = parseTimeMinutes(r.t);
+          let gapText = '-';
+          if (curMin !== null && prevMin !== null) gapText = formatGapMinutes(curMin - prevMin);
+          if (curMin !== null) prevMin = curMin;
+          const kuOut = r.v.kuOutcome || r.v.kuResult || '';
+          const statusLabel = r.v.status === 'KU' && kuOut ? `KU→${kuOut}` : r.v.status;
+          const dualTime = getVisitDualTimeText(r.v);
+          const timeCell = dualTime && dualTime.includes('•') ? dualTime : (r.t || '-');
+          return `<tr><td class="py-2 pl-4 pr-2 font-bold text-slate-400 num-tabular">${i + 1}</td><td class="py-2 px-2.5 font-extrabold text-[#0f2957] num-tabular whitespace-nowrap">${esc(timeCell)}</td><td class="py-2 px-2.5 font-bold text-slate-800 truncate max-w-[120px]">${esc(r.m.nama)}</td><td class="py-2 px-2.5 text-[10px] font-extrabold">${esc(statusLabel)}</td><td class="py-2 px-2.5 text-[10px] text-slate-500 font-bold num-tabular">${esc(gapText)}</td><td class="py-2 pl-2.5 pr-4 text-right sticky right-0 bg-white"><button type="button" data-time-edit="${esc(r.v.noKuitansi)}" class="text-[10px] font-extrabold text-[#ea580c]">Edit</button></td></tr>`;
+        }).join('');
+      }
+      document.getElementById('btn-open-time-table').addEventListener('click', () => {
+        timeTableFilter = 'ALL';
+        renderTimeTableModal();
+        openModal('time-table-modal');
+      });
+      document.getElementById('time-table-filter-chips').addEventListener('click', e => {
+        const b = e.target.closest('[data-tt-filter]');
+        if (!b) return;
+        timeTableFilter = b.dataset.ttFilter || 'ALL';
+        renderTimeTableModal();
+      });
+      document.getElementById('time-table-tbody').addEventListener('click', e => {
+        const b = e.target.closest('[data-time-edit]');
+        if (b) { closeModal('time-table-modal'); openStatusModal(b.dataset.timeEdit); }
+      });
+
+      // --- MODAL TARGET / BREAKDOWN COLLECTION ---
+      function updateTargetCalc() {
+        const pjt = parseDigits(document.getElementById('calc-pjt').value);
+        const akm = parseDecimal(document.getElementById('calc-akm').value);
+        const hk = Math.max(1, parseInt(document.getElementById('calc-hk').value, 10) || 1);
+        const target = state.targetCalc.targetPct || 100;
+        const sisaPct = Math.max(0, target - akm);
+        const harianPct = sisaPct / hk;
+        const kurangRp = Math.round((sisaPct / 100) * pjt);
+        const harianRp = Math.round(kurangRp / hk);
+        state.targetCalc = { pjt, akmColl: akm, targetPct: target, hk };
+        document.getElementById('calc-sisa-pct').textContent = sisaPct.toFixed(2).replace('.', ',') + '%';
+        document.getElementById('calc-harian-pct').textContent = harianPct.toFixed(3).replace('.', ',') + '%';
+        document.getElementById('calc-kekurangan-rp').textContent = formatRp(kurangRp);
+        document.getElementById('calc-harian-rp').textContent = formatRp(harianRp);
+        document.querySelectorAll('.target-chip').forEach(c => {
+          const active = Number(c.dataset.target) === target;
+          c.className = `target-chip py-2.5 rounded-full text-xs font-extrabold border ${active ? 'bg-[#0f2957] text-white border-[#0f2957]' : 'bg-white text-slate-700 border-slate-300'}`;
+        });
+        saveState();
+      }
+      document.getElementById('btn-open-target-modal').addEventListener('click', () => {
+        document.getElementById('calc-pjt').value = formatThousands(state.targetCalc.pjt);
+        document.getElementById('calc-akm').value = String(state.targetCalc.akmColl);
+        document.getElementById('calc-hk').value = String(state.targetCalc.hk);
+        updateTargetCalc();
+        openModal('target-modal');
+      });
+      ['calc-pjt', 'calc-akm', 'calc-hk'].forEach(id => document.getElementById(id).addEventListener('input', updateTargetCalc));
+      document.querySelectorAll('.target-chip').forEach(c => c.addEventListener('click', () => { state.targetCalc.targetPct = Number(c.dataset.target); updateTargetCalc(); }));
+      document.getElementById('btn-reset-target-calc').addEventListener('click', () => {
+        state.targetCalc = { ...DEFAULT_TARGET_CALC };
+        document.getElementById('calc-pjt').value = formatThousands(state.targetCalc.pjt);
+        document.getElementById('calc-akm').value = String(state.targetCalc.akmColl);
+        document.getElementById('calc-hk').value = String(state.targetCalc.hk);
+        updateTargetCalc();
+      });
 
       refreshPhotoCache().then(renderAll);
     })();
