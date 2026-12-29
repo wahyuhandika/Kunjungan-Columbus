@@ -1007,9 +1007,6 @@
         cancelBtn.disabled = true;
         const manualName = document.getElementById('gallery-upload-filename').value || '';
         setSaveProgressUI({ visible: true, pct: 0, label: `Menyiapkan ${pendingUploadFiles.length} foto...` });
-        const saved = await saveConsumerPhotos(activeFolderKey, pendingUploadFiles, activeSubfolder, manualName, (pct, label) => {
-          setSaveProgressUI({ visible: true, pct, label });
-        });
         try {
           const saved = await saveConsumerPhotos(activeFolderKey, pendingUploadFiles, activeSubfolder, manualName, (pct, label) => {
             setSaveProgressUI({ visible: true, pct, label });
@@ -1041,7 +1038,6 @@
         if (lb) { const p = allPhotosCache.find(x => x.id === lb.dataset.lightboxId); if (!p || !p.blob) return; if (lightboxUrl) URL.revokeObjectURL(lightboxUrl); lightboxPhoto = p; lightboxUrl = URL.createObjectURL(p.blob); document.getElementById('lightbox-img').src = lightboxUrl; document.getElementById('lightbox-title').textContent = `${p.consumerName || p.folderKey} • ${normalizeSubfolder(p.tag)}`; document.getElementById('lightbox-meta').textContent = `${p.name} • ${formatBytes(p.size || p.blob.size || 0)}`; openModal('photo-lightbox-modal'); }
         else if (ren) { renamingPhotoId = ren.dataset.renamePhoto; const p = allPhotosCache.find(x => x.id === renamingPhotoId); if (!p) return; document.getElementById('rename-photo-input').value = String(p.name || '').replace(/\.jpg$/i, ''); openModal('rename-photo-modal'); }
         else if (dl) { const p = allPhotosCache.find(x => x.id === dl.dataset.dlPhoto); if (!p || !p.blob) return; const u = URL.createObjectURL(p.blob); const a = document.createElement('a'); a.href = u; a.download = p.name || 'foto.jpg'; a.click(); URL.revokeObjectURL(u); showToast('Foto diunduh'); }
-        else if (del) { const pid = del.dataset.delPhoto; openConfirm('Hapus Foto?', 'Hapus foto ini dari stok IndexedDB?', async () => { await deleteConsumerPhoto(pid); renderAll(); showToast('Foto dihapus'); }); }
         else if (del) {
           const pid = del.dataset.delPhoto;
           openConfirm('Hapus Foto?', 'Hapus foto ini dari stok IndexedDB?', async () => {
@@ -1055,7 +1051,6 @@
           });
         }
       });
-      document.getElementById('btn-save-rename-photo').addEventListener('click', async () => { if (!renamingPhotoId) return; const val = document.getElementById('rename-photo-input').value.trim(); if (!val) return; await renameConsumerPhoto(renamingPhotoId, val); closeModal('rename-photo-modal'); renamingPhotoId = null; renderGalleryExplorer(); showToast('Nama foto diperbarui'); });
       document.getElementById('btn-save-rename-photo').addEventListener('click', async () => {
         if (!renamingPhotoId) return;
         const val = document.getElementById('rename-photo-input').value.trim();
@@ -1076,7 +1071,6 @@
       });
       document.getElementById('btn-lightbox-rename').addEventListener('click', () => { if (!lightboxPhoto) return; renamingPhotoId = lightboxPhoto.id; document.getElementById('rename-photo-input').value = String(lightboxPhoto.name || '').replace(/\.jpg$/i, ''); openModal('rename-photo-modal'); });
       document.getElementById('btn-lightbox-download').addEventListener('click', () => { if (!lightboxPhoto || !lightboxPhoto.blob) return; const u = URL.createObjectURL(lightboxPhoto.blob); const a = document.createElement('a'); a.href = u; a.download = lightboxPhoto.name || 'foto.jpg'; a.click(); URL.revokeObjectURL(u); showToast('Foto diunduh'); });
-      document.getElementById('btn-lightbox-delete').addEventListener('click', () => { if (!lightboxPhoto) return; const pid = lightboxPhoto.id; openConfirm('Hapus Foto?', 'Hapus foto ini dari stok IndexedDB?', async () => { closeModal('photo-lightbox-modal'); await deleteConsumerPhoto(pid); renderAll(); showToast('Foto dihapus'); }); });
       document.getElementById('btn-lightbox-delete').addEventListener('click', () => {
         if (!lightboxPhoto) return;
         const pid = lightboxPhoto.id;
