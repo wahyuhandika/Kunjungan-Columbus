@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Asisten Kolektor Columbus</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -565,7 +565,7 @@
       function formatThousands(num) { return Math.max(0, Math.round(Number(num) || 0)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
       function formatRp(num) { return 'Rp ' + formatThousands(num); }
       function formatBytes(bytes) { const b = Number(bytes) || 0; if (b < 1024) return `${b} B`; if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`; return `${(b / (1024 * 1024)).toFixed(2)} MB`; }
-      function formatDateIndo(iso, withYear = true) { if (!iso) return '-'; const p = iso.split('-').map(Number); if (p.length !== 3 || p.some(isNaN)) return iso; const d = new Date(p[0], p[1] - 1, p[2]); const days = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']; const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']; return `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}${withYear ? ' ' + d.getFullYear() : ''}`; }
+      function formatDateIndo(iso, withYear = true) { if (!iso) return '-'; const p = iso.split('-').map(Number); if (p.length !== 3 || p.some(isNaN)) return iso; const d = new Date(p[0], p[1] - 1, p[2]); const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']; const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']; return `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}${withYear ? ' ' + d.getFullYear() : ''}`; }
       function generateTempKuitansi() { return 'TMP-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 5).toUpperCase(); }
       function kuitansiLabel(k) { return String(k || '').startsWith('TMP-') ? 'Belum ada kuitansi' : (k || '-'); }
 
@@ -749,6 +749,32 @@
       function isVisitCicilan(v) { if (!v) return false; const m = getMaster(v.noKuitansi); const masterNom = m ? parseDigits(m.nominal) : parseDigits(v.nominal); const kuOut = v.kuOutcome || v.kuResult || ''; const isPaid = v.status === 'BAYAR' || (v.status === 'KU' && kuOut === 'BAYAR'); if (!isPaid) return false; const paid = getEffectivePayment(v); return v.paymentType === 'cicilan' || Boolean(v.isPartial) || (paid > 0 && masterNom > 0 && paid < masterNom); }
       function getVisitNote(v) { return String(v?.note ?? v?.notes ?? v?.catatan ?? '').trim(); }
       function getVisitDualTimeText(v) { if (!v || v.status === 'BELUM DI KUNJUNGI') return ''; const taoT = v.taoInitialTime || (v.status === 'TAO' ? (v.visitTime || '') : ''); const kuT = v.kuTime || ''; if (taoT && kuT) return `TAO: ${taoT} • KU: ${kuT}`; if (taoT) return `TAO: ${taoT}`; if (kuT) return `KU: ${kuT}`; return v.visitTime ? `Jam: ${v.visitTime}` : ''; }
+      function getAllCicilanHistory(noKuitansi) {
+        const entries = [];
+        Object.keys(state.schedules).sort().forEach(dk => {
+          (state.schedules[dk] || []).forEach(v => {
+            if (v.noKuitansi !== noKuitansi) return;
+            if (!isVisitCicilan(v)) return;
+            const m = getMaster(v.noKuitansi);
+            const totalAngsuran = m ? parseDigits(m.nominal) : parseDigits(v.nominal);
+            const paid = getEffectivePayment(v);
+            if (paid > 0) {
+              entries.push({ date: dk, totalAngsuran, amount: paid, time: v.kuTime || v.visitTime || '', note: getVisitNote(v) });
+            }
+          });
+        });
+        return entries;
+      }
+      function getPriorCicilanInfo(noKuitansi, beforeDate) {
+        const history = getAllCicilanHistory(noKuitansi).filter(e => e.date < beforeDate);
+        if (!history.length) return null;
+        const m = getMaster(noKuitansi);
+        const totalAngsuran = m ? parseDigits(m.nominal) : history[history.length - 1].totalAngsuran;
+        const totalPaid = history.reduce((sum, r) => sum + r.amount, 0);
+        const sisa = Math.max(0, totalAngsuran - totalPaid);
+        if (sisa <= 0) return null;
+        return { totalAngsuran, totalPaid, sisa, lastDate: history[history.length - 1].date, history };
+      }
       function computeStats(dateKey = state.activeDate) {
         const visits = getDayVisits(dateKey).filter(v => getMaster(v.noKuitansi));
         const counts = { BAYAR: 0, JB: 0, TAO: 0, KU: 0, BATAL: 0, COMPLAIN: 0, 'TARIK BARANG': 0, 'BELUM DI KUNJUNGI': 0 };
@@ -844,12 +870,14 @@
         document.getElementById('visit-counter-text').textContent = `Menampilkan ${filtered.length} dari ${allValid.length} kunjungan`;
         if (!filtered.length) { listEl.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">Tidak ada kunjungan.</div>`; return; }
         listEl.innerHTML = filtered.map((v, idx) => {
-          const m = getMaster(v.noKuitansi); const showTaoBadge = needsTaoKU(v); const kuOut = v.kuOutcome || v.kuResult || ''; const statusText = v.status === 'KU' && kuOut ? `KU → ${kuOut}` : v.status; const dualTime = getVisitDualTimeText(v); const paid = getEffectivePayment(v); const isCicilan = isVisitCicilan(v); const totalAngsuran = parseDigits(m.nominal); const remAmt = isCicilan ? Math.max(0, totalAngsuran - paid) : 0; const vNote = getVisitNote(v); const photoCount = allPhotosCache.filter(p => p.folderKey === v.noKuitansi).length;
-          return `<article class="bg-white rounded-2xl border ${showTaoBadge ? 'border-amber-300' : 'border-slate-200'} p-3.5 shadow-sm space-y-2.5">
-            <div class="flex items-start justify-between gap-2"><div class="min-w-0"><h3 class="text-sm sm:text-base font-extrabold text-[#0f2957] truncate">${esc(m.nama)}</h3><p class="text-[11px] font-mono text-slate-500 truncate">${esc(kuitansiLabel(m.noKuitansi))}</p></div><div class="flex items-center gap-1 shrink-0"><button type="button" data-action="move-visit" data-key="${esc(v.noKuitansi)}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-slate-100 disabled:opacity-35 text-xs font-extrabold">↑</button><button type="button" data-action="move-visit" data-key="${esc(v.noKuitansi)}" data-dir="1" ${idx === filtered.length - 1 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-slate-100 disabled:opacity-35 text-xs font-extrabold">↓</button></div></div>
-            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold"><span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white">${esc(statusText)}</span>${isCicilan ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">CICILAN</span>' : ''}${showTaoBadge ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">TAO perlu KU</span>' : ''}${dualTime ? `<span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0f2957] border border-blue-200 num-tabular">${esc(dualTime)}</span>` : ''}${photoCount > 0 ? `<button type="button" data-action="open-folder" data-key="${esc(v.noKuitansi)}" class="px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-900 border border-orange-200 num-tabular">Foto (${photoCount})</button>` : ''}</div>
-            ${isCicilan ? `<div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 space-y-2"><div class="text-[10px] font-extrabold uppercase text-emerald-800">Total Angsuran</div><div class="text-lg font-extrabold text-[#0f2957] num-tabular">${formatRp(totalAngsuran)}</div><div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-white border border-emerald-200 px-2.5 py-1.5"><div class="text-[9px] font-extrabold uppercase text-emerald-700">Masuk</div><div class="text-xs font-extrabold text-emerald-700 num-tabular">${formatRp(paid)}</div></div><div class="rounded-xl bg-white border border-amber-200 px-2.5 py-1.5"><div class="text-[9px] font-extrabold uppercase text-amber-700">Sisa</div><div class="text-xs font-extrabold text-amber-800 num-tabular">${formatRp(remAmt)}</div></div></div></div>` : `<div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 flex items-center justify-between gap-2 text-xs"><span class="font-semibold text-slate-700 truncate">${esc(m.barang || '-')}</span><span class="font-extrabold text-[#0f2957] num-tabular shrink-0">${paid > 0 ? formatRp(paid) : formatRp(totalAngsuran)}</span></div>`}
-            ${vNote ? `<div class="rounded-xl bg-indigo-50/70 border border-indigo-200/70 px-3 py-2 text-[11px] text-indigo-950 font-medium">${esc(vNote)}</div>` : ''}
+          const m = getMaster(v.noKuitansi); const showTaoBadge = needsTaoKU(v); const kuOut = v.kuOutcome || v.kuResult || ''; const isJB = isVisitJB(v); const statusText = v.status === 'KU' && kuOut ? `KU → ${kuOut}` : v.status; const dualTime = getVisitDualTimeText(v); const paid = getEffectivePayment(v); const isCicilan = isVisitCicilan(v); const priorCicilan = getPriorCicilanInfo(v.noKuitansi, state.activeDate); const totalAngsuran = parseDigits(m.nominal); const remAmt = isCicilan ? Math.max(0, totalAngsuran - paid) : 0; const vNote = getVisitNote(v); const photoCount = allPhotosCache.filter(p => p.folderKey === v.noKuitansi).length;
+          return `<article class="bg-white rounded-2xl border ${showTaoBadge ? 'border-amber-300' : (isJB ? 'border-indigo-200' : 'border-slate-200')} p-3.5 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between gap-2"><div class="min-w-0"><h3 class="text-sm sm:text-base font-extrabold text-[#0f2957] truncate">${esc(m.nama)}</h3><p class="text-[11px] font-mono text-slate-500 truncate">${esc(kuitansiLabel(m.noKuitansi))}</p></div><div class="flex items-center gap-1 shrink-0"><button type="button" data-action="move-top" data-key="${esc(v.noKuitansi)}" title="Pindah ke Paling Atas" ${idx === 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-slate-100 disabled:opacity-35 text-xs font-extrabold">⤒</button><button type="button" data-action="move-visit" data-key="${esc(v.noKuitansi)}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-slate-100 disabled:opacity-35 text-xs font-extrabold">↑</button><button type="button" data-action="move-visit" data-key="${esc(v.noKuitansi)}" data-dir="1" ${idx === filtered.length - 1 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-slate-100 disabled:opacity-35 text-xs font-extrabold">↓</button></div></div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold"><span class="px-2.5 py-0.5 rounded-full ${isJB ? 'bg-indigo-900 text-white' : 'bg-slate-900 text-white'}">${esc(statusText)}</span>${isCicilan ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">CICILAN</span>' : ''}${priorCicilan && !isCicilan ? `<button type="button" data-action="open-detail" data-key="${esc(v.noKuitansi)}" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition">SISA CICILAN</button>` : ''}${showTaoBadge ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">TAO perlu KU</span>' : ''}${dualTime ? `<span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0f2957] border border-blue-200 num-tabular">${esc(dualTime)}</span>` : ''}${photoCount > 0 ? `<button type="button" data-action="open-folder" data-key="${esc(v.noKuitansi)}" class="px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-900 border border-orange-200 num-tabular">Foto (${photoCount})</button>` : ''}</div>
+            ${isJB ? `<div class="rounded-xl bg-indigo-50 border border-indigo-200 px-3 py-2 flex items-center justify-between gap-2 text-[11px]"><span class="font-extrabold text-indigo-900 uppercase tracking-wide">Janji Bayar (JB)</span><span class="font-extrabold text-indigo-950">${esc(v.jbDate ? formatDateIndo(v.jbDate, true) : 'Belum ditentukan')}</span></div>` : ''}
+            ${priorCicilan && !isCicilan ? `<button type="button" data-action="open-detail" data-key="${esc(v.noKuitansi)}" class="w-full text-left rounded-2xl bg-amber-50 hover:bg-amber-100/70 border border-amber-300 p-3 space-y-2 transition"><div class="flex items-center justify-between gap-2 text-[10px] font-extrabold"><span class="text-amber-900 uppercase">CICILAN SEBELUMNYA (${esc(formatDateIndo(priorCicilan.lastDate, false))})</span><span class="text-slate-700 num-tabular">Total ${formatRp(priorCicilan.totalAngsuran)}</span></div><div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-white border border-emerald-200 px-2.5 py-1.5"><div class="text-[9px] font-extrabold uppercase text-emerald-700">Sudah Masuk</div><div class="text-xs font-extrabold text-emerald-700 num-tabular">${formatRp(priorCicilan.totalPaid)}</div></div><div class="rounded-xl bg-white border border-amber-300 px-2.5 py-1.5"><div class="text-[9px] font-extrabold uppercase text-amber-800">Sisa Tagihan</div><div class="text-xs font-extrabold text-amber-900 num-tabular">${formatRp(priorCicilan.sisa)}</div></div></div></button>` : ''}
+            ${isCicilan ? `<div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 space-y-2"><div class="text-[10px] font-extrabold uppercase text-emerald-800">Total Angsuran</div><div class="text-lg font-extrabold text-[#0f2957] num-tabular">${formatRp(totalAngsuran)}</div><div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-white border border-emerald-200 px-2.5 py-1.5"><div class="text-[9px] font-extrabold uppercase text-emerald-700">Masuk</div><div class="text-xs font-extrabold text-emerald-700 num-tabular">${formatRp(paid)}</div></div><div class="rounded-xl bg-white border border-amber-200 px-2.5 py-1.5"><div class="text-[9px] font-extrabold uppercase text-amber-700">Sisa</div><div class="text-xs font-extrabold text-amber-800 num-tabular">${formatRp(remAmt)}</div></div></div></div>` : `<div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 flex items-center justify-between gap-2 text-xs"><span class="font-semibold text-slate-700 truncate">${esc(m.barang || 'Angsuran')}</span><span class="font-extrabold text-[#0f2957] num-tabular shrink-0">${paid > 0 ? formatRp(paid) : formatRp(totalAngsuran)}</span></div>`}
+            ${vNote ? `<div class="rounded-xl bg-amber-50/70 border border-amber-200/80 px-3 py-2 text-[11px] text-slate-800 font-semibold"><span class="text-[10px] font-extrabold uppercase text-amber-900 mr-1.5">Catatan:</span>${esc(vNote)}</div>` : ''}
             <div class="flex items-center gap-2 pt-0.5"><button type="button" data-action="edit-status" data-key="${esc(v.noKuitansi)}" class="flex-1 min-h-[40px] rounded-xl ${showTaoBadge ? 'bg-[#ea580c]' : 'bg-[#0f2957]'} text-white text-xs font-extrabold">${showTaoBadge ? 'Update TAO' : 'Ubah Status'}</button><button type="button" data-action="open-detail" data-key="${esc(v.noKuitansi)}" class="flex-1 min-h-[40px] rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">Detail</button><button type="button" data-action="delete-visit" data-key="${esc(v.noKuitansi)}" class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">✕</button></div>
           </article>`;
         }).join('');
@@ -876,7 +904,8 @@
         }
         listEl.innerHTML = filtered.map(m => {
           const isDup = (dupMap[normalizeName(m.nama)]?.length || 0) > 1;
-          return `<article class="bg-white rounded-2xl border ${isDup ? 'border-amber-300' : 'border-slate-200'} p-3.5 shadow-sm space-y-2"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="flex items-center gap-1.5"><h3 class="text-sm font-extrabold text-[#0f2957] truncate">${esc(m.nama)}</h3>${isDup ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[9px] font-extrabold shrink-0">DUPLIKAT</span>' : ''}</div><p class="text-[11px] font-mono text-slate-500 truncate">${esc(kuitansiLabel(m.noKuitansi))}${m.wilayah ? ' • ' + esc(m.wilayah) : ''}</p></div><span class="text-xs font-extrabold text-[#0f2957] num-tabular shrink-0">${formatRp(m.nominal)}</span></div><div class="flex gap-2"><button type="button" data-action="open-folder" data-key="${esc(m.noKuitansi)}" class="px-3 min-h-[38px] rounded-xl bg-orange-50 border border-orange-200 text-xs font-extrabold text-orange-900">Foto</button><button type="button" data-action="edit-master" data-key="${esc(m.noKuitansi)}" class="flex-1 min-h-[38px] rounded-xl bg-slate-100 text-xs font-extrabold">Edit</button><button type="button" data-action="delete-master" data-key="${esc(m.noKuitansi)}" class="flex-1 min-h-[38px] rounded-xl bg-rose-50 border border-rose-200 text-xs font-extrabold text-rose-700">Hapus</button></div></article>`;
+          const photoCount = allPhotosCache.filter(p => p.folderKey === m.noKuitansi).length;
+          return `<article class="bg-white rounded-2xl border ${isDup ? 'border-amber-300' : 'border-slate-200'} p-3.5 shadow-sm space-y-2.5"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><h3 class="text-sm font-extrabold text-[#0f2957] truncate">${esc(m.nama)}</h3>${isDup ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-extrabold shrink-0">DUPLIKAT</span>' : ''}</div><p class="text-[11px] font-mono text-slate-500 truncate mt-0.5">${esc(kuitansiLabel(m.noKuitansi))}${m.wilayah ? ' • ' + esc(m.wilayah) : ''}</p></div><span class="text-xs sm:text-sm font-extrabold text-[#0f2957] num-tabular shrink-0">${formatRp(m.nominal)}</span></div><div class="grid grid-cols-3 gap-2"><button type="button" data-action="open-folder" data-key="${esc(m.noKuitansi)}" class="min-h-[38px] px-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-xs font-extrabold text-orange-900 inline-flex items-center justify-center gap-1 num-tabular"><span>Foto</span>${photoCount > 0 ? `<span class="px-1.5 py-0.2 rounded-full bg-orange-600 text-white text-[10px]">${photoCount}</span>` : ''}</button><button type="button" data-action="edit-master" data-key="${esc(m.noKuitansi)}" class="min-h-[38px] rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-800">Edit</button><button type="button" data-action="delete-master" data-key="${esc(m.noKuitansi)}" class="min-h-[38px] rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-extrabold text-rose-700">Hapus</button></div></article>`;
         }).join('');
       }
 
@@ -1245,11 +1274,14 @@
         const m = getMaster(key);
         if (!v || !m) return;
         editingVisitKey = key;
+        const prior = getPriorCicilanInfo(key, state.activeDate);
         statusDraft.status = v.status || 'BELUM DI KUNJUNGI';
         statusDraft.kuOutcome = v.kuOutcome || v.kuResult || '';
         statusDraft.paymentType = (v.paymentType === 'cicilan' || v.isPartial) ? 'cicilan' : 'penuh';
-        document.getElementById('status-modal-subtitle').textContent = `${m.nama} • ${kuitansiLabel(m.noKuitansi)}`;
-        document.getElementById('status-cicilan-input').value = v.paidAmount ? formatThousands(v.paidAmount) : '';
+        document.getElementById('status-modal-subtitle').textContent = prior
+          ? `${m.nama} • ${kuitansiLabel(m.noKuitansi)} • Sisa: ${formatRp(prior.sisa)}`
+          : `${m.nama} • ${kuitansiLabel(m.noKuitansi)}`;
+        document.getElementById('status-cicilan-input').value = v.paidAmount ? formatThousands(v.paidAmount) : (prior ? formatThousands(prior.sisa) : '');
         document.getElementById('status-jb-date').value = v.jbDate || '';
         document.getElementById('status-visit-time').value = (v.status === 'KU' ? v.kuTime : v.visitTime) || nowTimeHHMM();
         document.getElementById('status-note').value = getVisitNote(v);
@@ -1351,6 +1383,10 @@
           if (isPaid) {
             if (statusDraft.paymentType === 'cicilan') {
               const rawPaid = parseDigits(document.getElementById('status-cicilan-input').value);
+              if (rawPaid <= 0) {
+                showToast('Nominal cicilan harus lebih dari Rp 0');
+                return;
+              }
               const paid = masterNom > 0 ? Math.min(rawPaid, masterNom) : rawPaid;
               v.paymentType = 'cicilan'; v.isPartial = true;
               v.paidAmount = paid; v.nominalPaid = paid;
@@ -1378,6 +1414,10 @@
         detailActiveKey = key;
         const v = getDayVisits().find(x => x.noKuitansi === key);
         const photoCount = allPhotosCache.filter(p => p.folderKey === key).length;
+        const cicilanHistory = getAllCicilanHistory(key);
+        const totalAngsuran = parseDigits(m.nominal);
+        const totalPaidHistory = cicilanHistory.reduce((s, r) => s + r.amount, 0);
+        const sisaHistory = Math.max(0, totalAngsuran - totalPaidHistory);
         document.getElementById('detail-kuitansi').textContent = kuitansiLabel(m.noKuitansi);
         document.getElementById('detail-body').innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 p-3.5 space-y-2 text-xs">
@@ -1390,11 +1430,12 @@
               <div><div class="text-[10px] text-slate-400 font-bold">Nominal Tagihan</div><div class="font-extrabold text-[#0f2957] num-tabular">${formatRp(m.nominal)}</div></div>
             </div>
           </div>
+          ${cicilanHistory.length ? `<div class="bg-amber-50 rounded-2xl border border-amber-200 p-3.5 space-y-2 text-xs"><div class="font-extrabold text-amber-950">Riwayat Cicilan Lintas Tanggal</div><div class="grid grid-cols-3 gap-1.5 text-center num-tabular"><div class="bg-white rounded-xl p-1.5 border border-slate-200"><div class="text-[9px] font-bold text-slate-500 uppercase">Total</div><div class="font-extrabold text-[#0f2957]">${formatRp(totalAngsuran)}</div></div><div class="bg-white rounded-xl p-1.5 border border-emerald-200"><div class="text-[9px] font-bold text-emerald-700 uppercase">Masuk</div><div class="font-extrabold text-emerald-700">${formatRp(totalPaidHistory)}</div></div><div class="bg-white rounded-xl p-1.5 border border-amber-300"><div class="text-[9px] font-bold text-amber-800 uppercase">Sisa</div><div class="font-extrabold text-amber-900">${formatRp(sisaHistory)}</div></div></div><div class="space-y-1.5">${cicilanHistory.map(h => `<div class="bg-white rounded-xl border border-amber-200 px-3 py-2 flex items-center justify-between gap-2"><div><div class="font-extrabold text-slate-800">${esc(formatDateIndo(h.date, false))}${h.time ? ` • ${esc(h.time)}` : ''}</div>${h.note ? `<div class="text-[10px] text-slate-500">${esc(h.note)}</div>` : ''}</div><div class="font-extrabold text-emerald-700 num-tabular">${formatRp(h.amount)}</div></div>`).join('')}</div></div>` : ''}
           <div class="bg-white rounded-2xl border border-slate-200 p-3.5 flex items-center justify-between text-xs">
             <span class="font-bold text-slate-600">Stok Foto di Vault</span>
             <span class="font-extrabold text-orange-700 num-tabular">${photoCount} foto</span>
           </div>
-          ${v ? `<div class="bg-white rounded-2xl border border-slate-200 p-3.5 space-y-1 text-xs"><div class="text-[10px] text-slate-400 font-bold">Status Hari Ini</div><div class="font-extrabold text-slate-900">${esc(v.status === 'KU' && v.kuOutcome ? `KU → ${v.kuOutcome}` : v.status)}</div>${getVisitDualTimeText(v) ? `<div class="text-[11px] text-blue-800 font-bold num-tabular">${esc(getVisitDualTimeText(v))}</div>` : ''}${getVisitNote(v) ? `<div class="text-[11px] text-slate-600 pt-1">${esc(getVisitNote(v))}</div>` : ''}</div>` : ''}`;
+          ${v ? `<div class="bg-white rounded-2xl border border-slate-200 p-3.5 space-y-1 text-xs"><div class="text-[10px] text-slate-400 font-bold">Status Hari Ini</div><div class="font-extrabold text-slate-900">${esc(v.status === 'KU' && v.kuOutcome ? `KU → ${v.kuOutcome}` : v.status)}</div>${isVisitJB(v) ? `<div class="text-[11px] text-indigo-800 font-bold">JB: ${esc(v.jbDate ? formatDateIndo(v.jbDate, true) : 'Belum ditentukan')}</div>` : ''}${getVisitDualTimeText(v) ? `<div class="text-[11px] text-blue-800 font-bold num-tabular">${esc(getVisitDualTimeText(v))}</div>` : ''}${getVisitNote(v) ? `<div class="text-[11px] text-slate-600 pt-1">${esc(getVisitNote(v))}</div>` : ''}</div>` : ''}`;
         openModal('detail-modal');
       }
 
@@ -1417,6 +1458,15 @@
         if (action === 'edit-status') openStatusModal(key);
         else if (action === 'open-detail') openDetailModal(key);
         else if (action === 'open-folder') openGalleryFolder(key, 'TAO');
+        else if (action === 'move-top') {
+          const list = getDayVisits();
+          const idx = list.findIndex(v => v.noKuitansi === key);
+          if (idx > 0) {
+            const [item] = list.splice(idx, 1);
+            list.unshift(item);
+            saveState(); renderVisitList();
+          }
+        }
         else if (action === 'move-visit') {
           const dir = Number(btn.dataset.dir) || 0;
           const list = getDayVisits();
